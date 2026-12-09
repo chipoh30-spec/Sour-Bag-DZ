@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sour Bag DZ | حلوى بالغرام — اصنع كيسك الخاص</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'Inter', 'sans-serif'],
+                        display: ['Cairo', 'Fredoka', 'sans-serif'],
+                        enSans: ['Inter', 'sans-serif'],
+                        enDisplay: ['Fredoka', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        candy: {
+                            50: '#FFF5F8',
+                            100: '#FFE4EE',
+                            200: '#FFC6DC',
+                            300: '#FF99C0',
+                            400: '#FF66A1',
+                            500: '#FF3B88',
+                            600: '#E11D6D',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html[lang="en"] body {
+            font-family: 'Inter', sans-serif;
+        }
+        html[lang="en"] .font-display {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        /* Soft white & pastel pink candy backdrop with rainbow sprinkle accents */
+        .sprinkles-bg {
+            background-color: #FFF9FB;
+            background-image:
+                radial-gradient(circle at 12% 16%, rgba(255, 102, 161, 0.14) 0%, transparent 32%),
+                radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.12) 0%, transparent 28%),
+                radial-gradient(circle at 86% 84%, rgba(250, 204, 21, 0.15) 0%, transparent 32%),
+                radial-gradient(circle at 14% 86%, rgba(168, 85, 247, 0.10) 0%, transparent 30%);
+        }
+
+        /* Repeating rainbow sprinkle border strip */
+        .sprinkle-strip {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='22' viewBox='0 0 120 22' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='8' y='5' width='11' height='4' rx='2' transform='rotate(25 8 5)' fill='%23FF5D9E'/%3E%3Crect x='34' y='11' width='11' height='4' rx='2' transform='rotate(-20 34 11)' fill='%2338BDF8'/%3E%3Crect x='60' y='4' width='11' height='4' rx='2' transform='rotate(15 60 4)' fill='%23FACC15'/%3E%3Crect x='86' y='12' width='11' height='4' rx='2' transform='rotate(-35 86 12)' fill='%234ADE80'/%3E%3Crect x='106' y='6' width='10' height='4' rx='2' transform='rotate(40 106 6)' fill='%23A855F7'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+        }
+
+        @keyframes gentlePop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: gentlePop 0.3s ease-out;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="sprinkles-bg text-slate-800 min-h-screen flex flex-col selection:bg-candy-200 selection:text-candy-600 overflow-x-hidden">
+
+    <!-- Decorative Floating Rainbow Sprinkles -->
+    <div class="pointer-events-none fixed inset-x-0 top-20 z-0 overflow-hidden h-44 opacity-75">
+        <svg class="w-full h-full" viewBox="0 0 1440 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="22" width="18" height="6" rx="3" transform="rotate(28 40 22)" fill="#FF5D9E"/>
+            <rect x="108" y="60" width="18" height="6" rx="3" transform="rotate(-18 108 60)" fill="#38BDF8"/>
+            <rect x="72" y="108" width="18" height="6" rx="3" transform="rotate(42 72 108)" fill="#FACC15"/>
+            <rect x="165" y="32" width="16" height="6" rx="3" transform="rotate(-35 165 32)" fill="#4ADE80"/>
+            <rect x="208" y="88" width="18" height="6" rx="3" transform="rotate(15 208 88)" fill="#C084FC"/>
+            <circle cx="140" cy="124" r="4" fill="#FB923C"/>
+
+            <rect x="1240" y="28" width="18" height="6" rx="3" transform="rotate(-25 1240 28)" fill="#FF5D9E"/>
+            <rect x="1312" y="72" width="18" height="6" rx="3" transform="rotate(32 1312 72)" fill="#38BDF8"/>
+            <rect x="1376" y="24" width="18" height="6" rx="3" transform="rotate(-15 1376 24)" fill="#FACC15"/>
+            <rect x="1282" y="120" width="18" height="6" rx="3" transform="rotate(45 1282 120)" fill="#4ADE80"/>
+            <rect x="1362" y="110" width="16" height="6" rx="3" transform="rotate(-40 1362 110)" fill="#C084FC"/>
+            <circle cx="1215" cy="82" r="4" fill="#FB923C"/>
+        </svg>
+    </div>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-candy-100 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-candy-50 border-2 border-candy-200 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                    <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="12" y="28" width="40" height="26" rx="3" fill="#FFE4EE" stroke="#FF3B88" stroke-width="2.5"/>
+                        <path d="M8 28L13 16H51L56 28H8Z" fill="#FF66A1" stroke="#FF3B88" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M18 16L15 28H23L25 16H18Z" fill="#FFFFFF"/>
+                        <path d="M32 16L31 28H39L38 16H32Z" fill="#FFFFFF"/>
+                        <path d="M45 16L46 28H53L49 16H45Z" fill="#FFFFFF"/>
+                        <circle cx="12" cy="28" r="4" fill="#FF66A1" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="20" cy="28" r="4" fill="#FFFFFF" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="28" cy="28" r="4" fill="#FF66A1" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="36" cy="28" r="4" fill="#FFFFFF" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="44" cy="28" r="4" fill="#FF66A1" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="52" cy="28" r="4" fill="#FFFFFF" stroke="#FF3B88" stroke-width="2"/>
+                        <rect x="26" y="37" width="12" height="17" rx="6" fill="#FF99C0" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="32" cy="43" r="2.2" fill="#FFFFFF"/>
+                        <circle cx="17" cy="10" r="4.5" fill="#FACC15" stroke="#FF3B88" stroke-width="2"/>
+                        <line x1="17" y1="14.5" x2="17" y2="16" stroke="#FF3B88" stroke-width="2"/>
+                        <circle cx="47" cy="10" r="4.5" fill="#38BDF8" stroke="#FF3B88" stroke-width="2"/>
+                        <line x1="47" y1="14.5" x2="47" y2="16" stroke="#FF3B88" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-base sm:text-xl tracking-tight text-candy-500 block leading-tight" dir="ltr">
+                        Sour Bag DZ <span class="text-slate-800">| حلوى بالغرام</span>
+                    </span>
+                    <span id="brand-subtitle" class="text-[11px] font-bold text-candy-400">
+                        حامض وحلو على ذوقك • توصيل 58 ولاية
+                    </span>
+                </div>
+            </a>
+
+            <!-- Category Tabs (Desktop) -->
+            <nav class="hidden xl:flex items-center gap-1.5 bg-candy-50/90 p-1.5 rounded-full border border-candy-100">
+                <button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold transition bg-candy-500 text-white shadow-xs cursor-pointer">
+                    الكل
+                </button>
+                <button type="button" onclick="filterCategory('sour')" data-cat="sour" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
+                    حامض
+                </button>
+                <button type="button" onclick="filterCategory('gummies')" data-cat="gummies" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
+                    كلاسيك
+                </button>
+                <button type="button" onclick="filterCategory('mallows')" data-cat="mallows" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
+                    مارشميلو
+                </button>
+            </nav>
+
+            <!-- Search + Language Toggle + Owner Controls + Bag -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+                <div class="relative hidden md:block w-44">
+                    <input
+                        type="search"
+                        id="candy-search"
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن حلوى..."
+                        aria-label="ابحث عن حلوى"
+                        class="w-full px-3.5 py-2 rounded-full border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-xs font-medium text-slate-700 bg-candy-50/50 transition"
+                    >
+                </div>
+
+                <!-- Language Switcher Button (Arabic <-> English) -->
+                <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-candy-50 hover:bg-candy-100 active:scale-95 text-candy-600 border-2 border-candy-200 font-extrabold px-3 py-2 rounded-full shadow-xs transition-all cursor-pointer" title="Switch Language / تغيير اللغة">
+                    <span class="text-sm">🌐</span>
+                    <span id="lang-toggle-label" class="text-xs">English</span>
+                </button>
+
+                <!-- Shop contact settings -->
+                <button type="button" onclick="openStoreSetupModal()" class="flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-800 border-2 border-sky-200 font-bold px-2.5 sm:px-3 py-2 rounded-full shadow-xs transition-all cursor-pointer" title="Shop Contact Settings">
+                    <span class="text-sm">📲</span>
+                    <span id="header-setup-label" class="hidden lg:inline text-xs">إعدادات المتجر</span>
+                    <span id="store-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                </button>
+
+                <button type="button" id="owner-orders-btn" onclick="window.location.href='admin.html'" class="flex items-center gap-1.5 bg-white hover:bg-candy-50 active:scale-95 text-slate-700 border-2 border-candy-200 font-bold px-3 py-2 rounded-full shadow-xs transition-all cursor-pointer" title="Private Admin Dashboard">
+                    <span class="text-sm">📦</span>
+                    <span id="header-orders-label" class="hidden sm:inline text-xs font-bold text-slate-700">لوحة الطلبات</span>
+                </button>
+
+                <!-- Bag Button -->
+                <button type="button" id="header-bag-btn" onclick="toggleCartDrawer(true)" class="flex items-center gap-1.5 sm:gap-2 bg-candy-500 hover:bg-candy-600 active:scale-95 text-white font-bold px-3.5 sm:px-4 py-2 rounded-full shadow-md shadow-candy-500/25 transition-all cursor-pointer">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="text-xs sm:text-sm whitespace-nowrap">
+                        <span id="header-bag-word">الكيس</span> (<span id="header-weight" dir="ltr">0g</span>)
+                    </span>
+                    <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs font-extrabold" id="header-price">
+                        0 دج
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Category Strip & Search -->
+        <div class="xl:hidden px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-candy-500 text-white cursor-pointer">
+                الكل
+            </button>
+            <button type="button" onclick="filterCategory('sour')" data-cat="sour" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer">
+                حامض
+            </button>
+            <button type="button" onclick="filterCategory('gummies')" data-cat="gummies" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer">
+                كلاسيك
+            </button>
+            <button type="button" onclick="filterCategory('mallows')" data-cat="mallows" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer">
+                مارشميلو
+            </button>
+            <input
+                type="search"
+                id="candy-search-mobile"
+                oninput="handleSearch(this.value)"
+                placeholder="بحث..."
+                aria-label="بحث عن حلوى"
+                class="md:hidden shrink-0 w-36 px-3 py-1.5 rounded-full border border-candy-200 text-xs bg-white focus:outline-none focus:border-candy-400"
+            >
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative z-10 pt-9 pb-7 sm:pt-12 sm:pb-9 px-4 text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-white border-2 border-candy-200 px-4 py-1.5 rounded-full shadow-xs mb-4">
+            <span class="w-2 h-2 rounded-full bg-candy-500 animate-ping"></span>
+            <span id="hero-pill-text" class="text-xs font-extrabold text-candy-600">
+                اختر واخلط على ذوقك • الدفع عند الاستلام لـ 58 ولاية 🇩🇿
+            </span>
+        </div>
+
+        <h1 id="hero-title" class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-slate-900 tracking-tight leading-[1.18]">
+            حضّر <span class="text-candy-500">كيس الحلوى</span> الخاص بك بالغرام
+        </h1>
+
+        <p id="hero-desc" class="mt-3.5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            اختر الجيلي الحامض والحلويات المفضلة لديك وحدد الوزن بالضبط (<strong class="text-slate-800" dir="ltr">100g</strong>، <strong class="text-slate-800" dir="ltr">250g</strong>، <strong class="text-slate-800" dir="ltr">500g</strong>، <strong class="text-slate-800" dir="ltr">1000g</strong> أو <strong class="text-slate-800" dir="ltr">±50g</strong>)، شاهد السعر مباشرة بـ <strong class="text-candy-600">الدينار الجزائري</strong> وادفع عند الاستلام.
+        </p>
+
+        <!-- Trust Badges -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold text-slate-700">
+            <span id="badge-min" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs">⚖️ أقل طلب: 300g</span>
+            <span id="badge-free" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs text-candy-600">🚚 توصيل مجاني ابتداءً من 1000g</span>
+            <span id="badge-save" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs">💾 كيسك ومعلوماتك تُحفظ تلقائياً</span>
+        </div>
+    </section>
+
+    <!-- 3. CANDY CATALOG GRID -->
+    <main id="catalog" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 flex-1 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+                <h2 id="catalog-heading" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                    اختر حلوياتك والوزن المناسب
+                </h2>
+                <p id="catalog-subheading" class="text-xs sm:text-sm text-slate-500">
+                    الحد الأدنى للطلب <strong class="text-slate-700" dir="ltr">300g</strong> • توصيل مجاني عند بلوغ <strong class="text-candy-600" dir="ltr">1000g+</strong>
+                </p>
+            </div>
+            <span id="catalog-count-label" class="text-xs font-bold text-candy-600 bg-candy-50 border border-candy-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                8 أصناف متوفرة
+            </span>
+        </div>
+
+        <div id="candy-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Candy cards rendered dynamically by JS -->
+        </div>
+
+        <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-3xl border-2 border-dashed border-candy-200 mt-4">
+            <p class="text-3xl mb-2">🍬</p>
+            <p id="empty-search-title" class="font-display font-bold text-xl text-slate-800">لا توجد حلوى مطابقة لبحثك</p>
+            <p id="empty-search-desc" class="text-xs text-slate-500 mt-1">جرّب مسح البحث أو العودة إلى قسم "الكل".</p>
+            <button type="button" id="empty-search-btn" onclick="resetFilters()" class="mt-4 bg-candy-500 hover:bg-candy-600 text-white font-bold text-xs px-5 py-2.5 rounded-full transition cursor-pointer">
+                عرض كل الحلويات
+            </button>
+        </div>
+    </main>
+
+    <!-- 4. FLOATING MINI-BAG SUMMARY BAR -->
+    <div id="floating-bag-bar" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-6 sm:right-auto z-30 sm:w-80 bg-white/95 backdrop-blur-md rounded-3xl border-2 border-candy-300 shadow-2xl p-4 transition-transform duration-300">
+        <div class="flex items-center justify-between gap-3">
+            <div>
+                <span id="float-bag-label" class="text-[11px] font-extrabold text-candy-500 block">
+                    كيس الحلوى الخاص بك
+                </span>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                    <span id="float-weight" class="font-display font-extrabold text-xl text-slate-900" dir="ltr">0g</span>
+                    <span class="text-slate-300">•</span>
+                    <span id="float-price" class="font-display font-extrabold text-xl text-candy-600">0 دج</span>
+                </div>
+            </div>
+
+            <button type="button" id="float-view-bag-btn" onclick="toggleCartDrawer(true)" class="bg-candy-500 hover:bg-candy-600 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-md shadow-candy-500/25 transition cursor-pointer whitespace-nowrap">
+                عرض الكيس ←
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="mt-3">
+            <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                <span id="shipping-hint">أضف 1000g للحصول على توصيل مجاني! 🚚</span>
+                <span id="shipping-pct" class="font-extrabold text-candy-600" dir="ltr">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-candy-100 rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-gradient-to-l from-candy-400 to-candy-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. SLIDE-OVER SHOPPING BAG DRAWER -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer" aria-label="Shopping Bag Drawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-white z-50 shadow-2xl border-r-2 border-candy-200 transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="sprinkle-strip h-4 w-full shrink-0"></div>
+
+        <div class="px-6 py-4 border-b border-candy-100 flex items-center justify-between">
+            <div>
+                <h2 id="drawer-title" class="font-display font-extrabold text-2xl text-slate-900">كيس الحلوى الخاص بك</h2>
+                <p id="drawer-shipping-hint" class="text-xs font-bold text-candy-500">أضف 1000g للحصول على توصيل مجاني!</p>
+            </div>
+            <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close" class="w-9 h-9 rounded-full bg-candy-50 hover:bg-candy-100 text-slate-600 flex items-center justify-center border border-candy-200 transition cursor-pointer">
+                ✕
+            </button>
+        </div>
+
+        <!-- Free Delivery Goal Strip -->
+        <div class="px-6 py-3 bg-candy-50/70 border-b border-candy-100">
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                <span id="drawer-goal-label">هدف التوصيل المجاني (1000g)</span>
+                <span id="drawer-weight-badge" class="text-candy-600" dir="ltr">0g / 1000g</span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-candy-200">
+                <div id="drawer-shipping-bar" class="h-full bg-gradient-to-l from-candy-400 to-candy-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bag-items-container" class="flex-1 overflow-y-auto p-6 space-y-3.5">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Bag Footer -->
+        <div class="p-6 bg-candy-50/70 border-t-2 border-candy-100 space-y-3">
+            <div id="min-order-notice" class="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-3.5 py-2 text-xs font-bold flex items-center justify-between">
+                <span id="min-order-label">⚖️ الحد الأدنى للطلب: <strong dir="ltr">300g</strong></span>
+                <span id="min-order-remaining" class="font-extrabold text-amber-900">أضف 300g</span>
+            </div>
+
+            <div class="flex justify-between text-sm text-slate-600">
+                <span id="drawer-weight-row-label">الوزن الإجمالي للكيس</span>
+                <span id="drawer-total-weight" class="font-bold text-slate-800" dir="ltr">0g</span>
+            </div>
+            <div class="flex justify-between text-sm text-slate-600">
+                <span id="drawer-delivery-row-label">التوصيل (58 ولاية)</span>
+                <span id="drawer-shipping-cost" class="font-bold text-slate-800">ابتداءً من 250 دج</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-candy-200">
+                <span id="drawer-subtotal-label" class="font-bold text-base text-slate-800">مجموع الحلويات</span>
+                <span id="drawer-grand-total" class="font-display font-extrabold text-2xl text-candy-600">0 دج</span>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="clearBag()" id="clear-bag-btn" class="hidden px-4 py-3.5 rounded-2xl border-2 border-candy-200 bg-white hover:bg-candy-50 text-slate-600 font-bold text-sm transition cursor-pointer">
+                    إفراغ
+                </button>
+                <button type="button" onclick="openCheckoutFormModal()" id="checkout-btn" disabled class="flex-1 bg-candy-500 disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-candy-600 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-candy-500/25 transition cursor-pointer text-sm">
+                    أقل وزن للطلب 300g
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 6. PAYMENT ON DELIVERY CHECKOUT MODAL -->
+    <div id="checkout-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-3xl border-2 border-candy-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl relative overflow-hidden my-8">
+            <div class="sprinkle-strip h-4 w-full absolute top-0 left-0"></div>
+
+            <div class="flex items-center justify-between mt-2 mb-3">
+                <div>
+                    <span id="cod-badge-label" class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                        💵 الدفع عند الاستلام (COD)
+                    </span>
+                    <h3 id="cod-modal-title" class="font-display font-extrabold text-2xl text-slate-900 mt-1">تأكيد طلبك الآن</h3>
+                </div>
+                <button type="button" onclick="closeCheckoutFormModal()" aria-label="Close" class="w-9 h-9 rounded-full bg-candy-50 hover:bg-candy-100 text-slate-600 flex items-center justify-center border border-candy-200 transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Auto-save status & clear saved profile button -->
+            <div class="flex items-center justify-between gap-2 bg-sky-50/80 border border-sky-200 rounded-2xl px-3 py-2 mb-3 text-[11px] text-sky-900">
+                <span id="autosave-hint-text">💾 يتم حفظ معلوماتك تلقائياً لتسهيل طلبك القادم</span>
+                <button type="button" id="clear-saved-profile-btn" onclick="clearSavedCustomerProfile()" class="shrink-0 text-rose-600 hover:underline font-bold cursor-pointer">
+                    مسح المعلومات المحفوظة
+                </button>
+            </div>
+
+            <form id="cod-order-form" onsubmit="submitCodOrder(event)" novalidate class="space-y-3.5">
+                <div id="checkout-form-banner" class="hidden rounded-2xl p-3 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-bold text-slate-700 mb-1">
+                            <span id="label-customer-name">الاسم واللقب</span> <span class="text-candy-500">*</span>
+                        </label>
+                        <input type="text" id="customer-name" required maxlength="100" oninput="saveCustomerProfileFromInputs()" placeholder="مثال: ياسمين منصوري"
+                            class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-medium text-slate-800 bg-white transition">
+                        <p id="name-error" class="text-[11px] font-bold text-rose-500 mt-1 hidden">يرجى إدخال الاسم واللقب الكامل.</p>
+                    </div>
+
+                    <div>
+                        <label for="customer-phone" class="block text-xs font-bold text-slate-700 mb-1">
+                            <span id="label-customer-phone">رقم الهاتف (05 / 06 / 07)</span> <span class="text-candy-500">*</span>
+                        </label>
+                        <input type="tel" id="customer-phone" required maxlength="14" dir="ltr" oninput="saveCustomerProfileFromInputs()" placeholder="0550 12 34 56"
+                            class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-medium text-slate-800 bg-white text-left transition">
+                        <p id="phone-error" class="text-[11px] font-bold text-rose-500 mt-1 hidden">أدخل رقم هاتف جزائري صحيح من 10 أرقام (05 أو 06 أو 07).</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="customer-wilaya" class="block text-xs font-bold text-slate-700 mb-1">
+                            <span id="label-customer-wilaya">الولاية (58 ولاية)</span> <span class="text-candy-500">*</span>
+                        </label>
+                        <select id="customer-wilaya" onchange="saveCustomerProfileFromInputs(); updateCheckoutTotals();" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-bold text-slate-800 bg-white transition cursor-pointer">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label id="label-delivery-mode" class="block text-xs font-bold text-slate-700 mb-1">
+                            طريقة التوصيل
+                        </label>
+                        <div class="grid grid-cols-2 gap-1.5 bg-candy-50 p-1 rounded-2xl border border-candy-200">
+                            <button type="button" id="mode-domicile" onclick="setDeliveryMode('domicile')" class="py-1.5 px-2 rounded-xl text-xs font-bold bg-candy-500 text-white shadow-2xs transition cursor-pointer">
+                                🏠 للمنزل
+                            </button>
+                            <button type="button" id="mode-stopdesk" onclick="setDeliveryMode('stopdesk')" class="py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
+                                🏢 مكتب التوصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="customer-commune" class="block text-xs font-bold text-slate-700 mb-1">
+                            <span id="label-customer-commune">البلدية</span> <span class="text-candy-500">*</span>
+                        </label>
+                        <input type="text" id="customer-commune" required maxlength="100" oninput="saveCustomerProfileFromInputs()" placeholder="مثال: القبة"
+                            class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-medium text-slate-800 bg-white transition">
+                        <p id="commune-error" class="text-[11px] font-bold text-rose-500 mt-1 hidden">يرجى إدخال البلدية.</p>
+                    </div>
+                    <div>
+                        <label for="customer-address" class="block text-xs font-bold text-slate-700 mb-1">
+                            <span id="label-customer-address">العنوان الكامل (الشارع، الحي، رقم المنزل)</span> <span class="text-candy-500">*</span>
+                        </label>
+                        <input type="text" id="customer-address" required maxlength="250" oninput="saveCustomerProfileFromInputs()" placeholder="مثال: حي 20 أوت، عمارة 5، شقة 12"
+                            class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-medium text-slate-800 bg-white transition">
+                        <p id="address-error" class="text-[11px] font-bold text-rose-500 mt-1 hidden">يرجى إدخال عنوان التوصيل الكامل.</p>
+                    </div>
+                </div>
+
+                <!-- Summary Box -->
+                <div class="bg-candy-50/80 rounded-2xl p-3.5 border border-candy-200">
+                    <div class="flex items-center justify-between text-[11px] font-extrabold text-candy-600 mb-1.5">
+                        <span id="cod-summary-heading">ملخص الطلبية</span>
+                        <span id="cod-summary-weight" dir="ltr">0g</span>
+                    </div>
+                    <div id="cod-summary-items" class="space-y-1 text-xs text-slate-700 max-h-24 overflow-y-auto px-1"></div>
+                    <div class="flex justify-between text-xs font-bold text-slate-600 pt-2 mt-2 border-t border-candy-200/70">
+                        <span id="cod-delivery-label">التوصيل (16 - الجزائر • للمنزل):</span>
+                        <span id="cod-delivery-fee" class="font-extrabold text-slate-800">400 دج</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-1.5 mt-1.5 border-t border-candy-200">
+                        <span id="cod-grand-total-label" class="text-xs font-extrabold text-slate-800">المبلغ الإجمالي عند الاستلام:</span>
+                        <span id="cod-summary-total" class="font-display font-extrabold text-xl text-candy-600">0 دج</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="place-order-submit-btn" class="w-full bg-candy-500 hover:bg-candy-600 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-candy-500/25 transition cursor-pointer text-sm sm:text-base">
+                    تأكيد الطلب — الدفع عند الاستلام
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. ORDER SUCCESS MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-3xl border-2 border-candy-200 max-w-md w-full p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden my-6">
+            <div class="sprinkle-strip h-4 w-full absolute top-0 left-0"></div>
+            <div class="w-16 h-16 rounded-full bg-candy-100 text-candy-500 flex items-center justify-center mx-auto mt-2 mb-3 text-3xl">
+                🎉
+            </div>
+            <h3 id="success-modal-title" class="font-display font-extrabold text-2xl text-slate-900">تم استلام طلبك بنجاح!</h3>
+            <p id="success-modal-body" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                سيتم حفظ طلبك وإرسال تأكيده إلى المتجر. الدفع نقداً عند الاستلام.
+            </p>
+            <div id="success-details-box" class="mt-4 bg-candy-50 rounded-2xl p-4 border border-candy-100 text-right space-y-1.5 text-sm">
+                <div class="flex justify-between">
+                    <span id="success-lbl-id" class="text-slate-500">رقم الطلب:</span>
+                    <span class="font-bold text-slate-800" id="modal-order-id" dir="ltr">#CND-1000</span>
+                </div>
+                <div class="flex justify-between">
+                    <span id="success-lbl-weight" class="text-slate-500">وزن الكيس:</span>
+                    <span class="font-bold text-slate-800" id="modal-weight" dir="ltr">0g</span>
+                </div>
+                <div class="flex justify-between">
+                    <span id="success-lbl-delivery" class="text-slate-500">التوصيل:</span>
+                    <span class="font-bold text-slate-800" id="modal-delivery-info">للمنزل</span>
+                </div>
+                <div class="flex justify-between pt-1 border-t border-candy-200">
+                    <span id="success-lbl-total" class="text-slate-600 font-bold">المبلغ المطلوب عند الاستلام:</span>
+                    <span class="font-extrabold text-candy-600" id="modal-total">0 دج</span>
+                </div>
+            </div>
+
+            <!-- Active WhatsApp Launch & Fallback Box -->
+            <div id="modal-wa-ready-box" class="mt-4 space-y-2">
+                <p id="modal-dispatch-status" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2">
+                    ✅ تم تجهيز رسالة تأكيد واتساب للمتجر
+                </p>
+                <button type="button" id="modal-whatsapp-btn" onclick="triggerOrderWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-2xl text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span id="modal-wa-btn-label">💬 إرسال الطلب عبر واتساب</span>
+                </button>
+                <div id="modal-wa-fallback" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-2.5 text-start text-[11px] text-slate-600 space-y-1.5">
+                    <p id="modal-wa-fallback-hint" class="font-bold text-slate-700">إذا لم يُفتح واتساب تلقائياً، اضغط على الرابط أو انسخه:</p>
+                    <div class="flex items-center gap-2" dir="ltr">
+                        <a id="modal-wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 truncate font-mono text-emerald-700 underline text-left">
+                            Open WhatsApp Link
+                        </a>
+                        <button type="button" id="modal-copy-link-btn" onclick="copyLastWhatsAppLink()" class="shrink-0 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                            نسخ الرابط
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="success-back-btn" onclick="closeCheckoutModal()" class="mt-2.5 w-full bg-candy-500 hover:bg-candy-600 text-white font-bold py-3 px-4 rounded-2xl text-sm transition cursor-pointer">
+                العودة إلى المتجر
+            </button>
+        </div>
+    </div>
+
+    <!-- 8. STORE SETUP MODAL (OWNER ONLY: WHATSAPP & TELEGRAM BOT) -->
+    <div id="store-setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-3xl border-2 border-candy-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl relative overflow-hidden my-8">
+            <div class="sprinkle-strip h-4 w-full absolute top-0 left-0"></div>
+            <div class="flex items-center justify-between mt-2 mb-4">
+                <div>
+                    <span id="setup-badge-label" class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                        📲 إعدادات صاحب المتجر
+                    </span>
+                    <h3 id="setup-modal-title" class="font-display font-extrabold text-2xl text-slate-900 mt-1">إعداد واتساب وتيليغرام</h3>
+                </div>
+                <button type="button" onclick="closeStoreSetupModal()" aria-label="Close" class="w-9 h-9 rounded-full bg-candy-50 hover:bg-candy-100 text-slate-600 flex items-center justify-center border border-candy-200 transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div id="setup-info-box" class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1 mb-4">
+                <p class="font-bold text-sky-900">إشعارات الطلبات:</p>
+                <p>رقم واتساب المتجر الافتراضي مضبوط على <code class="font-mono font-bold" dir="ltr">0775854200</code> (<code class="font-mono" dir="ltr">213775854200</code>).</p>
+                <p class="text-rose-700 font-bold">لا تضع بيانات بوت تيليغرام في هذه الصفحة. يلزم خادم آمن لإرسال إشعارات تيليغرام.</p>
+            </div>
+
+            <div class="space-y-3.5">
+                <div>
+                    <label for="setup-whatsapp" id="setup-wa-label" class="block text-xs font-bold text-slate-700 mb-1">
+                        رقم واتساب المتجر (05 / 06 / 07 أو +213)
+                    </label>
+                    <input type="tel" id="setup-whatsapp" dir="ltr" oninput="refreshWhatsAppSetupPreview()" placeholder="0775854200"
+                        class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-emerald-400 focus:outline-none text-xs font-mono text-slate-800 bg-white text-left">
+                    <div id="wa-preview-box" class="mt-2 bg-emerald-50/80 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="setup-digits-label" class="font-bold text-emerald-900">الرقم الدولي المعتمد:</span>
+                            <span id="wa-normalized-digits" class="font-mono font-bold text-emerald-700" dir="ltr">213775854200</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="setup-url-label" class="font-bold text-emerald-900">رابط واتساب:</span>
+                            <a id="wa-preview-link" href="#" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-mono text-emerald-700 underline truncate max-w-[230px]">
+                                https://api.whatsapp.com/send?phone=213775854200
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="setup-feedback" class="hidden rounded-2xl p-3 text-xs font-bold"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+                    <button type="button" id="setup-save-btn" onclick="saveStoreConfig()" class="bg-candy-500 hover:bg-candy-600 text-white font-bold py-3 px-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
+                        💾 حفظ الإعدادات
+                    </button>
+                    <button type="button" id="setup-test-wa-btn" onclick="sendTestWhatsAppAlert()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
+                        💬 تجربة واتساب
+                    </button>
+                    <button type="button" id="setup-test-tg-btn" onclick="sendTestTelegramAlert()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
+                        🚀 تجربة تيليغرام
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div class="bg-slate-900/95 text-white px-5 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2">
+            <span class="text-candy-300">✨</span>
+            <span id="toast-message">تمت الإضافة إلى كيس الحلوى!</span>
+        </div>
+    </div>
+
+    <script>
+        const LANG_STORAGE_KEY = 'candy_shop_dz_lang_v1';
+        let currentLang = 'ar';
+        try {
+            const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+            if (savedLang === 'en' || savedLang === 'ar') {
+                currentLang = savedLang;
+            }
+        } catch (err) {
+            console.warn('Could not load language preference:', err);
+        }
+
+        function isAr() {
+            return currentLang === 'ar';
+        }
+
+        function formatDZD(amount) {
+            const numStr = Math.round(Number(amount) || 0).toLocaleString('en-US');
+            return isAr() ? `${numStr} دج` : `${numStr} DA`;
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        // Normalizes Algerian & international phone inputs into international digits (e.g. 213775854200)
+        function normalizeWhatsAppPhone(rawInput) {
+            const digitsOnly = String(rawInput || '').replace(/\D/g, '');
+            if (!digitsOnly) return '';
+
+            let normalized = digitsOnly;
+            if (normalized.startsWith('00213')) {
+                normalized = '213' + normalized.slice(5);
+            } else if (normalized.startsWith('0') && normalized.length === 10) {
+                normalized = '213' + normalized.slice(1);
+            } else if (normalized.length === 9 && /^[567]\d{8}$/.test(normalized)) {
+                normalized = '213' + normalized;
+            }
+
+            if (/^213[567]\d{8}$/.test(normalized)) {
+                return normalized;
+            }
+            if (!normalized.startsWith('213') && normalized.length >= 8 && normalized.length <= 15) {
+                return normalized;
+            }
+            return '';
+        }
+
+        function buildWhatsAppSendUrl(rawPhone, messageText) {
+            const intlPhone = normalizeWhatsAppPhone(rawPhone);
+            if (!intlPhone) return '';
+            return `https://api.whatsapp.com/send?phone=${intlPhone}&text=${encodeURIComponent(messageText || '')}`;
+        }
+
+        // All 58 Algerian Wilayas in both Arabic and English
+        const ALGERIA_WILAYAS = [
+            { code: '16', nameAr: 'الجزائر', nameEn: 'Alger', rate: 400 },
+            { code: '09', nameAr: 'البليدة', nameEn: 'Blida', rate: 400 },
+            { code: '35', nameAr: 'بومرداس', nameEn: 'Boumerdès', rate: 400 },
+            { code: '42', nameAr: 'تيبازة', nameEn: 'Tipaza', rate: 400 },
+            { code: '31', nameAr: 'وهران', nameEn: 'Oran', rate: 550 },
+            { code: '25', nameAr: 'قسنطينة', nameEn: 'Constantine', rate: 550 },
+            { code: '19', nameAr: 'سطيف', nameEn: 'Sétif', rate: 550 },
+            { code: '23', nameAr: 'عنابة', nameEn: 'Annaba', rate: 600 },
+            { code: '06', nameAr: 'بجاية', nameEn: 'Béjaïa', rate: 550 },
+            { code: '15', nameAr: 'تيزي وزو', nameEn: 'Tizi Ouzou', rate: 500 },
+            { code: '01', nameAr: 'أدرار', nameEn: 'Adrar', rate: 850 },
+            { code: '02', nameAr: 'الشلف', nameEn: 'Chlef', rate: 550 },
+            { code: '03', nameAr: 'الأغواط', nameEn: 'Laghouat', rate: 700 },
+            { code: '04', nameAr: 'أم البواقي', nameEn: 'Oum El Bouaghi', rate: 600 },
+            { code: '05', nameAr: 'باتنة', nameEn: 'Batna', rate: 600 },
+            { code: '07', nameAr: 'بسكرة', nameEn: 'Biskra', rate: 650 },
+            { code: '08', nameAr: 'بشار', nameEn: 'Béchar', rate: 850 },
+            { code: '10', nameAr: 'البويرة', nameEn: 'Bouira', rate: 500 },
+            { code: '11', nameAr: 'تمنراست', nameEn: 'Tamanrasset', rate: 950 },
+            { code: '12', nameAr: 'تبسة', nameEn: 'Tébessa', rate: 650 },
+            { code: '13', nameAr: 'تلمسان', nameEn: 'Tlemcen', rate: 600 },
+            { code: '14', nameAr: 'تيارت', nameEn: 'Tiaret', rate: 600 },
+            { code: '17', nameAr: 'الجلفة', nameEn: 'Djelfa', rate: 650 },
+            { code: '18', nameAr: 'جيجل', nameEn: 'Jijel', rate: 550 },
+            { code: '20', nameAr: 'سعيدة', nameEn: 'Saïda', rate: 600 },
+            { code: '21', nameAr: 'سكيكدة', nameEn: 'Skikda', rate: 600 },
+            { code: '22', nameAr: 'سيدي بلعباس', nameEn: 'Sidi Bel Abbès', rate: 600 },
+            { code: '24', nameAr: 'قالمة', nameEn: 'Guelma', rate: 600 },
+            { code: '26', nameAr: 'المدية', nameEn: 'Médéa', rate: 450 },
+            { code: '27', nameAr: 'مستغانم', nameEn: 'Mostaganem', rate: 550 },
+            { code: '28', nameAr: 'المسيلة', nameEn: "M'Sila", rate: 600 },
+            { code: '29', nameAr: 'معسكر', nameEn: 'Mascara', rate: 600 },
+            { code: '30', nameAr: 'ورقلة', nameEn: 'Ouargla', rate: 750 },
+            { code: '32', nameAr: 'البيض', nameEn: 'El Bayadh', rate: 750 },
+            { code: '33', nameAr: 'إليزي', nameEn: 'Illizi', rate: 950 },
+            { code: '34', nameAr: 'برج بوعريريج', nameEn: 'Bordj Bou Arréridj', rate: 550 },
+            { code: '36', nameAr: 'الطارف', nameEn: 'El Tarf', rate: 650 },
+            { code: '37', nameAr: 'تندوف', nameEn: 'Tindouf', rate: 950 },
+            { code: '38', nameAr: 'تيسمسيلت', nameEn: 'Tissemsilt', rate: 600 },
+            { code: '39', nameAr: 'الوادي', nameEn: 'El Oued', rate: 750 },
+            { code: '40', nameAr: 'خنشلة', nameEn: 'Khenchela', rate: 600 },
+            { code: '41', nameAr: 'سوق أهراس', nameEn: 'Souk Ahras', rate: 650 },
+            { code: '43', nameAr: 'ميلة', nameEn: 'Mila', rate: 550 },
+            { code: '44', nameAr: 'عين الدفلى', nameEn: 'Aïn Defla', rate: 500 },
+            { code: '45', nameAr: 'النعامة', nameEn: 'Naâma', rate: 750 },
+            { code: '46', nameAr: 'عين تموشنت', nameEn: 'Aïn Témouchent', rate: 600 },
+            { code: '47', nameAr: 'غرداية', nameEn: 'Ghardaïa', rate: 750 },
+            { code: '48', nameAr: 'غليزان', nameEn: 'Relizane', rate: 550 },
+            { code: '49', nameAr: 'تيميمون', nameEn: 'Timimoun', rate: 900 },
+            { code: '50', nameAr: 'برج باجي مختار', nameEn: 'Bordj Badji Mokhtar', rate: 950 },
+            { code: '51', nameAr: 'أولاد جلال', nameEn: 'Ouled Djellal', rate: 700 },
+            { code: '52', nameAr: 'بني عباس', nameEn: 'Béni Abbès', rate: 850 },
+            { code: '53', nameAr: 'عين صالح', nameEn: 'In Salah', rate: 900 },
+            { code: '54', nameAr: 'عين قزام', nameEn: 'In Guezzam', rate: 950 },
+            { code: '55', nameAr: 'تقرت', nameEn: 'Touggourt', rate: 750 },
+            { code: '56', nameAr: 'جانت', nameEn: 'Djanet', rate: 950 },
+            { code: '57', nameAr: 'المغير', nameEn: "El M'Ghair", rate: 750 },
+            { code: '58', nameAr: 'المنيعة', nameEn: 'El Meniaa', rate: 800 }
+        ];
+
+        function getWilayaName(w) {
+            return isAr() ? w.nameAr : w.nameEn;
+        }
+
+        // 8 Candy Varieties (Bilingual names & tags + your 4 product photos with SVG fallback)
+        const CANDIES = [
+            {
+                id: 'sour-rainbow-worms',
+                nameAr: 'ديدان قوس قزح الحامضة',
+                nameEn: 'Sour Rainbow Gummy Worms',
+                category: 'sour',
+                pricePer100g: 260,
+                tagAr: 'الأكثر طلباً 🔥',
+                tagEn: 'Best Seller 🔥',
+                tagColor: 'bg-candy-100 text-candy-600',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/photo_2026-12-08_23-10-54.jpg',
+                svg: `
+                    <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-xs">
+                        <defs>
+                            <linearGradient id="wormGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#22C55E"/>
+                                <stop offset="33%" stop-color="#38BDF8"/>
+                                <stop offset="66%" stop-color="#FACC15"/>
+                                <stop offset="100%" stop-color="#F43F5E"/>
+                            </linearGradient>
+                            <linearGradient id="wormGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#EC4899"/>
+                                <stop offset="50%" stop-color="#FB923C"/>
+                                <stop offset="100%" stop-color="#A3E635"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 82 C 30 32, 54 32, 68 62 C 82 92, 106 88, 122 44" stroke="url(#wormGrad1)" stroke-width="15" stroke-linecap="round" fill="none"/>
+                        <path d="M18 82 C 30 32, 54 32, 68 62 C 82 92, 106 88, 122 44" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-dasharray="1.5 6" opacity="0.55" fill="none"/>
+                        <path d="M24 44 C 42 86, 68 92, 86 56 C 98 32, 114 48, 120 76" stroke="url(#wormGrad2)" stroke-width="14" stroke-linecap="round" fill="none"/>
+                        <path d="M24 44 C 42 86, 68 92, 86 56 C 98 32, 114 48, 120 76" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="1.5 5.5" opacity="0.55" fill="none"/>
+                    </svg>`
+            },
+            {
+                id: 'sour-watermelon-slices',
+                nameAr: 'شرائح البطيخ الحامضة',
+                nameEn: 'Sour Watermelon Slices',
+                category: 'sour',
+                pricePer100g: 250,
+                tagAr: 'حامض ومنعش 🍉',
+                tagEn: 'Tangy Melon 🍉',
+                tagColor: 'bg-emerald-100 text-emerald-700',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/photo_2026-12-08_23-10-48.jpg',
+                svg: `
+                    <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-xs">
+                        <g transform="translate(52, 18) rotate(14)">
+                            <path d="M6 52 Q 36 82 66 52 L 56 38 Q 36 56 16 38 Z" fill="#22C55E"/>
+                            <path d="M13 43 Q 36 65 59 43 L 52 34 Q 36 48 20 34 Z" fill="#F8FAFC"/>
+                            <path d="M18 36 Q 36 52 54 36 L 36 10 Z" fill="#FB7185"/>
+                        </g>
+                        <g transform="translate(18, 34) rotate(-12)">
+                            <path d="M6 54 Q 38 86 70 54 L 60 40 Q 38 60 16 40 Z" fill="#16A34A"/>
+                            <path d="M13 45 Q 38 69 63 45 L 55 35 Q 38 51 21 35 Z" fill="#FFFFFF"/>
+                            <path d="M19 38 Q 38 56 57 38 L 38 10 Z" fill="#F43F5E"/>
+                            <circle cx="38" cy="24" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="32" cy="32" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="44" cy="32" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="38" cy="39" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                        </g>
+                    </svg>`
+            },
+            {
+                id: 'sour-strawberry-pineapple',
+                nameAr: 'ميكس الفراولة والأناناس الحامض',
+                nameEn: 'Sour Strawberry & Pineapple Mix',
+                category: 'sour',
+                pricePer100g: 270,
+                tagAr: 'ميكس فواكه 🍓🍍',
+                tagEn: 'Fruity Duo 🍓🍍',
+                tagColor: 'bg-amber-100 text-amber-800',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/photo_2026-12-08_23-10-33.jpg',
+                svg: `
+                    <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-xs">
+                        <g transform="translate(18, 22) rotate(-8)">
+                            <path d="M22 24 C 16 14, 28 12, 34 20 C 40 12, 52 14, 46 24 Z" fill="#4ADE80"/>
+                            <path d="M16 26 C 14 48, 26 70, 34 74 C 42 70, 54 48, 52 26 C 44 22, 24 22, 16 26 Z" fill="#E11D48"/>
+                            <circle cx="27" cy="34" r="1.5" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="41" cy="34" r="1.5" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="34" cy="44" r="1.5" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="34" cy="60" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                        </g>
+                        <g transform="translate(68, 26) rotate(10)">
+                            <path d="M24 24 L 18 10 L 28 18 L 34 8 L 40 18 L 50 10 L 44 24 Z" fill="#22C55E"/>
+                            <rect x="17" y="23" width="34" height="46" rx="15" fill="#FACC15"/>
+                            <path d="M23 33 L 45 57 M45 33 L 23 57" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="34" cy="33" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="34" cy="57" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                        </g>
+                    </svg>`
+            },
+            {
+                id: 'sour-peach-berry-hearts',
+                nameAr: 'قلوب الخوخ والتوت الحامضة',
+                nameEn: 'Sour Peach & Berry Hearts',
+                category: 'sour',
+                pricePer100g: 280,
+                tagAr: 'تشكيلة مميزة 🧡',
+                tagEn: 'Sweet Hearts 🧡',
+                tagColor: 'bg-rose-100 text-rose-700',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/photo_2026-12-08_23-10-42.jpg',
+                svg: `
+                    <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-xs">
+                        <defs>
+                            <linearGradient id="heartTwoTone1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FB923C"/>
+                                <stop offset="52%" stop-color="#F97316"/>
+                                <stop offset="55%" stop-color="#E11D48"/>
+                                <stop offset="100%" stop-color="#BE123C"/>
+                            </linearGradient>
+                            <linearGradient id="heartTwoTone2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#FACC15"/>
+                                <stop offset="48%" stop-color="#FB923C"/>
+                                <stop offset="52%" stop-color="#F43F5E"/>
+                                <stop offset="100%" stop-color="#E11D48"/>
+                            </linearGradient>
+                        </defs>
+                        <g transform="translate(58, 16) rotate(14)">
+                            <path d="M30 54 C 30 54, 4 37, 4 19 C 4 9, 12 3, 20 3 C 25 3, 28 6, 30 10 C 32 6, 35 3, 40 3 C 48 3, 56 9, 56 19 C 56 37, 30 54, 30 54 Z" fill="url(#heartTwoTone2)"/>
+                            <circle cx="20" cy="18" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="40" cy="18" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                        </g>
+                        <g transform="translate(18, 30) rotate(-10)">
+                            <path d="M34 62 C 34 62, 4 42, 4 21 C 4 10, 13 3, 22 3 C 28 3, 32 7, 34 11 C 36 7, 40 3, 46 3 C 55 3, 64 10, 64 21 C 64 42, 34 62, 34 62 Z" fill="url(#heartTwoTone1)"/>
+                            <circle cx="20" cy="18" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="48" cy="18" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="34" cy="34" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                        </g>
+                    </svg>`
+            },
+            {
+                id: 'cola-bottles',
+                nameAr: 'زجاجات الكولا الحامضة',
+                nameEn: 'Sour Cola Bottles',
+                category: 'sour',
+                pricePer100g: 240,
+                tagAr: 'نكهة الكولا 🥤',
+                tagEn: 'Fizzy Cola 🥤',
+                tagColor: 'bg-amber-100 text-amber-800',
+                studioWhite: false,
+                imageUrl: '',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
+                        <g transform="rotate(-14 48 62)">
+                            <rect x="42" y="22" width="12" height="7" rx="2" fill="#FF5D9E"/>
+                            <path d="M43 29 H53 L58 45 V90 C58 95 54 98 48 98 C42 98 38 95 38 90 V45 L43 29 Z" fill="#92400E"/>
+                            <path d="M43 29 H53 L57 43 H39 L43 29 Z" fill="#FDE68A" opacity="0.85"/>
+                        </g>
+                        <g transform="rotate(15 74 64)">
+                            <rect x="68" y="24" width="12" height="7" rx="2" fill="#38BDF8"/>
+                            <path d="M69 31 H79 L84 47 V92 C84 97 80 100 74 100 C68 100 64 97 64 92 V47 L69 31 Z" fill="#78350F"/>
+                            <path d="M69 31 H79 L83 45 H65 L69 31 Z" fill="#FEF3C7" opacity="0.85"/>
+                        </g>
+                    </svg>`
+            },
+            {
+                id: 'sour-belts',
+                nameAr: 'أشرطة حامضة ملونة',
+                nameEn: 'Rainbow Sour Belts',
+                category: 'sour',
+                pricePer100g: 250,
+                tagAr: 'حامض قوي ⚡',
+                tagEn: 'Extra Sour ⚡',
+                tagColor: 'bg-sky-100 text-sky-700',
+                studioWhite: false,
+                imageUrl: '',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
+                        <path d="M22 88 C 35 25, 55 25, 68 88" stroke="#FF5D9E" stroke-width="14" stroke-linecap="round" fill="none"/>
+                        <path d="M22 88 C 35 25, 55 25, 68 88" stroke="#FACC15" stroke-width="9" stroke-linecap="round" fill="none"/>
+                        <path d="M22 88 C 35 25, 55 25, 68 88" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M52 92 C 65 30, 85 30, 98 92" stroke="#4ADE80" stroke-width="14" stroke-linecap="round" fill="none"/>
+                        <path d="M52 92 C 65 30, 85 30, 98 92" stroke="#FF66A1" stroke-width="9" stroke-linecap="round" fill="none"/>
+                    </svg>`
+            },
+            {
+                id: 'marshmallow-puffs',
+                nameAr: 'مارشميلو وردي ناعم',
+                nameEn: 'Pink Marshmallow Puffs',
+                category: 'mallows',
+                pricePer100g: 210,
+                tagAr: 'ناعم وخفيف ☁️',
+                tagEn: 'Fluffy Pink ☁️',
+                tagColor: 'bg-pink-100 text-pink-700',
+                studioWhite: false,
+                imageUrl: '',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
+                        <g transform="rotate(-12 45 55)">
+                            <rect x="25" y="32" width="40" height="46" rx="14" fill="#FFFFFF" stroke="#FFC6DC" stroke-width="2"/>
+                            <path d="M25 55 H65 V64 C65 72 58 78 51 78 H39 C32 78 25 72 25 64 V55 Z" fill="#FF85B3"/>
+                        </g>
+                        <g transform="rotate(14 78 66)">
+                            <rect x="56" y="42" width="42" height="48" rx="15" fill="#FF99C0" stroke="#FF66A1" stroke-width="2"/>
+                            <path d="M56 66 H98 V75 C98 83 91 90 83 90 H71 C63 90 56 83 56 75 V66 Z" fill="#FFFFFF"/>
+                        </g>
+                    </svg>`
+            },
+            {
+                id: 'gummy-bears',
+                nameAr: 'دببة الجيلي الكلاسيكية',
+                nameEn: 'Classic Gummy Bears',
+                category: 'gummies',
+                pricePer100g: 230,
+                tagAr: 'حلو وكلاسيكي 🧸',
+                tagEn: 'Classic Sweet 🧸',
+                tagColor: 'bg-violet-100 text-violet-700',
+                studioWhite: false,
+                imageUrl: '',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
+                        <circle cx="44" cy="36" r="9" fill="#FF4D8D"/>
+                        <circle cx="76" cy="36" r="9" fill="#FF4D8D"/>
+                        <circle cx="60" cy="48" r="20" fill="#FF6BA0"/>
+                        <ellipse cx="60" cy="82" rx="23" ry="25" fill="#FF5793"/>
+                        <circle cx="37" cy="74" r="8" fill="#FF6BA0"/>
+                        <circle cx="83" cy="74" r="8" fill="#FF6BA0"/>
+                        <circle cx="46" cy="102" r="9" fill="#FF4D8D"/>
+                        <circle cx="74" cy="102" r="9" fill="#FF4D8D"/>
+                        <circle cx="53" cy="45" r="2.5" fill="#4A0E24"/>
+                        <circle cx="67" cy="45" r="2.5" fill="#4A0E24"/>
+                        <ellipse cx="60" cy="52" rx="6" ry="4.5" fill="#FFC2D9"/>
+                        <circle cx="60" cy="50.5" r="2" fill="#4A0E24"/>
+                    </svg>`
+            }
+        ];
+
+        function getCandyName(candy) {
+            return isAr() ? candy.nameAr : candy.nameEn;
+        }
+
+        function getCandyTag(candy) {
+            return isAr() ? candy.tagAr : candy.tagEn;
+        }
+
+        const WEIGHT_PRESETS = [100, 250, 500, 1000];
+        const MIN_ORDER_GRAMS = 300;
+        const FREE_SHIPPING_GOAL_GRAMS = 1000;
+        const DEFAULT_SHOP_WHATSAPP = '213775854200';
+        const CONFIG_STORAGE_KEY = 'candy_shop_dz_config_ar_v1';
+        const BAG_STORAGE_KEY = 'candy_shop_dz_bag_v1';
+        const WEIGHTS_STORAGE_KEY = 'candy_shop_dz_weights_v1';
+        const PROFILE_STORAGE_KEY = 'candy_shop_dz_profile_v1';
+
+        const selectedWeights = {};
+        CANDIES.forEach(c => { selectedWeights[c.id] = 250; });
+
+        const bag = {};
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let selectedWilayaCode = '16';
+        let deliveryMode = 'domicile';
+        let lastGeneratedWhatsAppUrl = '';
+        let lastSubmittedOrder = null;
+        let pendingOrderFingerprint = '';
+        let pendingOrderIdempotencyKey = '';
+
+        let storeConfig = {
+            shopWhatsapp: DEFAULT_SHOP_WHATSAPP
+        };
+
+        // Load saved card weight selections
+        function loadSavedWeights() {
+            try {
+                const rawW = localStorage.getItem(WEIGHTS_STORAGE_KEY);
+                if (!rawW) return;
+                const parsed = JSON.parse(rawW);
+                if (parsed && typeof parsed === 'object') {
+                    Object.entries(parsed).forEach(([id, grams]) => {
+                        if (CANDIES.some(c => c.id === id) && Number(grams) >= 50) {
+                            selectedWeights[id] = Number(grams);
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Could not load saved weights:', err);
+            }
+        }
+
+        function saveWeightsToStorage() {
+            try {
+                localStorage.setItem(WEIGHTS_STORAGE_KEY, JSON.stringify(selectedWeights));
+            } catch (err) {
+                console.warn('Could not save weights:', err);
+            }
+        }
+
+        // Load persistent bag
+        function loadSavedBag() {
+            try {
+                const rawBag = localStorage.getItem(BAG_STORAGE_KEY);
+                if (!rawBag) return;
+                const parsed = JSON.parse(rawBag);
+                if (parsed && typeof parsed === 'object') {
+                    Object.entries(parsed).forEach(([id, grams]) => {
+                        if (CANDIES.some(c => c.id === id) && Number(grams) > 0) {
+                            bag[id] = Number(grams);
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Could not load saved bag:', err);
+            }
+        }
+
+        function saveBagToStorage() {
+            try {
+                localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bag));
+            } catch (err) {
+                console.warn('Could not save bag:', err);
+            }
+        }
+
+        // Load & save persistent customer checkout profile
+        function saveCustomerProfileFromInputs() {
+            try {
+                const profile = {
+                    name: (document.getElementById('customer-name')?.value || '').trim(),
+                    phone: (document.getElementById('customer-phone')?.value || '').trim(),
+                    wilayaCode: document.getElementById('customer-wilaya')?.value || selectedWilayaCode,
+                    deliveryMode,
+                    commune: (document.getElementById('customer-commune')?.value || '').trim(),
+                    address: (document.getElementById('customer-address')?.value || '').trim()
+                };
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+            } catch (err) {
+                console.warn('Could not save customer profile:', err);
+            }
+        }
+
+        function loadSavedCustomerProfile() {
+            try {
+                const rawProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!rawProfile) return;
+                const p = JSON.parse(rawProfile);
+                if (!p || typeof p !== 'object') return;
+                if (p.name && document.getElementById('customer-name')) {
+                    document.getElementById('customer-name').value = p.name;
+                }
+                if (p.phone && document.getElementById('customer-phone')) {
+                    document.getElementById('customer-phone').value = p.phone;
+                }
+                if (typeof p.commune === 'string' && document.getElementById('customer-commune')) {
+                    document.getElementById('customer-commune').value = p.commune;
+                }
+                if (p.wilayaCode && ALGERIA_WILAYAS.some(w => w.code === p.wilayaCode)) {
+                    selectedWilayaCode = p.wilayaCode;
+                    const sel = document.getElementById('customer-wilaya');
+                    if (sel) sel.value = p.wilayaCode;
+                }
+                if (p.address && document.getElementById('customer-address')) {
+                    document.getElementById('customer-address').value = p.address;
+                }
+                if (p.deliveryMode === 'stopdesk' || p.deliveryMode === 'domicile') {
+                    setDeliveryMode(p.deliveryMode, false);
+                }
+            } catch (err) {
+                console.warn('Could not load customer profile:', err);
+            }
+        }
+
+        function clearSavedCustomerProfile() {
+            try {
+                localStorage.removeItem(PROFILE_STORAGE_KEY);
+            } catch (err) {
+                console.warn('Could not clear profile:', err);
+            }
+            const nameEl = document.getElementById('customer-name');
+            const phoneEl = document.getElementById('customer-phone');
+            const communeEl = document.getElementById('customer-commune');
+            const addrEl = document.getElementById('customer-address');
+            if (nameEl) nameEl.value = '';
+            if (phoneEl) phoneEl.value = '';
+            if (communeEl) communeEl.value = '';
+            if (addrEl) addrEl.value = '';
+            selectedWilayaCode = '16';
+            const sel = document.getElementById('customer-wilaya');
+            if (sel) sel.value = '16';
+            setDeliveryMode('domicile', false);
+            showToast(isAr() ? 'تم مسح المعلومات المحفوظة' : 'Saved customer details cleared');
+        }
+
+        // Load store config
+        try {
+            const rawCfg = localStorage.getItem(CONFIG_STORAGE_KEY);
+            if (rawCfg) {
+                const parsedCfg = JSON.parse(rawCfg);
+                storeConfig = {
+                    shopWhatsapp: normalizeWhatsAppPhone(parsedCfg.shopWhatsapp) || DEFAULT_SHOP_WHATSAPP
+                };
+                if (parsedCfg.telegramToken || parsedCfg.telegramChatId) {
+                    localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(storeConfig));
+                }
+            }
+        } catch (err) {
+            console.warn('Could not load store config:', err);
+        }
+
+        function getActiveShopWhatsApp() {
+            return normalizeWhatsAppPhone(storeConfig.shopWhatsapp) || DEFAULT_SHOP_WHATSAPP;
+        }
+
+        // --- LANGUAGE SWITCHER (ARABIC <-> ENGLISH) ---
+        function toggleLanguage() {
+            currentLang = isAr() ? 'en' : 'ar';
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+            } catch (err) {
+                console.warn('Could not save language preference:', err);
+            }
+            applyLanguageUI();
+            showToast(isAr() ? 'تم التبديل إلى اللغة العربية 🇩🇿' : 'Switched to English 🇬🇧');
+        }
+
+        function applyLanguageUI() {
+            const ar = isAr();
+            document.documentElement.lang = ar ? 'ar' : 'en';
+            document.documentElement.dir = ar ? 'rtl' : 'ltr';
+            document.title = ar
+                ? 'Sour Bag DZ | حلوى بالغرام — اصنع كيسك الخاص'
+                : 'Sour Bag DZ | Custom Candy Bags by Weight';
+
+            // Language toggle button
+            const langLabel = document.getElementById('lang-toggle-label');
+            if (langLabel) langLabel.textContent = ar ? 'English' : 'العربية';
+
+            // Header labels & placeholders
+            document.getElementById('brand-subtitle').textContent = ar
+                ? 'حامض وحلو على ذوقك • توصيل 58 ولاية'
+                : 'Sour & Sweet by Gram • 58 Wilayas Delivery';
+            document.getElementById('header-setup-label').textContent = ar ? 'إعدادات المتجر' : 'Store Setup';
+            document.getElementById('header-orders-label').textContent = ar ? 'لوحة الطلبات' : 'Admin Dashboard';
+            document.getElementById('header-bag-word').textContent = ar ? 'الكيس' : 'Bag';
+
+            const searchDesktop = document.getElementById('candy-search');
+            const searchMobile = document.getElementById('candy-search-mobile');
+            if (searchDesktop) searchDesktop.placeholder = ar ? 'ابحث عن حلوى...' : 'Search candy...';
+            if (searchMobile) searchMobile.placeholder = ar ? 'بحث...' : 'Search...';
+
+            // Category pills
+            const catLabels = {
+                all: ar ? 'الكل' : 'All Sweets',
+                sour: ar ? 'حامض' : 'Sour Gummies',
+                gummies: ar ? 'كلاسيك' : 'Classic Gummies',
+                mallows: ar ? 'مارشميلو' : 'Marshmallows'
+            };
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const cat = btn.dataset.cat;
+                if (catLabels[cat]) btn.textContent = catLabels[cat];
+            });
+
+            // Hero section
+            document.getElementById('hero-pill-text').textContent = ar
+                ? 'اختر واخلط على ذوقك • الدفع عند الاستلام لـ 58 ولاية 🇩🇿'
+                : 'Pick & Mix • Pay on Delivery Across 58 Wilayas 🇩🇿';
+
+            document.getElementById('hero-title').innerHTML = ar
+                ? 'حضّر <span class="text-candy-500">كيس الحلوى</span> الخاص بك بالغرام'
+                : 'Build Your Custom <span class="text-candy-500">Candy Bag</span> by Gram';
+
+            document.getElementById('hero-desc').innerHTML = ar
+                ? 'اختر الجيلي الحامض والحلويات المفضلة لديك وحدد الوزن بالضبط (<strong class="text-slate-800" dir="ltr">100g</strong>، <strong class="text-slate-800" dir="ltr">250g</strong>، <strong class="text-slate-800" dir="ltr">500g</strong>، <strong class="text-slate-800" dir="ltr">1000g</strong> أو <strong class="text-slate-800" dir="ltr">±50g</strong>)، شاهد السعر مباشرة بـ <strong class="text-candy-600">الدينار الجزائري</strong> وادفع عند الاستلام.'
+                : 'Choose your sour gummies and sweets and pick exact grams (<strong class="text-slate-800" dir="ltr">100g</strong>, <strong class="text-slate-800" dir="ltr">250g</strong>, <strong class="text-slate-800" dir="ltr">500g</strong>, <strong class="text-slate-800" dir="ltr">1000g</strong>, or <strong class="text-slate-800" dir="ltr">±50g</strong>), see live totals in <strong class="text-candy-600">DZD (DA)</strong>, and pay on delivery.';
+
+            document.getElementById('badge-min').textContent = ar ? '⚖️ أقل طلب: 300g' : '⚖️ Min. Order: 300g';
+            document.getElementById('badge-free').textContent = ar ? '🚚 توصيل مجاني ابتداءً من 1000g' : '🚚 Free Delivery from 1000g';
+            document.getElementById('badge-save').textContent = ar ? '💾 كيسك ومعلوماتك تُحفظ تلقائياً' : '💾 Bag & Info Auto-Saved';
+
+            // Catalog section
+            document.getElementById('catalog-heading').textContent = ar ? 'اختر حلوياتك والوزن المناسب' : 'Choose Your Sweets & Weight';
+            document.getElementById('catalog-subheading').innerHTML = ar
+                ? 'الحد الأدنى للطلب <strong class="text-slate-700" dir="ltr">300g</strong> • توصيل مجاني عند بلوغ <strong class="text-candy-600" dir="ltr">1000g+</strong>'
+                : 'Minimum order <strong class="text-slate-700" dir="ltr">300g</strong> • Free delivery at <strong class="text-candy-600" dir="ltr">1000g+</strong>';
+            document.getElementById('empty-search-title').textContent = ar ? 'لا توجد حلوى مطابقة لبحثك' : 'No sweets match your search';
+            document.getElementById('empty-search-desc').textContent = ar ? 'جرّب مسح البحث أو العودة إلى قسم "الكل".' : 'Try clearing your search or switching back to All Sweets.';
+            document.getElementById('empty-search-btn').textContent = ar ? 'عرض كل الحلويات' : 'Show All Sweets';
+
+            // Floating mini-bag bar
+            document.getElementById('float-bag-label').textContent = ar ? 'كيس الحلوى الخاص بك' : 'Your Candy Bag';
+            document.getElementById('float-view-bag-btn').textContent = ar ? 'عرض الكيس ←' : 'View Bag →';
+
+            // Slide-over drawer
+            document.getElementById('drawer-title').textContent = ar ? 'كيس الحلوى الخاص بك' : 'Your Candy Bag';
+            document.getElementById('drawer-goal-label').textContent = ar ? 'هدف التوصيل المجاني (1000g)' : 'Free Delivery Goal (1000g)';
+            document.getElementById('min-order-label').innerHTML = ar
+                ? '⚖️ الحد الأدنى للطلب: <strong dir="ltr">300g</strong>'
+                : '⚖️ Minimum order: <strong dir="ltr">300g</strong>';
+            document.getElementById('drawer-weight-row-label').textContent = ar ? 'الوزن الإجمالي للكيس' : 'Total Bag Weight';
+            document.getElementById('drawer-delivery-row-label').textContent = ar ? 'التوصيل (58 ولاية)' : 'Delivery (58 Wilayas)';
+            document.getElementById('drawer-subtotal-label').textContent = ar ? 'المجموع مع التوصيل' : 'Total incl. delivery';
+            document.getElementById('clear-bag-btn').textContent = ar ? 'إفراغ' : 'Clear';
+
+            // Checkout modal
+            document.getElementById('cod-badge-label').textContent = ar ? '💵 الدفع عند الاستلام (COD)' : '💵 Cash on Delivery (COD)';
+            document.getElementById('cod-modal-title').textContent = ar ? 'تأكيد طلبك الآن' : 'Confirm Your Candy Bag';
+            document.getElementById('autosave-hint-text').textContent = ar
+                ? '💾 يتم حفظ معلوماتك تلقائياً لتسهيل طلبك القادم'
+                : '💾 Your info is auto-saved for faster checkout next time';
+            document.getElementById('clear-saved-profile-btn').textContent = ar ? 'مسح المعلومات المحفوظة' : 'Clear Saved Info';
+
+            document.getElementById('label-customer-name').textContent = ar ? 'الاسم واللقب' : 'Full Name';
+            document.getElementById('customer-name').placeholder = ar ? 'مثال: ياسمين منصوري' : 'e.g. Yasmine Mansouri';
+            document.getElementById('name-error').textContent = ar ? 'يرجى إدخال الاسم واللقب الكامل.' : 'Please enter your full name.';
+
+            document.getElementById('label-customer-phone').textContent = ar ? 'رقم الهاتف (05 / 06 / 07)' : 'Phone Number (05 / 06 / 07)';
+            document.getElementById('phone-error').textContent = ar
+                ? 'أدخل رقم هاتف جزائري صحيح من 10 أرقام (05 أو 06 أو 07).'
+                : 'Enter a valid 10-digit Algerian mobile (05, 06, or 07).';
+
+            document.getElementById('label-customer-wilaya').textContent = ar ? 'الولاية (58 ولاية)' : 'Wilaya (58 Wilayas)';
+            document.getElementById('label-delivery-mode').textContent = ar ? 'طريقة التوصيل' : 'Delivery Option';
+            document.getElementById('mode-domicile').textContent = ar ? '🏠 للمنزل' : '🏠 À Domicile';
+            document.getElementById('mode-stopdesk').textContent = ar ? '🏢 مكتب التوصيل' : '🏢 Stop Desk';
+
+            document.getElementById('label-customer-commune').textContent = ar ? 'البلدية' : 'Commune';
+            document.getElementById('customer-commune').placeholder = ar ? 'مثال: القبة' : 'e.g. Kouba';
+            document.getElementById('commune-error').textContent = ar ? 'يرجى إدخال البلدية.' : 'Please enter your commune.';
+            document.getElementById('label-customer-address').textContent = ar ? 'العنوان الكامل (الشارع، الحي، رقم المنزل)' : 'Full Address (street, district, building)';
+            document.getElementById('customer-address').placeholder = ar
+                ? 'مثال: حي 20 أوت، عمارة 5، شقة 12'
+                : 'e.g. Cité 20 Août, Building 5, Apt 12';
+            document.getElementById('address-error').textContent = ar
+                ? 'يرجى إدخال عنوان التوصيل الكامل.'
+                : 'Please enter the complete delivery address.';
+
+            document.getElementById('cod-summary-heading').textContent = ar ? 'ملخص الطلبية' : 'Order Summary';
+            document.getElementById('cod-grand-total-label').textContent = ar ? 'المبلغ الإجمالي عند الاستلام:' : 'Total Cash on Delivery:';
+            document.getElementById('place-order-submit-btn').textContent = ar ? 'تأكيد الطلب — الدفع عند الاستلام' : 'Place Order — Pay on Delivery';
+
+            // Order success modal
+            document.getElementById('success-modal-title').textContent = ar ? 'تم تسجيل طلبك بنجاح!' : 'Your Order Has Been Placed!';
+            document.getElementById('success-modal-body').textContent = ar
+                ? 'سيتم حفظ طلبك وإرسال تأكيده إلى المتجر. الدفع نقداً عند الاستلام.'
+                : 'Your order will be saved and the shop notified. Payment is cash on delivery.';
+            document.getElementById('success-details-box').className = ar
+                ? 'mt-4 bg-candy-50 rounded-2xl p-4 border border-candy-100 text-right space-y-1.5 text-sm'
+                : 'mt-4 bg-candy-50 rounded-2xl p-4 border border-candy-100 text-left space-y-1.5 text-sm';
+            document.getElementById('success-lbl-id').textContent = ar ? 'رقم الطلب:' : 'Order ID:';
+            document.getElementById('success-lbl-weight').textContent = ar ? 'وزن الكيس:' : 'Bag Weight:';
+            document.getElementById('success-lbl-delivery').textContent = ar ? 'التوصيل:' : 'Delivery:';
+            document.getElementById('success-lbl-total').textContent = ar ? 'المبلغ المطلوب عند الاستلام:' : 'Cash Due on Delivery:';
+            document.getElementById('modal-wa-btn-label').textContent = ar ? '💬 تواصل مع المتجر عبر واتساب' : '💬 Contact the Shop on WhatsApp';
+            document.getElementById('modal-wa-fallback-hint').textContent = ar
+                ? 'إذا لم يُفتح واتساب تلقائياً، اضغط على الرابط أو انسخه:'
+                : 'If WhatsApp did not open automatically, click or copy the link:';
+            document.getElementById('modal-copy-link-btn').textContent = ar ? 'نسخ الرابط' : 'Copy Link';
+            document.getElementById('success-back-btn').textContent = ar ? 'العودة إلى المتجر' : 'Back to Candy Shop';
+
+            // Store Setup modal
+            document.getElementById('setup-badge-label').textContent = ar ? '📲 إعدادات صاحب المتجر' : '📲 Owner Alerts';
+            document.getElementById('setup-modal-title').textContent = ar ? 'إعداد واتساب وتيليغرام' : 'WhatsApp & Telegram Setup';
+            document.getElementById('setup-info-box').innerHTML = ar
+                ? `<p class="font-bold text-sky-900">إشعارات الطلبات:</p>
+                   <p>رقم واتساب المتجر الافتراضي مضبوط على <code class="font-mono font-bold" dir="ltr">0775854200</code> (<code class="font-mono" dir="ltr">213775854200</code>).</p>
+                   <p class="text-rose-700 font-bold">لا تضع بيانات بوت تيليغرام في هذه الصفحة. يلزم خادم آمن لإرسال إشعارات تيليغرام.</p>`
+                : `<p class="font-bold text-sky-900">Order Notifications:</p>
+                   <p>Default Shop WhatsApp is active on <code class="font-mono font-bold" dir="ltr">0775854200</code> (<code class="font-mono" dir="ltr">213775854200</code>).</p>
+                   <p class="text-rose-700 font-bold">Do not enter Telegram bot credentials here. Telegram alerts require a secure server.</p>`;
+            document.getElementById('setup-wa-label').textContent = ar
+                ? 'رقم واتساب المتجر (05 / 06 / 07 أو +213)'
+                : 'Shop WhatsApp Number (05 / 06 / 07 or +213)';
+            document.getElementById('setup-digits-label').textContent = ar ? 'الرقم الدولي المعتمد:' : 'Normalized Digits:';
+            document.getElementById('setup-url-label').textContent = ar ? 'رابط واتساب:' : 'WhatsApp URL:';
+            document.getElementById('setup-save-btn').textContent = ar ? '💾 حفظ الإعدادات' : '💾 Save Settings';
+            document.getElementById('setup-test-wa-btn').textContent = ar ? '💬 تجربة واتساب' : '💬 Test WhatsApp';
+            document.getElementById('setup-test-tg-btn').textContent = ar ? '🚀 اختبار تيليغرام من لوحة الإدارة' : '🚀 Test Telegram in Admin';
+
+            // Re-render dynamic lists & totals in the active language
+            initWilayaSelect();
+            renderCandyGrid();
+            updateBagUI();
+            updateCheckoutTotals();
+        }
+
+        function updateStoreStatusDot() {
+            const dot = document.getElementById('store-status-dot');
+            if (!dot) return;
+            const hasWa = Boolean(getActiveShopWhatsApp());
+            dot.className = hasWa
+                ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse'
+                : 'w-2 h-2 rounded-full bg-amber-400';
+        }
+
+        function initWilayaSelect() {
+            const select = document.getElementById('customer-wilaya');
+            if (!select) return;
+            select.innerHTML = ALGERIA_WILAYAS.map(w => `
+                <option value="${w.code}" ${w.code === selectedWilayaCode ? 'selected' : ''}>
+                    ${w.code} - ${getWilayaName(w)} (${formatDZD(w.rate)})
+                </option>
+            `).join('');
+        }
+
+        function setDeliveryMode(mode, shouldSaveProfile = true) {
+            deliveryMode = mode === 'stopdesk' ? 'stopdesk' : 'domicile';
+            const domBtn = document.getElementById('mode-domicile');
+            const deskBtn = document.getElementById('mode-stopdesk');
+
+            if (deliveryMode === 'domicile') {
+                domBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold bg-candy-500 text-white shadow-2xs transition cursor-pointer';
+                deskBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer';
+            } else {
+                deskBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold bg-candy-500 text-white shadow-2xs transition cursor-pointer';
+                domBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer';
+            }
+            if (shouldSaveProfile) saveCustomerProfileFromInputs();
+            updateCheckoutTotals();
+        }
+
+        // --- CATALOG FILTERING & RENDERING ---
+        function filterCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isMatch = btn.dataset.cat === category;
+                btn.className = isMatch
+                    ? (btn.classList.contains('shrink-0')
+                        ? 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-candy-500 text-white cursor-pointer'
+                        : 'cat-pill px-4 py-1.5 rounded-full text-sm font-bold transition bg-candy-500 text-white shadow-xs cursor-pointer')
+                    : (btn.classList.contains('shrink-0')
+                        ? 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer'
+                        : 'cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer');
+            });
+            renderCandyGrid();
+        }
+
+        function handleSearch(val) {
+            searchQuery = String(val || '').trim().toLowerCase();
+            const desktopInput = document.getElementById('candy-search');
+            const mobileInput = document.getElementById('candy-search-mobile');
+            if (desktopInput && desktopInput.value !== val) desktopInput.value = val;
+            if (mobileInput && mobileInput.value !== val) mobileInput.value = val;
+            renderCandyGrid();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            const desktopInput = document.getElementById('candy-search');
+            const mobileInput = document.getElementById('candy-search-mobile');
+            if (desktopInput) desktopInput.value = '';
+            if (mobileInput) mobileInput.value = '';
+            filterCategory('all');
+        }
+
+        function getFilteredCandies() {
+            return CANDIES.filter(c => {
+                const catOk = activeCategory === 'all' || c.category === activeCategory;
+                const searchOk = !searchQuery
+                    || c.nameAr.toLowerCase().includes(searchQuery)
+                    || c.nameEn.toLowerCase().includes(searchQuery);
+                return catOk && searchOk;
+            });
+        }
+
+        function renderCandyVisual(candy, sizeClass = 'w-36 h-36') {
+            if (candy.imageUrl) {
+                return `
+                    <img src="${candy.imageUrl}" alt="${getCandyName(candy)}"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                        class="${sizeClass} object-contain rounded-2xl transition-transform duration-300 group-hover:scale-105">
+                    <div class="hidden flex items-center justify-center">
+                        ${candy.svg}
+                    </div>`;
+            }
+            return candy.svg;
+        }
+
+        function renderCandyGrid() {
+            const grid = document.getElementById('candy-grid');
+            const emptyState = document.getElementById('empty-search-state');
+            const countLabel = document.getElementById('catalog-count-label');
+            const items = getFilteredCandies();
+
+            if (countLabel) {
+                countLabel.textContent = isAr()
+                    ? `${items.length} أصناف متوفرة`
+                    : `${items.length} Sweet ${items.length === 1 ? 'Variety' : 'Varieties'}`;
+            }
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = items.map(candy => {
+                const grams = selectedWeights[candy.id] || 250;
+                const itemPrice = (grams / 100) * candy.pricePer100g;
+                const itemPriceStr = formatDZD(itemPrice);
+                const visualBg = candy.studioWhite
+                    ? 'bg-white border-b border-slate-100'
+                    : 'bg-gradient-to-br from-candy-50 to-white border-b border-candy-100';
+
+                return `
+                <article class="group bg-white rounded-3xl border-2 border-candy-100 hover:border-candy-300 shadow-xs hover:shadow-xl hover:shadow-candy-500/10 transition-all duration-300 overflow-hidden flex flex-col">
+                    <div class="sprinkle-strip h-3.5 w-full"></div>
+
+                    <div class="relative ${visualBg} h-44 px-4 pt-8 pb-4 flex items-center justify-center">
+                        <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${candy.tagColor}">
+                            ${getCandyTag(candy)}
+                        </span>
+                        <span class="absolute top-3 left-3 text-[11px] font-bold text-slate-600 bg-white/95 px-2.5 py-0.5 rounded-full border border-candy-100" dir="ltr">
+                            ${formatDZD(candy.pricePer100g)} / 100g
+                        </span>
+                        ${renderCandyVisual(candy, 'w-32 h-32')}
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 leading-snug">
+                                ${getCandyName(candy)}
+                            </h3>
+                            <p class="text-xs font-bold text-candy-500 mt-0.5">
+                                ${isAr() ? `السعر: ${formatDZD(candy.pricePer100g)} لكل 100g` : `${formatDZD(candy.pricePer100g)} per 100g`}
+                            </p>
+
+                            <div class="mt-4 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-600">
+                                    ${isAr() ? 'الوزن المختار' : 'Weight'}
+                                </span>
+                                <div class="flex items-center gap-1.5 bg-candy-50 border border-candy-200 rounded-full px-1.5 py-0.5" dir="ltr">
+                                    <button type="button" onclick="stepCardWeight('${candy.id}', -50)" aria-label="Decrease weight by 50g" class="w-6 h-6 rounded-full bg-white hover:bg-candy-100 text-candy-600 font-bold text-sm flex items-center justify-center shadow-2xs cursor-pointer">
+                                        −
+                                    </button>
+                                    <span id="card-grams-${candy.id}" class="text-xs font-extrabold text-slate-800 min-w-[46px] text-center">
+                                        ${grams}g
+                                    </span>
+                                    <button type="button" onclick="stepCardWeight('${candy.id}', 50)" aria-label="Increase weight by 50g" class="w-6 h-6 rounded-full bg-white hover:bg-candy-100 text-candy-600 font-bold text-sm flex items-center justify-center shadow-2xs cursor-pointer">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-4 gap-1.5 mt-2.5" dir="ltr">
+                                ${WEIGHT_PRESETS.map(preset => {
+                                    const active = grams === preset;
+                                    return `
+                                    <button type="button" onclick="selectPresetWeight('${candy.id}', ${preset})"
+                                        class="py-1.5 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
+                                            active
+                                                ? 'bg-candy-500 border-candy-500 text-white shadow-2xs'
+                                                : 'bg-white border-candy-100 text-slate-700 hover:border-candy-300 hover:bg-candy-50'
+                                        }">
+                                        ${preset}g
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-3 border-t border-candy-100">
+                            <div class="flex items-baseline justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500">${isAr() ? 'سعر الكمية:' : 'Item Price:'}</span>
+                                <span id="card-total-${candy.id}" class="font-display font-extrabold text-xl text-slate-900">
+                                    ${itemPriceStr}
+                                </span>
+                            </div>
+
+                            <button type="button" onclick="addToBag('${candy.id}')"
+                                class="w-full bg-candy-500 hover:bg-candy-600 active:scale-[0.98] text-white font-bold text-sm py-3 px-4 rounded-2xl shadow-md shadow-candy-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>${isAr() ? `أضف <span dir="ltr">${grams}g</span> إلى الكيس` : `Add ${grams}g to Bag`}</span>
+                                <span class="bg-white/20 text-xs px-2 py-0.5 rounded-full font-extrabold">+${itemPriceStr}</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function setCardWeight(candyId, grams) {
+            const clamped = Math.max(50, Math.min(5000, grams));
+            selectedWeights[candyId] = clamped;
+            saveWeightsToStorage();
+            renderCandyGrid();
+        }
+
+        function selectPresetWeight(candyId, grams) {
+            setCardWeight(candyId, grams);
+        }
+
+        function stepCardWeight(candyId, delta) {
+            const current = selectedWeights[candyId] || 250;
+            setCardWeight(candyId, current + delta);
+        }
+
+        // --- BAG OPERATIONS ---
+        function addToBag(candyId) {
+            const candy = CANDIES.find(c => c.id === candyId);
+            if (!candy) return;
+            const grams = selectedWeights[candyId] || 250;
+            bag[candyId] = (bag[candyId] || 0) + grams;
+            saveBagToStorage();
+            updateBagUI();
+
+            const headerBtn = document.getElementById('header-bag-btn');
+            headerBtn.classList.remove('animate-pop');
+            void headerBtn.offsetWidth;
+            headerBtn.classList.add('animate-pop');
+
+            showToast(isAr()
+                ? `تمت إضافة ${grams}g من ${getCandyName(candy)}!`
+                : `Added ${grams}g of ${getCandyName(candy)}!`);
+        }
+
+        function adjustBagItem(candyId, delta) {
+            if (!bag[candyId]) return;
+            const next = bag[candyId] + delta;
+            if (next <= 0) {
+                delete bag[candyId];
+            } else {
+                bag[candyId] = next;
+            }
+            saveBagToStorage();
+            updateBagUI();
+        }
+
+        function removeBagItem(candyId) {
+            if (!bag[candyId]) return;
+            delete bag[candyId];
+            saveBagToStorage();
+            updateBagUI();
+        }
+
+        function clearBag() {
+            Object.keys(bag).forEach(k => delete bag[k]);
+            saveBagToStorage();
+            updateBagUI();
+        }
+
+        function getBagCalculations() {
+            let totalGrams = 0;
+            let subtotal = 0;
+            const items = [];
+
+            Object.entries(bag).forEach(([candyId, grams]) => {
+                const candy = CANDIES.find(c => c.id === candyId);
+                if (candy && grams > 0) {
+                    const lineTotal = (grams / 100) * candy.pricePer100g;
+                    totalGrams += grams;
+                    subtotal += lineTotal;
+                    items.push({
+                        id: candy.id,
+                        name: getCandyName(candy),
+                        nameAr: candy.nameAr,
+                        nameEn: candy.nameEn,
+                        grams,
+                        lineTotal
+                    });
+                }
+            });
+
+            const wilayaSelect = document.getElementById('customer-wilaya');
+            const code = wilayaSelect ? wilayaSelect.value : selectedWilayaCode;
+            selectedWilayaCode = code;
+            const wilaya = ALGERIA_WILAYAS.find(w => w.code === code) || ALGERIA_WILAYAS[0];
+
+            const hasFreeShipping = totalGrams >= FREE_SHIPPING_GOAL_GRAMS;
+            let shippingCost = 0;
+            if (totalGrams > 0 && !hasFreeShipping) {
+                shippingCost = deliveryMode === 'stopdesk'
+                    ? Math.max(250, wilaya.rate - 150)
+                    : wilaya.rate;
+            }
+
+            return {
+                totalGrams,
+                subtotal,
+                shippingCost,
+                grandTotal: subtotal + shippingCost,
+                items,
+                wilaya,
+                deliveryMode
+            };
+        }
+
+        function updateBagUI() {
+            const calc = getBagCalculations();
+            const entries = Object.entries(bag);
+            const ar = isAr();
+
+            document.getElementById('header-weight').textContent = `${calc.totalGrams}g`;
+            document.getElementById('header-price').textContent = formatDZD(calc.subtotal);
+
+            document.getElementById('float-weight').textContent = `${calc.totalGrams}g`;
+            document.getElementById('float-price').textContent = formatDZD(calc.subtotal);
+
+            const pct = Math.min(100, Math.round((calc.totalGrams / FREE_SHIPPING_GOAL_GRAMS) * 100));
+            const remaining = Math.max(0, FREE_SHIPPING_GOAL_GRAMS - calc.totalGrams);
+
+            document.getElementById('shipping-bar').style.width = `${pct}%`;
+            document.getElementById('shipping-pct').textContent = `${pct}%`;
+            document.getElementById('shipping-hint').textContent = remaining > 0
+                ? (ar ? `أضف ${remaining}g للحصول على توصيل مجاني! 🚚` : `Add ${remaining}g more for Free Delivery! 🚚`)
+                : (ar ? '🎉 مبروك! التوصيل مجاني' : '🎉 Free Delivery Unlocked!');
+
+            document.getElementById('drawer-shipping-bar').style.width = `${pct}%`;
+            document.getElementById('drawer-weight-badge').textContent = `${calc.totalGrams}g / ${FREE_SHIPPING_GOAL_GRAMS}g`;
+            document.getElementById('drawer-shipping-hint').textContent = remaining > 0
+                ? (ar ? `أضف ${remaining}g للحصول على توصيل مجاني!` : `Add ${remaining}g more for Free Delivery!`)
+                : (ar ? '🎉 مبروك! التوصيل مجاني' : '🎉 Free Delivery Unlocked!');
+
+            const minNotice = document.getElementById('min-order-notice');
+            const minRemaining = document.getElementById('min-order-remaining');
+            const meetsMin = calc.totalGrams >= MIN_ORDER_GRAMS;
+
+            if (meetsMin) {
+                minNotice.className = 'bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl px-3.5 py-2 text-xs font-bold flex items-center justify-between';
+                minRemaining.textContent = ar ? '✓ جاهز للطلب' : '✓ Ready to order';
+                minRemaining.className = 'font-extrabold text-emerald-700';
+            } else {
+                minNotice.className = 'bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-3.5 py-2 text-xs font-bold flex items-center justify-between';
+                minRemaining.textContent = ar ? `أضف ${MIN_ORDER_GRAMS - calc.totalGrams}g` : `Add ${MIN_ORDER_GRAMS - calc.totalGrams}g more`;
+                minRemaining.className = 'font-extrabold text-amber-900';
+            }
+
+            const container = document.getElementById('bag-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const clearBtn = document.getElementById('clear-bag-btn');
+
+            if (entries.length === 0) {
+                checkoutBtn.disabled = true;
+                checkoutBtn.textContent = ar ? 'أقل وزن للطلب 300g' : 'Min. 300g to Checkout';
+                clearBtn.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-14 px-4">
+                        <div class="w-16 h-16 rounded-full bg-candy-50 border-2 border-dashed border-candy-200 flex items-center justify-center mx-auto mb-3 text-2xl">
+                            🍭
+                        </div>
+                        <p class="font-display font-bold text-lg text-slate-800">
+                            ${ar ? 'كيس الحلوى فارغ حالياً!' : 'Your candy bag is empty!'}
+                        </p>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
+                            ${ar
+                                ? 'اختر 300g على الأقل من الحلويات لإتمام طلبك والدفع عند الاستلام.'
+                                : 'Choose at least 300g of sweets to place a Cash on Delivery order.'}
+                        </p>
+                    </div>`;
+            } else {
+                checkoutBtn.disabled = !meetsMin;
+                checkoutBtn.textContent = meetsMin
+                    ? (ar ? 'إتمام الطلب (الدفع عند الاستلام)' : 'Checkout (Pay on Delivery)')
+                    : (ar ? `أضف ${MIN_ORDER_GRAMS - calc.totalGrams}g للوصول إلى 300g` : `Add ${MIN_ORDER_GRAMS - calc.totalGrams}g More (Min. 300g)`);
+                clearBtn.classList.remove('hidden');
+
+                container.innerHTML = entries.map(([candyId, grams]) => {
+                    const candy = CANDIES.find(c => c.id === candyId);
+                    if (!candy) return '';
+                    const linePrice = (grams / 100) * candy.pricePer100g;
+                    return `
+                    <div class="bg-candy-50/70 rounded-2xl p-3.5 border border-candy-100 flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-xl bg-white border border-candy-100 flex items-center justify-center shrink-0 p-1 overflow-hidden">
+                            ${renderCandyVisual(candy, 'w-12 h-12')}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-bold text-sm text-slate-900 truncate">${getCandyName(candy)}</h4>
+                                <button type="button" onclick="removeBagItem('${candy.id}')" class="text-slate-400 hover:text-rose-500 text-xs font-bold cursor-pointer" title="${ar ? 'حذف' : 'Remove'}">
+                                    ✕
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-500">${formatDZD(candy.pricePer100g)} / 100g</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center gap-1.5 bg-white border border-candy-200 rounded-full px-1.5 py-0.5" dir="ltr">
+                                    <button type="button" onclick="adjustBagItem('${candy.id}', -50)" class="w-6 h-6 rounded-full hover:bg-candy-100 text-candy-600 font-bold text-xs flex items-center justify-center cursor-pointer">−</button>
+                                    <span class="text-xs font-extrabold text-slate-800 px-1">${grams}g</span>
+                                    <button type="button" onclick="adjustBagItem('${candy.id}', 50)" class="w-6 h-6 rounded-full hover:bg-candy-100 text-candy-600 font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
+                                </div>
+                                <span class="font-display font-extrabold text-base text-candy-600">${formatDZD(linePrice)}</span>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            document.getElementById('drawer-total-weight').textContent = `${calc.totalGrams}g`;
+            document.getElementById('drawer-shipping-cost').textContent = calc.totalGrams === 0
+                ? (ar ? 'ابتداءً من 250 دج' : 'From 250 DA')
+                : (calc.totalGrams >= FREE_SHIPPING_GOAL_GRAMS ? (ar ? 'مجاني 🎉' : 'FREE 🎉') : formatDZD(calc.shippingCost));
+            document.getElementById('drawer-grand-total').textContent = formatDZD(calc.grandTotal);
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                });
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // --- CHECKOUT & COD SUBMISSION ---
+        function updateCheckoutTotals() {
+            const calc = getBagCalculations();
+            const ar = isAr();
+            const modeLabel = calc.deliveryMode === 'stopdesk'
+                ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
+                : (ar ? 'للمنزل' : 'À Domicile');
+
+            document.getElementById('cod-summary-weight').textContent = ar ? `${calc.totalGrams}g إجمالي` : `${calc.totalGrams}g Total`;
+            document.getElementById('cod-delivery-label').textContent = ar
+                ? `التوصيل (${calc.wilaya.code} - ${getWilayaName(calc.wilaya)} • ${modeLabel}):`
+                : `Delivery (${calc.wilaya.code} - ${getWilayaName(calc.wilaya)} • ${modeLabel}):`;
+            document.getElementById('cod-delivery-fee').textContent = calc.shippingCost === 0
+                ? (ar ? 'مجاني 🎉' : 'FREE 🎉')
+                : formatDZD(calc.shippingCost);
+            document.getElementById('cod-summary-total').textContent = formatDZD(calc.grandTotal);
+        }
+
+        function openCheckoutFormModal() {
+            const calc = getBagCalculations();
+            if (calc.totalGrams < MIN_ORDER_GRAMS) {
+                showToast(isAr()
+                    ? `يرجى اختيار ${MIN_ORDER_GRAMS}g على الأقل لإتمام الطلب!`
+                    : `Please add at least ${MIN_ORDER_GRAMS}g to checkout!`);
+                return;
+            }
+
+            // Ensure saved customer profile is loaded into fields
+            loadSavedCustomerProfile();
+
+            document.getElementById('cod-summary-items').innerHTML = calc.items.map(item => `
+                <div class="flex justify-between">
+                    <span>• ${item.name} (<strong class="text-candy-600" dir="ltr">${item.grams}g</strong>)</span>
+                    <span class="font-bold">${formatDZD(item.lineTotal)}</span>
+                </div>
+            `).join('');
+
+            updateCheckoutTotals();
+            document.getElementById('name-error').classList.add('hidden');
+            document.getElementById('phone-error').classList.add('hidden');
+            document.getElementById('commune-error').classList.add('hidden');
+            document.getElementById('address-error').classList.add('hidden');
+            const formBanner = document.getElementById('checkout-form-banner');
+            if (formBanner) formBanner.classList.add('hidden');
+
+            toggleCartDrawer(false);
+            const modal = document.getElementById('checkout-form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutFormModal() {
+            saveCustomerProfileFromInputs();
+            saveBagToStorage();
+            const modal = document.getElementById('checkout-form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function formatOrderWhatsAppText(order) {
+            const lines = (order.items || []).map(i => `- ${i.name} (${i.grams}g) — ${formatDZD(i.lineTotal)}`).join('\n');
+            if (isAr()) {
+                return (
+                    `مرحباً Sour Bag DZ! طلب جديد ${order.id}\n` +
+                    `الاسم: ${order.customerName}\n` +
+                    `الهاتف: ${order.customerPhone}\n` +
+                    `الولاية: ${order.wilayaLabel} (${order.deliveryModeLabel})\n` +
+                    `العنوان: ${order.customerAddress}\n` +
+                    `الطلبيات (${order.totalGrams}g):\n${lines}\n` +
+                    `التوصيل: ${order.shippingCost === 0 ? 'مجاني' : formatDZD(order.shippingCost)}\n` +
+                    `المبلغ الإجمالي عند الاستلام: ${formatDZD(order.grandTotal)}`
+                );
+            }
+            return (
+                `Hello Sour Bag DZ! New Order ${order.id}\n` +
+                `Name: ${order.customerName}\n` +
+                `Phone: ${order.customerPhone}\n` +
+                `Wilaya: ${order.wilayaLabel} (${order.deliveryModeLabel})\n` +
+                `Address: ${order.customerAddress}\n` +
+                `Items (${order.totalGrams}g):\n${lines}\n` +
+                `Delivery: ${order.shippingCost === 0 ? 'FREE' : formatDZD(order.shippingCost)}\n` +
+                `Total Cash on Delivery: ${formatDZD(order.grandTotal)}`
+            );
+        }
+
+        function launchWhatsAppUrl(url, fallbackContainerId, directLinkId) {
+            lastGeneratedWhatsAppUrl = url;
+            const fallbackBox = fallbackContainerId ? document.getElementById(fallbackContainerId) : null;
+            const directLink = directLinkId ? document.getElementById(directLinkId) : null;
+
+            if (directLink) {
+                directLink.href = url;
+                directLink.textContent = url.length > 52 ? `${url.slice(0, 50)}...` : url;
+            }
+            if (fallbackBox) {
+                fallbackBox.classList.remove('hidden');
+            }
+
+            try {
+                const openedWin = window.open(url, '_blank', 'noopener,noreferrer');
+                if (!openedWin) {
+                    const tempAnchor = document.createElement('a');
+                    tempAnchor.href = url;
+                    tempAnchor.target = '_blank';
+                    tempAnchor.rel = 'noopener noreferrer';
+                    document.body.appendChild(tempAnchor);
+                    tempAnchor.click();
+                    tempAnchor.remove();
+                }
+            } catch (err) {
+                console.warn('Popup launch fallback:', err);
+            }
+        }
+
+        function triggerOrderWhatsApp() {
+            const latestOrder = lastSubmittedOrder;
+            if (!latestOrder) return;
+
+            const normalizedWa = getActiveShopWhatsApp();
+            const waUrl = buildWhatsAppSendUrl(normalizedWa, formatOrderWhatsAppText(latestOrder));
+            launchWhatsAppUrl(waUrl, 'modal-wa-fallback', 'modal-wa-direct-link');
+        }
+
+        function copyLastWhatsAppLink() {
+            if (!lastGeneratedWhatsAppUrl) return;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = lastGeneratedWhatsAppUrl;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast(isAr() ? 'تم نسخ رابط واتساب بنجاح!' : 'WhatsApp link copied to clipboard!');
+            } catch (err) {
+                showToast(isAr() ? 'انسخ الرابط مباشرة من المربع الظاهر.' : 'Copy link directly from the box shown.');
+            }
+        }
+
+        function createUuid() {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return window.crypto.randomUUID();
+            }
+            const bytes = new Uint8Array(16);
+            window.crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+            return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+        }
+
+        async function getOrderIdempotencyKey(payload) {
+            const serialized = JSON.stringify(payload);
+            if (pendingOrderFingerprint === serialized && pendingOrderIdempotencyKey) {
+                return pendingOrderIdempotencyKey;
+            }
+
+            let fingerprint = '';
+            try {
+                const bytes = new TextEncoder().encode(serialized);
+                const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+                fingerprint = Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, '0')).join('');
+                const stored = JSON.parse(sessionStorage.getItem('sour_bag_pending_order_v1') || 'null');
+                if (stored && stored.fingerprint === fingerprint && stored.key) {
+                    pendingOrderFingerprint = serialized;
+                    pendingOrderIdempotencyKey = stored.key;
+                    return stored.key;
+                }
+            } catch (error) {
+                console.warn('Could not restore a pending order key:', error);
+            }
+
+            const key = createUuid();
+            pendingOrderFingerprint = serialized;
+            pendingOrderIdempotencyKey = key;
+            if (fingerprint) {
+                try {
+                    sessionStorage.setItem('sour_bag_pending_order_v1', JSON.stringify({ fingerprint, key }));
+                } catch (error) {
+                    console.warn('Could not persist the pending order key:', error);
+                }
+            }
+            return key;
+        }
+
+        async function submitCodOrder(event) {
+            event.preventDefault();
+            const ar = isAr();
+
+            const nameInput = document.getElementById('customer-name');
+            const phoneInput = document.getElementById('customer-phone');
+            const communeInput = document.getElementById('customer-commune');
+            const addressInput = document.getElementById('customer-address');
+            const formBanner = document.getElementById('checkout-form-banner');
+
+            const nameVal = nameInput.value.trim();
+            const phoneVal = phoneInput.value.trim();
+            const communeVal = communeInput.value.trim();
+            const addressVal = addressInput.value.trim();
+
+            let valid = true;
+            let firstInvalidEl = null;
+            const issues = [];
+
+            if (!nameVal || nameVal.length < 2) {
+                document.getElementById('name-error').classList.remove('hidden');
+                if (!firstInvalidEl) firstInvalidEl = nameInput;
+                issues.push(ar ? 'الاسم واللقب' : 'Full Name');
+                valid = false;
+            } else {
+                document.getElementById('name-error').classList.add('hidden');
+            }
+
+            const normalizedPhone = phoneVal
+                .replace(/[\s\-\(\)\.]/g, '')
+                .replace(/^\+213/, '0')
+                .replace(/^00213/, '0');
+
+            if (!/^0[567]\d{8}$/.test(normalizedPhone)) {
+                document.getElementById('phone-error').classList.remove('hidden');
+                if (!firstInvalidEl) firstInvalidEl = phoneInput;
+                issues.push(ar ? 'رقم هاتف صحيح (05 / 06 / 07)' : 'Valid 05/06/07 Phone');
+                valid = false;
+            } else {
+                document.getElementById('phone-error').classList.add('hidden');
+            }
+
+            if (communeVal.length < 2) {
+                document.getElementById('commune-error').classList.remove('hidden');
+                if (!firstInvalidEl) firstInvalidEl = communeInput;
+                issues.push(ar ? 'البلدية' : 'Commune');
+                valid = false;
+            } else {
+                document.getElementById('commune-error').classList.add('hidden');
+            }
+
+            if (addressVal.length < 5) {
+                document.getElementById('address-error').classList.remove('hidden');
+                if (!firstInvalidEl) firstInvalidEl = addressInput;
+                issues.push(ar ? 'العنوان الكامل' : 'Full delivery address');
+                valid = false;
+            } else {
+                document.getElementById('address-error').classList.add('hidden');
+            }
+
+            if (!valid) {
+                if (formBanner) {
+                    formBanner.textContent = ar
+                        ? `يرجى التحقق من: ${issues.join('، ')}.`
+                        : `Please check: ${issues.join(', ')}.`;
+                    formBanner.classList.remove('hidden');
+                    formBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (firstInvalidEl) firstInvalidEl.focus();
+                return;
+            }
+
+            if (formBanner) formBanner.classList.add('hidden');
+            saveCustomerProfileFromInputs();
+
+            const submitBtn = document.getElementById('place-order-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = ar ? 'جاري إرسال الطلب...' : 'Placing Order...';
+
+            const calc = getBagCalculations();
+            const payload = {
+                customer: {
+                    name: nameVal,
+                    phone: normalizedPhone,
+                    wilayaCode: calc.wilaya.code,
+                    commune: communeVal,
+                    address: addressVal
+                },
+                deliveryMode,
+                items: calc.items.map(item => ({ productId: item.id, grams: item.grams }))
+            };
+
+            try {
+                const idempotencyKey = await getOrderIdempotencyKey(payload);
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...payload, idempotencyKey })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(result.error || (ar ? 'تعذر تسجيل الطلب.' : 'The order could not be saved.'));
+                }
+                if (!result.order || !result.order.id || !result.order.orderNumber) {
+                    throw new Error(ar ? 'لم يؤكد الخادم حفظ الطلب. أعد المحاولة.' : 'The server did not confirm the order. Please retry.');
+                }
+
+                try {
+                    sessionStorage.removeItem('sour_bag_pending_order_v1');
+                } catch (error) {
+                    console.warn('Could not clear the pending order key:', error);
+                }
+                pendingOrderFingerprint = '';
+                pendingOrderIdempotencyKey = '';
+
+                const saved = result.order;
+                const wilayaLabel = `${saved.wilayaCode} - ${isAr() ? saved.wilayaNameAr : saved.wilayaNameEn}`;
+                const deliveryModeLabel = saved.deliveryMode === 'stopdesk'
+                    ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
+                    : (ar ? 'للمنزل' : 'Home Delivery');
+                const order = {
+                    id: saved.orderNumber,
+                    customerName: saved.customerName,
+                    customerPhone: saved.customerPhone,
+                    wilayaLabel,
+                    deliveryModeLabel,
+                    customerAddress: `${saved.commune}, ${saved.deliveryAddress}`,
+                    items: (saved.items || []).map(item => ({
+                        name: ar ? item.nameAr : item.nameEn,
+                        grams: item.grams,
+                        lineTotal: item.lineTotal
+                    })),
+                    totalGrams: saved.totalGrams,
+                    subtotal: saved.subtotal,
+                    shippingCost: saved.shippingCost,
+                    grandTotal: saved.grandTotal
+                };
+                lastSubmittedOrder = order;
+
+                const bodyEl = document.getElementById('success-modal-body');
+                const notificationStatus = result.notification && result.notification.status;
+                const notificationNotice = notificationStatus === 'sent'
+                    ? (ar ? 'تم حفظ الطلب وإرسال إشعار للمتجر.' : 'Your order was saved and the shop was notified.')
+                    : notificationStatus === 'not_configured'
+                        ? (ar ? 'تم حفظ الطلب، لكن إشعار تيليغرام غير مُعدّ بعد.' : 'Your order was saved, but Telegram notifications are not configured yet.')
+                        : (ar ? 'تم حفظ الطلب، لكن تعذر إرسال إشعار تيليغرام. قد يتواصل المتجر معك لاحقاً.' : 'Your order was saved, but the Telegram alert failed. The shop may contact you later.');
+                if (bodyEl) {
+                    bodyEl.textContent = `${ar ? `شكراً ${nameVal}. ` : `Thank you, ${nameVal}. `}${notificationNotice} ${ar ? 'الدفع نقداً عند الاستلام.' : 'Payment is cash on delivery.'}`;
+                }
+                document.getElementById('modal-weight').textContent = `${saved.totalGrams}g`;
+                document.getElementById('modal-delivery-info').textContent = `${wilayaLabel} (${deliveryModeLabel})`;
+                document.getElementById('modal-total').textContent = formatDZD(saved.grandTotal);
+                document.getElementById('modal-order-id').textContent = saved.orderNumber;
+                const statusEl = document.getElementById('modal-dispatch-status');
+                statusEl.textContent = ar
+                    ? `رقم الطلب: ${saved.orderNumber} — الدفع نقداً عند الاستلام`
+                    : `Order ${saved.orderNumber} — cash on delivery`;
+                statusEl.className = notificationStatus === 'sent'
+                    ? 'text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2'
+                    : 'text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2';
+
+                closeCheckoutFormModal();
+                const doneModal = document.getElementById('checkout-modal');
+                doneModal.classList.remove('hidden');
+                doneModal.classList.add('flex');
+                clearBag();
+            } catch (error) {
+                if (formBanner) {
+                    formBanner.textContent = error.message || (ar ? 'تعذر الاتصال بخدمة الطلبات. تحقق من اتصالك وأعد المحاولة.' : 'Could not reach the order service. Check your connection and retry.');
+                    formBanner.classList.remove('hidden');
+                    formBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = ar ? 'تأكيد الطلب — الدفع عند الاستلام' : 'Place Order — Pay on Delivery';
+            }
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- STORE SETUP MODAL (OWNER ONLY) ---
+        function refreshWhatsAppSetupPreview() {
+            const rawInput = document.getElementById('setup-whatsapp').value;
+            const normalized = normalizeWhatsAppPhone(rawInput);
+            const digitsEl = document.getElementById('wa-normalized-digits');
+            const linkEl = document.getElementById('wa-preview-link');
+
+            if (!rawInput.trim()) {
+                digitsEl.textContent = DEFAULT_SHOP_WHATSAPP;
+                digitsEl.className = 'font-mono font-bold text-emerald-700';
+                linkEl.href = buildWhatsAppSendUrl(DEFAULT_SHOP_WHATSAPP, 'Test Sour Bag DZ');
+                linkEl.textContent = `https://api.whatsapp.com/send?phone=${DEFAULT_SHOP_WHATSAPP}`;
+                return;
+            }
+
+            if (!normalized) {
+                digitsEl.textContent = isAr() ? 'رقم غير صالح' : 'Invalid number';
+                digitsEl.className = 'font-mono font-bold text-rose-600';
+                linkEl.href = '#';
+                linkEl.textContent = isAr() ? 'أدخل 05/06/07 (10 أرقام) أو +213...' : 'Use 05/06/07 (10 digits) or +213...';
+                return;
+            }
+
+            const previewUrl = buildWhatsAppSendUrl(normalized, 'Hello Sour Bag DZ! Test message.');
+            digitsEl.textContent = normalized;
+            digitsEl.className = 'font-mono font-bold text-emerald-700';
+            linkEl.href = previewUrl;
+            linkEl.textContent = `https://api.whatsapp.com/send?phone=${normalized}&text=...`;
+        }
+
+        function openStoreSetupModal() {
+            document.getElementById('setup-whatsapp').value = getActiveShopWhatsApp();
+            document.getElementById('setup-feedback').classList.add('hidden');
+            refreshWhatsAppSetupPreview();
+
+            const modal = document.getElementById('store-setup-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStoreSetupModal() {
+            const modal = document.getElementById('store-setup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStoreConfig() {
+            const rawWa = document.getElementById('setup-whatsapp').value.trim();
+            const normalizedWa = normalizeWhatsAppPhone(rawWa);
+            const fb = document.getElementById('setup-feedback');
+            const ar = isAr();
+
+            if (rawWa && !normalizedWa) {
+                fb.className = 'rounded-2xl p-3 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700';
+                fb.textContent = ar
+                    ? '⚠️ رقم واتساب غير صحيح. أدخل رقماً جزائرياً من 10 أرقام (05/06/07) أو +213...'
+                    : '⚠️ Invalid WhatsApp number. Enter a valid 10-digit DZ number (05/06/07) or +213...';
+                fb.classList.remove('hidden');
+                return false;
+            }
+
+            storeConfig.shopWhatsapp = normalizedWa || DEFAULT_SHOP_WHATSAPP;
+
+            document.getElementById('setup-whatsapp').value = storeConfig.shopWhatsapp;
+            refreshWhatsAppSetupPreview();
+
+            try {
+                localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(storeConfig));
+            } catch (err) {
+                console.warn('Could not save store config:', err);
+                fb.className = 'rounded-2xl p-3 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700';
+                fb.textContent = ar
+                    ? 'تعذر حفظ الإعدادات في هذا المتصفح. تحقق من مساحة التخزين وأعد المحاولة.'
+                    : 'Could not save settings in this browser. Check available storage and try again.';
+                fb.classList.remove('hidden');
+                return false;
+            }
+
+            updateStoreStatusDot();
+            fb.className = 'rounded-2xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800';
+            fb.textContent = ar
+                ? `✅ تم حفظ الإعدادات بنجاح! رقم واتساب المعتمد: ${storeConfig.shopWhatsapp}`
+                : `✅ Saved! Active Shop WhatsApp: ${storeConfig.shopWhatsapp}`;
+            fb.classList.remove('hidden');
+            return true;
+        }
+
+        function sendTestWhatsAppAlert() {
+            if (!saveStoreConfig()) return;
+            const fb = document.getElementById('setup-feedback');
+            const normalizedWa = getActiveShopWhatsApp();
+            const ar = isAr();
+
+            const testUrl = buildWhatsAppSendUrl(
+                normalizedWa,
+                '🧪 رسالة تجريبية — رابط طلبات واتساب متجر Sour Bag DZ يعمل بنجاح!'
+            );
+            launchWhatsAppUrl(testUrl, null, null);
+            fb.className = 'rounded-2xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800';
+            fb.innerHTML = ar
+                ? `✅ تم إنشاء رابط واتساب للرقم <strong dir="ltr">${normalizedWa}</strong>. <a href="${testUrl}" target="_blank" rel="noopener noreferrer" class="underline font-extrabold">اضغط هنا إذا لم يفتح تلقائياً</a>.`
+                : `✅ WhatsApp link generated for <strong dir="ltr">${normalizedWa}</strong>. <a href="${testUrl}" target="_blank" rel="noopener noreferrer" class="underline font-extrabold">Click here if WhatsApp didn't open</a>.`;
+            fb.classList.remove('hidden');
+        }
+
+        function sendTestTelegramAlert() {
+            window.location.href = 'admin.html';
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 2200);
+        }
+
+        // Boot application & restore saved customer bag, weights, language & checkout profile
+        initWilayaSelect();
+        loadSavedCustomerProfile();
+        loadSavedWeights();
+        loadSavedBag();
+        updateStoreStatusDot();
+        applyLanguageUI();
+    </script>
+</body>
+</html>

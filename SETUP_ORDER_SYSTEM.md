@@ -1,0 +1,55 @@
+# Sour Bag DZ order system setup
+
+The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it at `/`. The separate `index.html` file was not changed. The admin dashboard is available at `/admin`.
+
+## 1. Configure Supabase
+
+1. Create a Supabase project and open its SQL Editor.
+2. Run [`supabase/migrations/20261209220000_order_management.sql`](./supabase/migrations/20261209220000_order_management.sql). Review the product prices and delivery fees in the migration against your current business rates before going live.
+3. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
+
+   ```sql
+   insert into public.admin_users (user_id)
+   select id
+   from auth.users
+   where email = 'ADMIN_EMAIL_HERE'
+   on conflict (user_id) do nothing;
+   ```
+
+   Replace the placeholder with the administrator's real email. Do not make public sign-up an admin mechanism.
+4. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
+
+## 2. Configure Vercel environment variables
+
+Set these variables for the Vercel project in **Settings → Environment Variables** (and locally in an untracked `.env` file when using Vercel CLI):
+
+| Variable | Value | Exposure |
+|---|---|---|
+| `SUPABASE_URL` | Supabase project URL | Server |
+| `SUPABASE_ANON_KEY` | Supabase anon/public key | Used by the browser for sign-in; not a secret |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key | Server only; never use a `NEXT_PUBLIC_` prefix or put this in HTML |
+| `TELEGRAM_BOT_TOKEN` | Token issued by BotFather | Server only |
+| `TELEGRAM_CHAT_ID` | Destination chat/group ID | Server only |
+
+Use `.env.example` as the variable-name checklist. Do not fill it with actual credentials or commit `.env`.
+
+To receive Telegram alerts, create the bot with BotFather, start a conversation with it (or add it to the intended group), determine the destination chat ID, and enter the token and chat ID only in Vercel's server-side environment settings. Redeploy after changing environment variables. A missing Telegram configuration does not block saving orders; the customer and admin are explicitly told when Telegram delivery is not configured or fails.
+
+## 3. Deploy
+
+Create a Vercel project from this folder, configure the variables above, and deploy. The `api/` directory contains Vercel serverless functions; Vercel serves the existing storefront at `/` and the admin UI at `/admin`. The product images remain relative to the storefront in `Nouveau dossier/`.
+
+For local API testing, use Vercel's local development server (`vercel dev`) with local environment variables. Opening the HTML file directly with `file://` cannot reach the serverless API.
+
+## Security and data behavior
+
+- Order prices and delivery fees are read and calculated in the database, not accepted from browser totals.
+- Order creation is transactional and idempotent. The browser only shows success after the server returns the saved order.
+- Admin API routes verify the Supabase access token and an explicit `admin_users` membership on every request.
+- RLS is enabled. The service-role key is read only by server functions.
+- CSV export is authenticated and protects cells from spreadsheet formula injection.
+- A COD order is counted as completed revenue only after it is both `DELIVERED` and marked paid.
+
+## Validation status
+
+The SQL and server functions are prepared but are not live until the migration is applied and the environment variables are configured. Database creation, Supabase login, live Telegram delivery, and a real end-to-end order cannot be truthfully integration-tested before then. Do not use a real customer order as a test; verify Telegram with an internal test chat after configuration.

@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="color-scheme" content="light">
+    <title>Sour Bag DZ | Admin Orders</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #182133;
+            --muted: #687386;
+            --line: #e8eaf0;
+            --pink: #f04e91;
+            --pink-dark: #d63778;
+            --surface: #ffffff;
+            --page: #f7f7fb;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--page); color: var(--ink); }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        .shell { max-width: 1440px; margin: auto; padding: 22px clamp(14px, 3vw, 36px) 48px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-mark { width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; background: #ffe2ee; color: var(--pink-dark); font-size: 23px; }
+        .brand h1 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+        .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+        .top-actions { display: flex; gap: 8px; align-items: center; }
+        .button { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 700; }
+        .button:hover { background: #fafafe; }
+        .button.primary { background: var(--pink); color: white; border-color: var(--pink); }
+        .button.primary:hover { background: var(--pink-dark); }
+        .button:disabled { opacity: .6; cursor: wait; }
+        .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 20px #202a3d08; }
+        .login-wrap { max-width: 440px; margin: 9vh auto; padding: 28px; }
+        .login-wrap h2 { margin: 0 0 8px; font-size: 23px; }
+        .login-wrap p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+        .field { display: grid; gap: 6px; margin: 13px 0; }
+        .field label { color: #505b6e; font-weight: 700; font-size: 12px; }
+        .field input, .field select, .field textarea, .toolbar input, .toolbar select {
+            width: 100%; min-width: 0; border: 1px solid #dfe3eb; border-radius: 9px; padding: 10px 11px; background: white; color: var(--ink); outline: none;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus, .toolbar input:focus, .toolbar select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #f04e9118; }
+        .field textarea { min-height: 88px; resize: vertical; }
+        .error { display: none; margin: 12px 0 0; padding: 10px 12px; color: #9c243f; background: #fff0f2; border: 1px solid #f6c6d0; border-radius: 9px; font-size: 12px; }
+        .notice { margin: 0 0 16px; padding: 12px 14px; background: #fff8e9; border: 1px solid #f5dfb0; border-radius: 11px; color: #715311; font-size: 13px; line-height: 1.55; }
+        .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .stat { padding: 15px 16px; }
+        .stat-label { color: var(--muted); font-size: 11px; font-weight: 700; }
+        .stat-value { display: block; margin-top: 6px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+        .stat.revenue { background: #fff8fb; border-color: #f8d8e6; }
+        .toolbar { padding: 14px; display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(4, minmax(115px, 1fr)) auto auto; gap: 8px; align-items: center; margin-bottom: 14px; }
+        .toolbar input, .toolbar select { padding: 9px 10px; font-size: 12px; }
+        .table-panel { overflow: hidden; }
+        .table-scroll { overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; min-width: 820px; }
+        th, td { padding: 13px 14px; border-bottom: 1px solid #eff0f4; text-align: left; font-size: 12px; white-space: nowrap; }
+        th { background: #fbfbfd; color: #778094; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+        tbody tr { cursor: pointer; }
+        tbody tr:hover { background: #fff8fb; }
+        td small { display: block; color: var(--muted); margin-top: 3px; }
+        .status { display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 800; }
+        .status.NEW, .status.PENDING_CONFIRMATION { background: #fff2d6; color: #87570b; }
+        .status.CONFIRMED, .status.DELIVERED { background: #e4f7eb; color: #217145; }
+        .status.PREPARING, .status.SHIPPED { background: #e7f2ff; color: #235a97; }
+        .status.CANCELLED, .status.RETURNED { background: #ffeaed; color: #9a3444; }
+        .empty { padding: 48px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+        .pagination { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; color: var(--muted); font-size: 12px; }
+        .pagination-actions { display: flex; gap: 7px; }
+        .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px; background: #12182799; }
+        .modal-backdrop.open { display: flex; }
+        .modal { width: min(840px, 100%); max-height: 92vh; overflow-y: auto; background: white; border-radius: 17px; box-shadow: 0 20px 70px #0003; }
+        .modal-head { position: sticky; top: 0; z-index: 1; background: white; border-bottom: 1px solid var(--line); padding: 17px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-head h2 { margin: 0; font-size: 18px; }
+        .modal-body { padding: 18px 20px 22px; }
+        .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+        .detail-grid .wide { grid-column: 1 / -1; }
+        .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+        .subheading { font-size: 13px; font-weight: 800; margin: 5px 0 12px; }
+        .item-list, .history { list-style: none; padding: 0; margin: 0; }
+        .item-list li, .history li { padding: 9px 0; border-bottom: 1px solid #eff0f4; font-size: 12px; }
+        .history li small { display: block; color: var(--muted); margin-top: 4px; }
+        .paid-check { display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; font-size: 12px; }
+        .paid-check input { width: 17px; height: 17px; accent-color: var(--pink); }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }
+        .toast { position: fixed; left: 50%; bottom: 20px; z-index: 40; transform: translateX(-50%); display: none; padding: 11px 15px; border-radius: 10px; background: #182133; color: white; font-size: 12px; box-shadow: 0 8px 30px #0002; }
+        .toast.show { display: block; }
+        .hidden { display: none !important; }
+        @media (max-width: 1100px) {
+            .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .shell { padding: 14px 12px 30px; }
+            .topbar { align-items: flex-start; }
+            .brand h1 { font-size: 16px; }
+            .brand p { font-size: 10px; }
+            .brand-mark { width: 38px; height: 38px; }
+            .top-actions { flex-direction: column-reverse; align-items: flex-end; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .stat { padding: 12px; }
+            .stat-value { font-size: 19px; }
+            .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
+            .toolbar .search { grid-column: 1 / -1; }
+            .toolbar .button { padding: 9px 8px; font-size: 11px; }
+            .detail-grid, .split { grid-template-columns: 1fr; }
+            .modal-body { padding: 14px; }
+            .modal-head { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">🍬</div>
+                <div><h1>Sour Bag DZ</h1><p>Order management · Cash on Delivery</p></div>
+            </div>
+            <div class="top-actions">
+                <a class="button" href="/">← Storefront</a>
+                <button id="telegram-test-button" class="button hidden" type="button">Test Telegram</button>
+                <button id="logout-button" class="button hidden" type="button">Sign out</button>
+            </div>
+        </header>
+
+        <section id="login-panel" class="panel login-wrap">
+            <h2>Admin sign in</h2>
+            <p>Use an administrator account that has been explicitly added to the Supabase admin allowlist.</p>
+            <form id="login-form">
+                <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+                <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+                <button class="button primary" id="login-button" type="submit">Sign in</button>
+                <div id="login-error" class="error" role="alert"></div>
+            </form>
+        </section>
+
+        <section id="dashboard" class="hidden">
+            <div id="setup-notice" class="notice hidden"></div>
+            <div class="stats" id="metrics"></div>
+            <section class="panel toolbar" aria-label="Order filters">
+                <input class="search" id="search-input" type="search" placeholder="Search order, name, or phone">
+                <select id="status-filter" aria-label="Filter by status">
+                    <option value="">All statuses</option>
+                </select>
+                <select id="wilaya-filter" aria-label="Filter by wilaya"><option value="">All wilayas</option></select>
+                <input id="from-filter" type="date" aria-label="From date">
+                <input id="to-filter" type="date" aria-label="To date">
+                <button class="button" id="filter-button" type="button">Search</button>
+                <button class="button" id="export-button" type="button">Export CSV</button>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Wilaya</th><th>Total COD</th><th>Status</th><th>Date</th></tr></thead>
+                        <tbody id="orders-body"></tbody>
+                    </table>
+                </div>
+                <div id="empty-state" class="empty hidden">No orders match these filters.</div>
+                <div class="pagination">
+                    <span id="page-info">—</span>
+                    <div class="pagination-actions">
+                        <button class="button" id="previous-page" type="button">Previous</button>
+                        <button class="button" id="next-page" type="button">Next</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <section class="modal">
+            <header class="modal-head">
+                <div><h2 id="modal-title">Order details</h2><span id="modal-status"></span></div>
+                <button class="button" id="close-modal" type="button" aria-label="Close">Close</button>
+            </header>
+            <form id="order-form" class="modal-body">
+                <div class="split">
+                    <div>
+                        <h3 class="subheading">Customer & delivery</h3>
+                        <div class="detail-grid">
+                            <div class="field"><label>Customer</label><input id="detail-name" readonly></div>
+                            <div class="field"><label>Phone</label><input id="detail-phone" readonly></div>
+                            <div class="field"><label for="detail-status">Order status</label><select id="detail-status"></select></div>
+                            <div class="field"><label for="detail-wilaya">Wilaya</label><select id="detail-wilaya" required></select></div>
+                            <div class="field"><label for="detail-commune">Commune</label><input id="detail-commune" maxlength="100" required></div>
+                            <div class="field"><label for="detail-mode">Delivery method</label><select id="detail-mode"><option value="domicile">Home delivery</option><option value="stopdesk">Stopdesk</option></select></div>
+                            <div class="field wide"><label for="detail-address">Full delivery address</label><textarea id="detail-address" maxlength="250" required></textarea></div>
+                            <div class="field wide"><label for="detail-notes">Internal notes</label><textarea id="detail-notes" maxlength="5000"></textarea></div>
+                            <label class="paid-check wide"><input id="detail-paid" type="checkbox"> COD collected and paid</label>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="subheading">Items & total</h3>
+                        <ul id="detail-items" class="item-list"></ul>
+                        <p id="detail-total" class="subheading"></p>
+                        <h3 class="subheading">Status history</h3>
+                        <ul id="detail-history" class="history"></ul>
+                    </div>
+                </div>
+                <div id="save-error" class="error" role="alert"></div>
+                <div class="modal-actions">
+                    <a id="call-customer" class="button" href="tel:">Call customer</a>
+                    <button class="button primary" id="save-order" type="submit">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+
+    <script>
+        const STATUS_NAMES = {
+            NEW: 'New',
+            PENDING_CONFIRMATION: 'Pending confirmation',
+            CONFIRMED: 'Confirmed',
+            PREPARING: 'Preparing',
+            SHIPPED: 'Shipped',
+            DELIVERED: 'Delivered',
+            CANCELLED: 'Cancelled',
+            RETURNED: 'Returned'
+        };
+        const STATUS_LIST = Object.keys(STATUS_NAMES);
+        const SESSION_KEY = 'sour_bag_admin_session_v1';
+        let config;
+        let session;
+        let wilayas = [];
+        let currentOrder = null;
+        let currentPage = 1;
+        let totalOrders = 0;
+        let toastTimeout;
+
+        const byId = id => document.getElementById(id);
+        const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[char]));
+        const formatDzd = amount => `${Math.round(Number(amount) || 0).toLocaleString('en-US')} DZD`;
+        const formatDate = value => value ? new Date(value).toLocaleString() : '—';
+        const sessionHeaders = () => ({ Authorization: `Bearer ${session.access_token}` });
+
+        function toast(message) {
+            const element = byId('toast');
+            element.textContent = message;
+            element.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => element.classList.remove('show'), 2600);
+        }
+
+        function setError(element, message) {
+            element.textContent = message;
+            element.style.display = message ? 'block' : 'none';
+        }
+
+        async function readResponse(response) {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || data.error_description || data.msg || data.message || 'The request could not be completed.');
+            }
+            return data;
+        }
+
+        function saveSession(value) {
+            session = value;
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(value));
+        }
+
+        async function refreshSession() {
+            if (!session || !session.refresh_token) return false;
+            const response = await fetch(`${config.supabaseUrl}/auth/v1/token?grant_type=refresh_token`, {
+                method: 'POST',
+                headers: { apikey: config.supabaseAnonKey, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ refresh_token: session.refresh_token })
+            });
+            if (!response.ok) return false;
+            saveSession(await response.json());
+            return true;
+        }
+
+        async function adminFetch(path, options = {}) {
+            let response = await fetch(path, {
+                ...options,
+                headers: { ...sessionHeaders(), ...(options.headers || {}) }
+            });
+            if (response.status === 401 && await refreshSession()) {
+                response = await fetch(path, {
+                    ...options,
+                    headers: { ...sessionHeaders(), ...(options.headers || {}) }
+                });
+            }
+            return response;
+        }
+
+        function showDashboard() {
+            byId('login-panel').classList.add('hidden');
+            byId('dashboard').classList.remove('hidden');
+            byId('telegram-test-button').classList.remove('hidden');
+            byId('logout-button').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            byId('dashboard').classList.add('hidden');
+            byId('login-panel').classList.remove('hidden');
+            byId('telegram-test-button').classList.add('hidden');
+            byId('logout-button').classList.add('hidden');
+        }
+
+        async function loadConfig() {
+            const response = await fetch('/api/config', { cache: 'no-store' });
+            config = await readResponse(response);
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const button = byId('login-button');
+            setError(byId('login-error'), '');
+            button.disabled = true;
+            try {
+                const response = await fetch(`${config.supabaseUrl}/auth/v1/token?grant_type=password`, {
+                    method: 'POST',
+                    headers: { apikey: config.supabaseAnonKey, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: byId('email').value.trim(), password: byId('password').value })
+                });
+                const value = await readResponse(response);
+                if (!value.access_token || !value.user || !value.user.id) {
+                    throw new Error('Supabase did not return a valid sign-in session.');
+                }
+                saveSession(value);
+                byId('password').value = '';
+                await startDashboard();
+            } catch (error) {
+                setError(byId('login-error'), error.message);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function loadWilayas() {
+            const response = await adminFetch('/api/admin/wilayas');
+            const result = await readResponse(response);
+            wilayas = result.wilayas;
+            const options = wilayas.map(w => `<option value="${escapeHtml(w.code)}">${escapeHtml(w.code)} — ${escapeHtml(w.name_en)}</option>`).join('');
+            byId('wilaya-filter').innerHTML = '<option value="">All wilayas</option>' + options;
+            byId('detail-wilaya').innerHTML = options;
+        }
+
+        function buildFilters() {
+            const params = new URLSearchParams();
+            const values = {
+                q: byId('search-input').value.trim(),
+                status: byId('status-filter').value,
+                wilaya: byId('wilaya-filter').value,
+                from: byId('from-filter').value,
+                to: byId('to-filter').value
+            };
+            Object.entries(values).forEach(([key, value]) => {
+                if (value) params.set(key, value);
+            });
+            return params;
+        }
+
+        async function loadMetrics() {
+            const response = await adminFetch('/api/admin/metrics');
+            const metrics = await readResponse(response);
+            const cards = [
+                ['Total orders', metrics.total],
+                ['New', metrics.new],
+                ['Pending confirmation', metrics.pendingConfirmation],
+                ['Confirmed', metrics.confirmed],
+                ['Preparing', metrics.preparing],
+                ['Shipped', metrics.shipped],
+                ['Delivered', metrics.delivered],
+                ['Cancelled / returned', `${metrics.cancelled} / ${metrics.returned}`],
+                ['Paid sales', formatDzd(metrics.completedRevenue)]
+            ];
+            byId('metrics').innerHTML = cards.map(([label, value], index) => `
+                <article class="panel stat ${index === 8 ? 'revenue' : ''}">
+                    <span class="stat-label">${escapeHtml(label)}</span>
+                    <strong class="stat-value">${escapeHtml(value)}</strong>
+                </article>`).join('');
+        }
+
+        async function loadOrders() {
+            const params = buildFilters();
+            params.set('page', String(currentPage));
+            const response = await adminFetch(`/api/admin/orders?${params}`);
+            const result = await readResponse(response);
+            totalOrders = result.total;
+            const tbody = byId('orders-body');
+            byId('empty-state').classList.toggle('hidden', result.orders.length > 0);
+            tbody.innerHTML = result.orders.map(order => {
+                const wilaya = wilayas.find(entry => entry.code === order.wilaya_code);
+                const label = wilaya ? wilaya.name_en : order.wilaya_code;
+                return `<tr data-order-id="${escapeHtml(order.id)}">
+                    <td><strong>${escapeHtml(order.order_number)}</strong><small>${escapeHtml(order.status === 'DELIVERED' && order.cod_paid ? 'Paid' : '')}</small></td>
+                    <td>${escapeHtml(order.customer_name)}</td>
+                    <td><a href="tel:${escapeHtml(order.customer_phone)}" onclick="event.stopPropagation()">${escapeHtml(order.customer_phone)}</a></td>
+                    <td>${escapeHtml(order.wilaya_code)} — ${escapeHtml(label)}</td>
+                    <td><strong>${formatDzd(order.total_dzd)}</strong></td>
+                    <td><span class="status ${escapeHtml(order.status)}">${escapeHtml(STATUS_NAMES[order.status] || order.status)}</span></td>
+                    <td>${escapeHtml(formatDate(order.created_at))}</td>
+                </tr>`;
+            }).join('');
+            tbody.querySelectorAll('tr[data-order-id]').forEach(row => {
+                row.addEventListener('click', () => openOrder(result.orders.find(order => order.id === row.dataset.orderId)));
+            });
+            const start = totalOrders ? ((currentPage - 1) * 50) + 1 : 0;
+            const end = Math.min(currentPage * 50, totalOrders);
+            byId('page-info').textContent = `${start}–${end} of ${totalOrders}`;
+            byId('previous-page').disabled = currentPage <= 1;
+            byId('next-page').disabled = end >= totalOrders;
+        }
+
+        async function refreshDashboard() {
+            await Promise.all([loadMetrics(), loadOrders()]);
+        }
+
+        async function startDashboard() {
+            showDashboard();
+            try {
+                await loadWilayas();
+                await refreshDashboard();
+            } catch (error) {
+                if (error.message.includes('Sign in') || error.message.includes('session')) {
+                    await signOut(false);
+                }
+                showSetupNotice(error.message);
+            }
+        }
+
+        function showSetupNotice(message) {
+            const notice = byId('setup-notice');
+            notice.textContent = message;
+            notice.classList.remove('hidden');
+        }
+
+        function openOrder(order) {
+            currentOrder = order;
+            byId('modal-title').textContent = order.order_number;
+            byId('modal-status').innerHTML = `<span class="status ${escapeHtml(order.status)}">${escapeHtml(STATUS_NAMES[order.status] || order.status)}</span>`;
+            byId('detail-name').value = order.customer_name;
+            byId('detail-phone').value = order.customer_phone;
+            byId('detail-status').value = order.status;
+            byId('detail-wilaya').value = order.wilaya_code;
+            byId('detail-commune').value = order.commune;
+            byId('detail-mode').value = order.delivery_mode;
+            byId('detail-address').value = order.delivery_address;
+            byId('detail-notes').value = order.internal_notes || '';
+            byId('detail-paid').checked = Boolean(order.cod_paid);
+            byId('detail-paid').disabled = order.status !== 'DELIVERED';
+            byId('call-customer').href = `tel:${String(order.customer_phone).replace(/[^\d+]/g, '')}`;
+            byId('detail-items').innerHTML = (order.order_items || []).map(item => `
+                <li><div><strong>${escapeHtml(item.product_name_en)}</strong><span> · ${Number(item.quantity_grams)}g</span></div>
+                <small>${formatDzd(item.line_total_dzd)} (${formatDzd(item.price_per_100g_dzd)} / 100g)</small></li>`).join('');
+            const subtotal = (order.order_items || []).reduce((total, item) => total + Number(item.line_total_dzd), 0);
+            byId('detail-total').innerHTML = `Items: ${formatDzd(subtotal)}<br>Delivery: ${formatDzd(order.delivery_fee_dzd)}<br><strong>COD total: ${formatDzd(order.total_dzd)}</strong>`;
+            byId('detail-history').innerHTML = (order.order_status_history || [])
+                .sort((a, b) => new Date(b.changed_at) - new Date(a.changed_at))
+                .map(item => `<li><strong>${escapeHtml(STATUS_NAMES[item.new_status] || item.new_status)}</strong>${item.previous_status ? ` ← ${escapeHtml(STATUS_NAMES[item.previous_status] || item.previous_status)}` : ''}
+                    <small>${escapeHtml(formatDate(item.changed_at))}</small></li>`).join('') || '<li>No status changes recorded.</li>';
+            setError(byId('save-error'), '');
+            byId('order-modal').classList.add('open');
+        }
+
+        async function saveOrder(event) {
+            event.preventDefault();
+            if (!currentOrder) return;
+            const button = byId('save-order');
+            const status = byId('detail-status').value;
+            const body = {
+                orderId: currentOrder.id,
+                status,
+                wilayaCode: byId('detail-wilaya').value,
+                commune: byId('detail-commune').value.trim(),
+                address: byId('detail-address').value.trim(),
+                deliveryMode: byId('detail-mode').value,
+                internalNotes: byId('detail-notes').value,
+                codPaid: byId('detail-paid').checked
+            };
+            button.disabled = true;
+            setError(byId('save-error'), '');
+            try {
+                const response = await adminFetch('/api/admin/order', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                await readResponse(response);
+                byId('order-modal').classList.remove('open');
+                toast('Order changes saved.');
+                await refreshDashboard();
+            } catch (error) {
+                setError(byId('save-error'), error.message);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function exportCsv() {
+            const params = buildFilters();
+            try {
+                const response = await adminFetch(`/api/admin/export?${params}`);
+                if (!response.ok) {
+                    const error = await readResponse(response);
+                    throw new Error(error.error || 'CSV export failed.');
+                }
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+                const anchor = document.createElement('a');
+                anchor.href = url;
+                anchor.download = 'sour-bag-orders.csv';
+                anchor.click();
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                toast(error.message);
+            }
+        }
+
+        async function sendTelegramTest() {
+            const button = byId('telegram-test-button');
+            button.disabled = true;
+            try {
+                await readResponse(await adminFetch('/api/admin/telegram-test', { method: 'POST' }));
+                toast('Telegram test message delivered.');
+            } catch (error) {
+                toast(error.message);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function signOut(tryRevoke = true) {
+            if (tryRevoke && session && session.access_token && config) {
+                await fetch(`${config.supabaseUrl}/auth/v1/logout`, {
+                    method: 'POST',
+                    headers: { apikey: config.supabaseAnonKey, Authorization: `Bearer ${session.access_token}` }
+                }).catch(() => {});
+            }
+            session = null;
+            sessionStorage.removeItem(SESSION_KEY);
+            showLogin();
+        }
+
+        async function initialize() {
+            STATUS_LIST.forEach(status => {
+                byId('status-filter').insertAdjacentHTML('beforeend', `<option value="${status}">${STATUS_NAMES[status]}</option>`);
+                byId('detail-status').insertAdjacentHTML('beforeend', `<option value="${status}">${STATUS_NAMES[status]}</option>`);
+            });
+            byId('login-form').addEventListener('submit', handleLogin);
+            byId('order-form').addEventListener('submit', saveOrder);
+            byId('close-modal').addEventListener('click', () => byId('order-modal').classList.remove('open'));
+            byId('order-modal').addEventListener('click', event => {
+                if (event.target === byId('order-modal')) byId('order-modal').classList.remove('open');
+            });
+            byId('detail-status').addEventListener('change', () => {
+                byId('detail-paid').disabled = byId('detail-status').value !== 'DELIVERED';
+                if (byId('detail-status').value !== 'DELIVERED') byId('detail-paid').checked = false;
+            });
+            byId('filter-button').addEventListener('click', () => {
+                currentPage = 1;
+                refreshDashboard().catch(error => showSetupNotice(error.message));
+            });
+            byId('search-input').addEventListener('keydown', event => {
+                if (event.key === 'Enter') byId('filter-button').click();
+            });
+            byId('previous-page').addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage -= 1;
+                    loadOrders().catch(error => showSetupNotice(error.message));
+                }
+            });
+            byId('next-page').addEventListener('click', () => {
+                if (currentPage * 50 < totalOrders) {
+                    currentPage += 1;
+                    loadOrders().catch(error => showSetupNotice(error.message));
+                }
+            });
+            byId('export-button').addEventListener('click', exportCsv);
+            byId('telegram-test-button').addEventListener('click', sendTelegramTest);
+            byId('logout-button').addEventListener('click', () => signOut());
+
+            try {
+                await loadConfig();
+                const stored = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+                if (stored && stored.access_token && stored.refresh_token) {
+                    session = stored;
+                    await startDashboard();
+                }
+            } catch (error) {
+                showLogin();
+                setError(byId('login-error'), `${error.message} Configure Supabase before signing in.`);
+            }
+        }
+
+        initialize();
+    </script>
+</body>
+</html>
