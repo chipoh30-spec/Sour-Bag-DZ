@@ -167,18 +167,6 @@
                     <span id="lang-toggle-label" class="text-xs">English</span>
                 </button>
 
-                <!-- Shop contact settings -->
-                <button type="button" onclick="openStoreSetupModal()" class="flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-800 border-2 border-sky-200 font-bold px-2.5 sm:px-3 py-2 rounded-full shadow-xs transition-all cursor-pointer" title="Shop Contact Settings">
-                    <span class="text-sm">📲</span>
-                    <span id="header-setup-label" class="hidden lg:inline text-xs">إعدادات المتجر</span>
-                    <span id="store-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </button>
-
-                <button type="button" id="owner-orders-btn" onclick="window.location.href='admin.html'" class="flex items-center gap-1.5 bg-white hover:bg-candy-50 active:scale-95 text-slate-700 border-2 border-candy-200 font-bold px-3 py-2 rounded-full shadow-xs transition-all cursor-pointer" title="Private Admin Dashboard">
-                    <span class="text-sm">📦</span>
-                    <span id="header-orders-label" class="hidden sm:inline text-xs font-bold text-slate-700">لوحة الطلبات</span>
-                </button>
-
                 <!-- Bag Button -->
                 <button type="button" id="header-bag-btn" onclick="toggleCartDrawer(true)" class="flex items-center gap-1.5 sm:gap-2 bg-candy-500 hover:bg-candy-600 active:scale-95 text-white font-bold px-3.5 sm:px-4 py-2 rounded-full shadow-md shadow-candy-500/25 transition-all cursor-pointer">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -514,90 +502,13 @@
                 </div>
             </div>
 
-            <!-- Active WhatsApp Launch & Fallback Box -->
-            <div id="modal-wa-ready-box" class="mt-4 space-y-2">
-                <p id="modal-dispatch-status" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2">
-                    ✅ تم تجهيز رسالة تأكيد واتساب للمتجر
-                </p>
-                <button type="button" id="modal-whatsapp-btn" onclick="triggerOrderWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-2xl text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
-                    <span id="modal-wa-btn-label">💬 إرسال الطلب عبر واتساب</span>
-                </button>
-                <div id="modal-wa-fallback" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-2.5 text-start text-[11px] text-slate-600 space-y-1.5">
-                    <p id="modal-wa-fallback-hint" class="font-bold text-slate-700">إذا لم يُفتح واتساب تلقائياً، اضغط على الرابط أو انسخه:</p>
-                    <div class="flex items-center gap-2" dir="ltr">
-                        <a id="modal-wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 truncate font-mono text-emerald-700 underline text-left">
-                            Open WhatsApp Link
-                        </a>
-                        <button type="button" id="modal-copy-link-btn" onclick="copyLastWhatsAppLink()" class="shrink-0 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
-                            نسخ الرابط
-                        </button>
-                    </div>
-                </div>
-            </div>
+            <p id="modal-dispatch-status" class="mt-4 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2">
+                تم تسجيل الطلب بنجاح. الدفع نقداً عند الاستلام.
+            </p>
 
             <button type="button" id="success-back-btn" onclick="closeCheckoutModal()" class="mt-2.5 w-full bg-candy-500 hover:bg-candy-600 text-white font-bold py-3 px-4 rounded-2xl text-sm transition cursor-pointer">
                 العودة إلى المتجر
             </button>
-        </div>
-    </div>
-
-    <!-- 8. STORE SETUP MODAL (OWNER ONLY: WHATSAPP & TELEGRAM BOT) -->
-    <div id="store-setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-        <div class="bg-white rounded-3xl border-2 border-candy-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl relative overflow-hidden my-8">
-            <div class="sprinkle-strip h-4 w-full absolute top-0 left-0"></div>
-            <div class="flex items-center justify-between mt-2 mb-4">
-                <div>
-                    <span id="setup-badge-label" class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-                        📲 إعدادات صاحب المتجر
-                    </span>
-                    <h3 id="setup-modal-title" class="font-display font-extrabold text-2xl text-slate-900 mt-1">إعداد واتساب وتيليغرام</h3>
-                </div>
-                <button type="button" onclick="closeStoreSetupModal()" aria-label="Close" class="w-9 h-9 rounded-full bg-candy-50 hover:bg-candy-100 text-slate-600 flex items-center justify-center border border-candy-200 transition cursor-pointer">
-                    ✕
-                </button>
-            </div>
-
-            <div id="setup-info-box" class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1 mb-4">
-                <p class="font-bold text-sky-900">إشعارات الطلبات:</p>
-                <p>رقم واتساب المتجر الافتراضي مضبوط على <code class="font-mono font-bold" dir="ltr">0775854200</code> (<code class="font-mono" dir="ltr">213775854200</code>).</p>
-                <p class="text-rose-700 font-bold">لا تضع بيانات بوت تيليغرام في هذه الصفحة. يلزم خادم آمن لإرسال إشعارات تيليغرام.</p>
-            </div>
-
-            <div class="space-y-3.5">
-                <div>
-                    <label for="setup-whatsapp" id="setup-wa-label" class="block text-xs font-bold text-slate-700 mb-1">
-                        رقم واتساب المتجر (05 / 06 / 07 أو +213)
-                    </label>
-                    <input type="tel" id="setup-whatsapp" dir="ltr" oninput="refreshWhatsAppSetupPreview()" placeholder="0775854200"
-                        class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-emerald-400 focus:outline-none text-xs font-mono text-slate-800 bg-white text-left">
-                    <div id="wa-preview-box" class="mt-2 bg-emerald-50/80 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-slate-700 space-y-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="setup-digits-label" class="font-bold text-emerald-900">الرقم الدولي المعتمد:</span>
-                            <span id="wa-normalized-digits" class="font-mono font-bold text-emerald-700" dir="ltr">213775854200</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="setup-url-label" class="font-bold text-emerald-900">رابط واتساب:</span>
-                            <a id="wa-preview-link" href="#" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-mono text-emerald-700 underline truncate max-w-[230px]">
-                                https://api.whatsapp.com/send?phone=213775854200
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="setup-feedback" class="hidden rounded-2xl p-3 text-xs font-bold"></div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
-                    <button type="button" id="setup-save-btn" onclick="saveStoreConfig()" class="bg-candy-500 hover:bg-candy-600 text-white font-bold py-3 px-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
-                        💾 حفظ الإعدادات
-                    </button>
-                    <button type="button" id="setup-test-wa-btn" onclick="sendTestWhatsAppAlert()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
-                        💬 تجربة واتساب
-                    </button>
-                    <button type="button" id="setup-test-tg-btn" onclick="sendTestTelegramAlert()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
-                        🚀 تجربة تيليغرام
-                    </button>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -641,34 +552,6 @@
         }
 
         // Normalizes Algerian & international phone inputs into international digits (e.g. 213775854200)
-        function normalizeWhatsAppPhone(rawInput) {
-            const digitsOnly = String(rawInput || '').replace(/\D/g, '');
-            if (!digitsOnly) return '';
-
-            let normalized = digitsOnly;
-            if (normalized.startsWith('00213')) {
-                normalized = '213' + normalized.slice(5);
-            } else if (normalized.startsWith('0') && normalized.length === 10) {
-                normalized = '213' + normalized.slice(1);
-            } else if (normalized.length === 9 && /^[567]\d{8}$/.test(normalized)) {
-                normalized = '213' + normalized;
-            }
-
-            if (/^213[567]\d{8}$/.test(normalized)) {
-                return normalized;
-            }
-            if (!normalized.startsWith('213') && normalized.length >= 8 && normalized.length <= 15) {
-                return normalized;
-            }
-            return '';
-        }
-
-        function buildWhatsAppSendUrl(rawPhone, messageText) {
-            const intlPhone = normalizeWhatsAppPhone(rawPhone);
-            if (!intlPhone) return '';
-            return `https://api.whatsapp.com/send?phone=${intlPhone}&text=${encodeURIComponent(messageText || '')}`;
-        }
-
         // All 58 Algerian Wilayas in both Arabic and English
         const ALGERIA_WILAYAS = [
             { code: '16', nameAr: 'الجزائر', nameEn: 'Alger', rate: 400 },
@@ -976,8 +859,6 @@
         const WEIGHT_PRESETS = [100, 250, 500, 1000];
         const MIN_ORDER_GRAMS = 300;
         const FREE_SHIPPING_GOAL_GRAMS = 1000;
-        const DEFAULT_SHOP_WHATSAPP = '213775854200';
-        const CONFIG_STORAGE_KEY = 'candy_shop_dz_config_ar_v1';
         const BAG_STORAGE_KEY = 'candy_shop_dz_bag_v1';
         const WEIGHTS_STORAGE_KEY = 'candy_shop_dz_weights_v1';
         const PROFILE_STORAGE_KEY = 'candy_shop_dz_profile_v1';
@@ -990,14 +871,8 @@
         let searchQuery = '';
         let selectedWilayaCode = '16';
         let deliveryMode = 'domicile';
-        let lastGeneratedWhatsAppUrl = '';
-        let lastSubmittedOrder = null;
         let pendingOrderFingerprint = '';
         let pendingOrderIdempotencyKey = '';
-
-        let storeConfig = {
-            shopWhatsapp: DEFAULT_SHOP_WHATSAPP
-        };
 
         // Load saved card weight selections
         function loadSavedWeights() {
@@ -1120,26 +995,6 @@
             showToast(isAr() ? 'تم مسح المعلومات المحفوظة' : 'Saved customer details cleared');
         }
 
-        // Load store config
-        try {
-            const rawCfg = localStorage.getItem(CONFIG_STORAGE_KEY);
-            if (rawCfg) {
-                const parsedCfg = JSON.parse(rawCfg);
-                storeConfig = {
-                    shopWhatsapp: normalizeWhatsAppPhone(parsedCfg.shopWhatsapp) || DEFAULT_SHOP_WHATSAPP
-                };
-                if (parsedCfg.telegramToken || parsedCfg.telegramChatId) {
-                    localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(storeConfig));
-                }
-            }
-        } catch (err) {
-            console.warn('Could not load store config:', err);
-        }
-
-        function getActiveShopWhatsApp() {
-            return normalizeWhatsAppPhone(storeConfig.shopWhatsapp) || DEFAULT_SHOP_WHATSAPP;
-        }
-
         // --- LANGUAGE SWITCHER (ARABIC <-> ENGLISH) ---
         function toggleLanguage() {
             currentLang = isAr() ? 'en' : 'ar';
@@ -1168,8 +1023,6 @@
             document.getElementById('brand-subtitle').textContent = ar
                 ? 'حامض وحلو على ذوقك • توصيل 58 ولاية'
                 : 'Sour & Sweet by Gram • 58 Wilayas Delivery';
-            document.getElementById('header-setup-label').textContent = ar ? 'إعدادات المتجر' : 'Store Setup';
-            document.getElementById('header-orders-label').textContent = ar ? 'لوحة الطلبات' : 'Admin Dashboard';
             document.getElementById('header-bag-word').textContent = ar ? 'الكيس' : 'Bag';
 
             const searchDesktop = document.getElementById('candy-search');
@@ -1279,46 +1132,13 @@
             document.getElementById('success-lbl-weight').textContent = ar ? 'وزن الكيس:' : 'Bag Weight:';
             document.getElementById('success-lbl-delivery').textContent = ar ? 'التوصيل:' : 'Delivery:';
             document.getElementById('success-lbl-total').textContent = ar ? 'المبلغ المطلوب عند الاستلام:' : 'Cash Due on Delivery:';
-            document.getElementById('modal-wa-btn-label').textContent = ar ? '💬 تواصل مع المتجر عبر واتساب' : '💬 Contact the Shop on WhatsApp';
-            document.getElementById('modal-wa-fallback-hint').textContent = ar
-                ? 'إذا لم يُفتح واتساب تلقائياً، اضغط على الرابط أو انسخه:'
-                : 'If WhatsApp did not open automatically, click or copy the link:';
-            document.getElementById('modal-copy-link-btn').textContent = ar ? 'نسخ الرابط' : 'Copy Link';
             document.getElementById('success-back-btn').textContent = ar ? 'العودة إلى المتجر' : 'Back to Candy Shop';
-
-            // Store Setup modal
-            document.getElementById('setup-badge-label').textContent = ar ? '📲 إعدادات صاحب المتجر' : '📲 Owner Alerts';
-            document.getElementById('setup-modal-title').textContent = ar ? 'إعداد واتساب وتيليغرام' : 'WhatsApp & Telegram Setup';
-            document.getElementById('setup-info-box').innerHTML = ar
-                ? `<p class="font-bold text-sky-900">إشعارات الطلبات:</p>
-                   <p>رقم واتساب المتجر الافتراضي مضبوط على <code class="font-mono font-bold" dir="ltr">0775854200</code> (<code class="font-mono" dir="ltr">213775854200</code>).</p>
-                   <p class="text-rose-700 font-bold">لا تضع بيانات بوت تيليغرام في هذه الصفحة. يلزم خادم آمن لإرسال إشعارات تيليغرام.</p>`
-                : `<p class="font-bold text-sky-900">Order Notifications:</p>
-                   <p>Default Shop WhatsApp is active on <code class="font-mono font-bold" dir="ltr">0775854200</code> (<code class="font-mono" dir="ltr">213775854200</code>).</p>
-                   <p class="text-rose-700 font-bold">Do not enter Telegram bot credentials here. Telegram alerts require a secure server.</p>`;
-            document.getElementById('setup-wa-label').textContent = ar
-                ? 'رقم واتساب المتجر (05 / 06 / 07 أو +213)'
-                : 'Shop WhatsApp Number (05 / 06 / 07 or +213)';
-            document.getElementById('setup-digits-label').textContent = ar ? 'الرقم الدولي المعتمد:' : 'Normalized Digits:';
-            document.getElementById('setup-url-label').textContent = ar ? 'رابط واتساب:' : 'WhatsApp URL:';
-            document.getElementById('setup-save-btn').textContent = ar ? '💾 حفظ الإعدادات' : '💾 Save Settings';
-            document.getElementById('setup-test-wa-btn').textContent = ar ? '💬 تجربة واتساب' : '💬 Test WhatsApp';
-            document.getElementById('setup-test-tg-btn').textContent = ar ? '🚀 اختبار تيليغرام من لوحة الإدارة' : '🚀 Test Telegram in Admin';
 
             // Re-render dynamic lists & totals in the active language
             initWilayaSelect();
             renderCandyGrid();
             updateBagUI();
             updateCheckoutTotals();
-        }
-
-        function updateStoreStatusDot() {
-            const dot = document.getElementById('store-status-dot');
-            if (!dot) return;
-            const hasWa = Boolean(getActiveShopWhatsApp());
-            dot.className = hasWa
-                ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse'
-                : 'w-2 h-2 rounded-full bg-amber-400';
         }
 
         function initWilayaSelect() {
@@ -1796,87 +1616,6 @@
             modal.classList.remove('flex');
         }
 
-        function formatOrderWhatsAppText(order) {
-            const lines = (order.items || []).map(i => `- ${i.name} (${i.grams}g) — ${formatDZD(i.lineTotal)}`).join('\n');
-            if (isAr()) {
-                return (
-                    `مرحباً Sour Bag DZ! طلب جديد ${order.id}\n` +
-                    `الاسم: ${order.customerName}\n` +
-                    `الهاتف: ${order.customerPhone}\n` +
-                    `الولاية: ${order.wilayaLabel} (${order.deliveryModeLabel})\n` +
-                    `العنوان: ${order.customerAddress}\n` +
-                    `الطلبيات (${order.totalGrams}g):\n${lines}\n` +
-                    `التوصيل: ${order.shippingCost === 0 ? 'مجاني' : formatDZD(order.shippingCost)}\n` +
-                    `المبلغ الإجمالي عند الاستلام: ${formatDZD(order.grandTotal)}`
-                );
-            }
-            return (
-                `Hello Sour Bag DZ! New Order ${order.id}\n` +
-                `Name: ${order.customerName}\n` +
-                `Phone: ${order.customerPhone}\n` +
-                `Wilaya: ${order.wilayaLabel} (${order.deliveryModeLabel})\n` +
-                `Address: ${order.customerAddress}\n` +
-                `Items (${order.totalGrams}g):\n${lines}\n` +
-                `Delivery: ${order.shippingCost === 0 ? 'FREE' : formatDZD(order.shippingCost)}\n` +
-                `Total Cash on Delivery: ${formatDZD(order.grandTotal)}`
-            );
-        }
-
-        function launchWhatsAppUrl(url, fallbackContainerId, directLinkId) {
-            lastGeneratedWhatsAppUrl = url;
-            const fallbackBox = fallbackContainerId ? document.getElementById(fallbackContainerId) : null;
-            const directLink = directLinkId ? document.getElementById(directLinkId) : null;
-
-            if (directLink) {
-                directLink.href = url;
-                directLink.textContent = url.length > 52 ? `${url.slice(0, 50)}...` : url;
-            }
-            if (fallbackBox) {
-                fallbackBox.classList.remove('hidden');
-            }
-
-            try {
-                const openedWin = window.open(url, '_blank', 'noopener,noreferrer');
-                if (!openedWin) {
-                    const tempAnchor = document.createElement('a');
-                    tempAnchor.href = url;
-                    tempAnchor.target = '_blank';
-                    tempAnchor.rel = 'noopener noreferrer';
-                    document.body.appendChild(tempAnchor);
-                    tempAnchor.click();
-                    tempAnchor.remove();
-                }
-            } catch (err) {
-                console.warn('Popup launch fallback:', err);
-            }
-        }
-
-        function triggerOrderWhatsApp() {
-            const latestOrder = lastSubmittedOrder;
-            if (!latestOrder) return;
-
-            const normalizedWa = getActiveShopWhatsApp();
-            const waUrl = buildWhatsAppSendUrl(normalizedWa, formatOrderWhatsAppText(latestOrder));
-            launchWhatsAppUrl(waUrl, 'modal-wa-fallback', 'modal-wa-direct-link');
-        }
-
-        function copyLastWhatsAppLink() {
-            if (!lastGeneratedWhatsAppUrl) return;
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = lastGeneratedWhatsAppUrl;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                ta.remove();
-                showToast(isAr() ? 'تم نسخ رابط واتساب بنجاح!' : 'WhatsApp link copied to clipboard!');
-            } catch (err) {
-                showToast(isAr() ? 'انسخ الرابط مباشرة من المربع الظاهر.' : 'Copy link directly from the box shown.');
-            }
-        }
-
         function createUuid() {
             if (window.crypto && typeof window.crypto.randomUUID === 'function') {
                 return window.crypto.randomUUID();
@@ -2043,25 +1782,6 @@
                 const deliveryModeLabel = saved.deliveryMode === 'stopdesk'
                     ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
                     : (ar ? 'للمنزل' : 'Home Delivery');
-                const order = {
-                    id: saved.orderNumber,
-                    customerName: saved.customerName,
-                    customerPhone: saved.customerPhone,
-                    wilayaLabel,
-                    deliveryModeLabel,
-                    customerAddress: `${saved.commune}, ${saved.deliveryAddress}`,
-                    items: (saved.items || []).map(item => ({
-                        name: ar ? item.nameAr : item.nameEn,
-                        grams: item.grams,
-                        lineTotal: item.lineTotal
-                    })),
-                    totalGrams: saved.totalGrams,
-                    subtotal: saved.subtotal,
-                    shippingCost: saved.shippingCost,
-                    grandTotal: saved.grandTotal
-                };
-                lastSubmittedOrder = order;
-
                 const bodyEl = document.getElementById('success-modal-body');
                 const notificationStatus = result.notification && result.notification.status;
                 const notificationNotice = notificationStatus === 'sent'
@@ -2081,8 +1801,8 @@
                     ? `رقم الطلب: ${saved.orderNumber} — الدفع نقداً عند الاستلام`
                     : `Order ${saved.orderNumber} — cash on delivery`;
                 statusEl.className = notificationStatus === 'sent'
-                    ? 'text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2'
-                    : 'text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2';
+                    ? 'mt-4 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2'
+                    : 'mt-4 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2';
 
                 closeCheckoutFormModal();
                 const doneModal = document.getElementById('checkout-modal');
@@ -2107,115 +1827,6 @@
             modal.classList.remove('flex');
         }
 
-        // --- STORE SETUP MODAL (OWNER ONLY) ---
-        function refreshWhatsAppSetupPreview() {
-            const rawInput = document.getElementById('setup-whatsapp').value;
-            const normalized = normalizeWhatsAppPhone(rawInput);
-            const digitsEl = document.getElementById('wa-normalized-digits');
-            const linkEl = document.getElementById('wa-preview-link');
-
-            if (!rawInput.trim()) {
-                digitsEl.textContent = DEFAULT_SHOP_WHATSAPP;
-                digitsEl.className = 'font-mono font-bold text-emerald-700';
-                linkEl.href = buildWhatsAppSendUrl(DEFAULT_SHOP_WHATSAPP, 'Test Sour Bag DZ');
-                linkEl.textContent = `https://api.whatsapp.com/send?phone=${DEFAULT_SHOP_WHATSAPP}`;
-                return;
-            }
-
-            if (!normalized) {
-                digitsEl.textContent = isAr() ? 'رقم غير صالح' : 'Invalid number';
-                digitsEl.className = 'font-mono font-bold text-rose-600';
-                linkEl.href = '#';
-                linkEl.textContent = isAr() ? 'أدخل 05/06/07 (10 أرقام) أو +213...' : 'Use 05/06/07 (10 digits) or +213...';
-                return;
-            }
-
-            const previewUrl = buildWhatsAppSendUrl(normalized, 'Hello Sour Bag DZ! Test message.');
-            digitsEl.textContent = normalized;
-            digitsEl.className = 'font-mono font-bold text-emerald-700';
-            linkEl.href = previewUrl;
-            linkEl.textContent = `https://api.whatsapp.com/send?phone=${normalized}&text=...`;
-        }
-
-        function openStoreSetupModal() {
-            document.getElementById('setup-whatsapp').value = getActiveShopWhatsApp();
-            document.getElementById('setup-feedback').classList.add('hidden');
-            refreshWhatsAppSetupPreview();
-
-            const modal = document.getElementById('store-setup-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeStoreSetupModal() {
-            const modal = document.getElementById('store-setup-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveStoreConfig() {
-            const rawWa = document.getElementById('setup-whatsapp').value.trim();
-            const normalizedWa = normalizeWhatsAppPhone(rawWa);
-            const fb = document.getElementById('setup-feedback');
-            const ar = isAr();
-
-            if (rawWa && !normalizedWa) {
-                fb.className = 'rounded-2xl p-3 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700';
-                fb.textContent = ar
-                    ? '⚠️ رقم واتساب غير صحيح. أدخل رقماً جزائرياً من 10 أرقام (05/06/07) أو +213...'
-                    : '⚠️ Invalid WhatsApp number. Enter a valid 10-digit DZ number (05/06/07) or +213...';
-                fb.classList.remove('hidden');
-                return false;
-            }
-
-            storeConfig.shopWhatsapp = normalizedWa || DEFAULT_SHOP_WHATSAPP;
-
-            document.getElementById('setup-whatsapp').value = storeConfig.shopWhatsapp;
-            refreshWhatsAppSetupPreview();
-
-            try {
-                localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(storeConfig));
-            } catch (err) {
-                console.warn('Could not save store config:', err);
-                fb.className = 'rounded-2xl p-3 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700';
-                fb.textContent = ar
-                    ? 'تعذر حفظ الإعدادات في هذا المتصفح. تحقق من مساحة التخزين وأعد المحاولة.'
-                    : 'Could not save settings in this browser. Check available storage and try again.';
-                fb.classList.remove('hidden');
-                return false;
-            }
-
-            updateStoreStatusDot();
-            fb.className = 'rounded-2xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800';
-            fb.textContent = ar
-                ? `✅ تم حفظ الإعدادات بنجاح! رقم واتساب المعتمد: ${storeConfig.shopWhatsapp}`
-                : `✅ Saved! Active Shop WhatsApp: ${storeConfig.shopWhatsapp}`;
-            fb.classList.remove('hidden');
-            return true;
-        }
-
-        function sendTestWhatsAppAlert() {
-            if (!saveStoreConfig()) return;
-            const fb = document.getElementById('setup-feedback');
-            const normalizedWa = getActiveShopWhatsApp();
-            const ar = isAr();
-
-            const testUrl = buildWhatsAppSendUrl(
-                normalizedWa,
-                '🧪 رسالة تجريبية — رابط طلبات واتساب متجر Sour Bag DZ يعمل بنجاح!'
-            );
-            launchWhatsAppUrl(testUrl, null, null);
-            fb.className = 'rounded-2xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800';
-            fb.innerHTML = ar
-                ? `✅ تم إنشاء رابط واتساب للرقم <strong dir="ltr">${normalizedWa}</strong>. <a href="${testUrl}" target="_blank" rel="noopener noreferrer" class="underline font-extrabold">اضغط هنا إذا لم يفتح تلقائياً</a>.`
-                : `✅ WhatsApp link generated for <strong dir="ltr">${normalizedWa}</strong>. <a href="${testUrl}" target="_blank" rel="noopener noreferrer" class="underline font-extrabold">Click here if WhatsApp didn't open</a>.`;
-            fb.classList.remove('hidden');
-        }
-
-        function sendTestTelegramAlert() {
-            window.location.href = 'admin.html';
-        }
-
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -2232,7 +1843,6 @@
         loadSavedCustomerProfile();
         loadSavedWeights();
         loadSavedBag();
-        updateStoreStatusDot();
         applyLanguageUI();
     </script>
 </body>

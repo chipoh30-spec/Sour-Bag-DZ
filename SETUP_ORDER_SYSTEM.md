@@ -6,7 +6,8 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
 
 1. Create a Supabase project and open its SQL Editor.
 2. Run [`supabase/migrations/20261209220000_order_management.sql`](./supabase/migrations/20261209220000_order_management.sql). Review the product prices and delivery fees in the migration against your current business rates before going live.
-3. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
+3. Run [`supabase/migrations/20261210155700_service_role_table_access.sql`](./supabase/migrations/20261210155700_service_role_table_access.sql). It grants the server-side service role the read access needed by admin APIs and update access only for order notification fields.
+4. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
 
    ```sql
    insert into public.admin_users (user_id)
@@ -17,8 +18,8 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
    ```
 
    Replace the placeholder with the administrator's real email. Do not make public sign-up an admin mechanism.
-4. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
-5. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
+5. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
+6. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
 
 ## 2. Configure Vercel environment variables
 
@@ -48,10 +49,12 @@ For local API testing, use Vercel's local development server (`vercel dev`) with
 - Order prices and delivery fees are read and calculated in the database, not accepted from browser totals.
 - Order creation is transactional and idempotent. The browser only shows success after the server returns the saved order.
 - Admin API routes verify the Supabase access token and an explicit `admin_users` membership on every request.
+- The storefront remains public, but it does not display admin or setup links. The `/admin` sign-in page remains reachable; only allowlisted administrators can access its data and actions.
+- Telegram notifications are sent by the server using Vercel environment variables; the storefront does not contain Telegram credentials or WhatsApp setup.
 - RLS is enabled. The service-role key is read only by server functions.
 - CSV export is authenticated and protects cells from spreadsheet formula injection.
 - A COD order is counted as completed revenue only after it is both `DELIVERED` and marked paid.
 
 ## Validation status
 
-The SQL and server functions are prepared but are not live until the migration is applied and the environment variables are configured. Database creation, Supabase login, live Telegram delivery, and a real end-to-end order cannot be truthfully integration-tested before then. Do not use a real customer order as a test; verify Telegram with an internal test chat after configuration.
+The order system requires both SQL migrations and the environment variables to be configured. Database creation, Supabase login, live Telegram delivery, and a real end-to-end order cannot be truthfully integration-tested before then. Do not use a real customer order as a test; verify Telegram with an internal test chat after configuration.
