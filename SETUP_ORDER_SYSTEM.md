@@ -33,6 +33,7 @@ Set these variables for the Vercel project in **Settings → Environment Variabl
 | `TELEGRAM_CHAT_ID` | Destination chat/group ID | Server only |
 
 Use `.env.example` as the variable-name checklist. Do not fill it with actual credentials or commit `.env`.
+Vercel Production and Preview deployments have separate environment-variable scopes. If you use a Preview URL, add the Supabase variables there too, including `SUPABASE_SERVICE_ROLE_KEY`; otherwise the admin APIs cannot load wilayas or orders. Use the production domain when managing live orders.
 
 To receive Telegram alerts, create the bot with BotFather, start a conversation with it (or add it to the intended group), determine the destination chat ID, and enter the token and chat ID only in Vercel's server-side environment settings. Redeploy after changing environment variables. A missing Telegram configuration does not block saving orders; the customer and admin are explicitly told when Telegram delivery is not configured or fails.
 
