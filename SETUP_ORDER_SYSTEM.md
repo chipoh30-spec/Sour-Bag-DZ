@@ -18,6 +18,7 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
 
    Replace the placeholder with the administrator's real email. Do not make public sign-up an admin mechanism.
 4. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
+5. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
 
 ## 2. Configure Vercel environment variables
 

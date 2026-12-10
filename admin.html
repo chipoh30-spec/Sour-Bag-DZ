@@ -34,6 +34,7 @@
         .button.primary { background: var(--pink); color: white; border-color: var(--pink); }
         .button.primary:hover { background: var(--pink-dark); }
         .button:disabled { opacity: .6; cursor: wait; }
+        .auth-actions { display: flex; gap: 8px; margin-top: 10px; }
         .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 20px #202a3d08; }
         .login-wrap { max-width: 440px; margin: 9vh auto; padding: 28px; }
         .login-wrap h2 { margin: 0 0 8px; font-size: 23px; }
@@ -127,14 +128,46 @@
         </header>
 
         <section id="login-panel" class="panel login-wrap">
-            <h2>Admin sign in</h2>
-            <p>Use an administrator account that has been explicitly added to the Supabase admin allowlist.</p>
-            <form id="login-form">
-                <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
-                <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
-                <button class="button primary" id="login-button" type="submit">Sign in</button>
-                <div id="login-error" class="error" role="alert"></div>
-            </form>
+            <div id="auth-login-view">
+                <h2>Admin sign in</h2>
+                <p>Use an administrator account that has been explicitly added to the Supabase admin allowlist.</p>
+                <div id="login-success" class="notice hidden" role="status"></div>
+                <form id="login-form">
+                    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+                    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+                    <button class="button primary" id="login-button" type="submit">Sign in</button>
+                    <div class="auth-actions">
+                        <button class="button" id="forgot-password-button" type="button">Forgot password?</button>
+                    </div>
+                    <div id="login-error" class="error" role="alert"></div>
+                </form>
+            </div>
+            <div id="auth-recovery-view" class="hidden">
+                <h2>Reset password</h2>
+                <p>Enter your administrator email and we'll send a password-reset link if an account exists.</p>
+                <form id="recovery-form">
+                    <div class="field"><label for="recovery-email">Email</label><input id="recovery-email" type="email" autocomplete="username" required></div>
+                    <button class="button primary" id="recovery-button" type="submit">Send reset link</button>
+                    <div class="auth-actions">
+                        <button class="button" id="back-to-login-from-recovery" type="button">Back to sign in</button>
+                    </div>
+                    <div id="recovery-success" class="notice hidden" role="status"></div>
+                    <div id="recovery-error" class="error" role="alert"></div>
+                </form>
+            </div>
+            <div id="auth-reset-view" class="hidden">
+                <h2>Choose a new password</h2>
+                <p>Enter and confirm your new password to finish resetting your account.</p>
+                <form id="password-reset-form">
+                    <div class="field"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" required></div>
+                    <div class="field"><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" required></div>
+                    <button class="button primary" id="reset-password-button" type="submit">Update password</button>
+                    <div class="auth-actions">
+                        <button class="button" id="back-to-login-from-reset" type="button">Back to sign in</button>
+                    </div>
+                    <div id="reset-password-error" class="error" role="alert"></div>
+                </form>
+            </div>
         </section>
 
         <section id="dashboard" class="hidden">
@@ -226,6 +259,7 @@
         const SESSION_KEY = 'sour_bag_admin_session_v1';
         let config;
         let session;
+        let recoveryAccessToken;
         let wilayas = [];
         let currentOrder = null;
         let currentPage = 1;
@@ -302,19 +336,54 @@
         function showLogin() {
             byId('dashboard').classList.add('hidden');
             byId('login-panel').classList.remove('hidden');
+            showAuthView('login');
             byId('telegram-test-button').classList.add('hidden');
             byId('logout-button').classList.add('hidden');
         }
 
+        function showAuthView(view) {
+            byId('auth-login-view').classList.toggle('hidden', view !== 'login');
+            byId('auth-recovery-view').classList.toggle('hidden', view !== 'recovery');
+            byId('auth-reset-view').classList.toggle('hidden', view !== 'reset');
+        }
+
         async function loadConfig() {
             const response = await fetch('/api/config', { cache: 'no-store' });
-            config = await readResponse(response);
+            const value = await readResponse(response);
+            if (!value.supabaseUrl || !value.supabaseAnonKey) {
+                throw new Error('Supabase configuration is incomplete.');
+            }
+            config = value;
+        }
+
+        function readRecoveryRedirect() {
+            const params = new URLSearchParams(window.location.hash.slice(1));
+            const type = params.get('type');
+            const error = params.get('error_description') || params.get('error');
+            if (type !== 'recovery' && !error) {
+                return { accessToken: null, error: null };
+            }
+
+            const accessToken = type === 'recovery' ? params.get('access_token') : null;
+            window.history.replaceState(null, document.title, `${window.location.pathname}${window.location.search}`);
+            if (error) {
+                return { accessToken: null, error };
+            }
+            if (!accessToken) {
+                return { accessToken: null, error: 'This password-reset link is invalid or expired. Request a new one.' };
+            }
+            return { accessToken, error: null };
         }
 
         async function handleLogin(event) {
             event.preventDefault();
             const button = byId('login-button');
             setError(byId('login-error'), '');
+            byId('login-success').classList.add('hidden');
+            if (!config) {
+                setError(byId('login-error'), 'Supabase is not configured. Check the Vercel environment variables and redeploy.');
+                return;
+            }
             button.disabled = true;
             try {
                 const response = await fetch(`${config.supabaseUrl}/auth/v1/token?grant_type=password`, {
@@ -331,6 +400,77 @@
                 await startDashboard();
             } catch (error) {
                 setError(byId('login-error'), error.message);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function handlePasswordRecovery(event) {
+            event.preventDefault();
+            const button = byId('recovery-button');
+            setError(byId('recovery-error'), '');
+            byId('recovery-success').classList.add('hidden');
+            if (!config) {
+                setError(byId('recovery-error'), 'Supabase is not configured. Check the Vercel environment variables and redeploy.');
+                return;
+            }
+
+            button.disabled = true;
+            try {
+                const redirectTo = new URL('/admin', window.location.origin).toString();
+                const url = `${config.supabaseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { apikey: config.supabaseAnonKey, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: byId('recovery-email').value.trim() })
+                });
+                await readResponse(response);
+                byId('recovery-success').textContent = 'If an account exists for that email, a password-reset link has been sent.';
+                byId('recovery-success').classList.remove('hidden');
+            } catch (error) {
+                setError(byId('recovery-error'), error.message);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function handlePasswordReset(event) {
+            event.preventDefault();
+            const button = byId('reset-password-button');
+            setError(byId('reset-password-error'), '');
+            if (!config) {
+                setError(byId('reset-password-error'), 'Supabase is not configured. Check the Vercel environment variables and redeploy.');
+                return;
+            }
+            if (!recoveryAccessToken) {
+                setError(byId('reset-password-error'), 'This password-reset link is invalid or expired. Request a new one.');
+                return;
+            }
+            if (byId('new-password').value !== byId('confirm-password').value) {
+                setError(byId('reset-password-error'), 'The passwords do not match.');
+                return;
+            }
+
+            button.disabled = true;
+            try {
+                const response = await fetch(`${config.supabaseUrl}/auth/v1/user`, {
+                    method: 'PUT',
+                    headers: {
+                        apikey: config.supabaseAnonKey,
+                        Authorization: `Bearer ${recoveryAccessToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ password: byId('new-password').value })
+                });
+                await readResponse(response);
+                recoveryAccessToken = null;
+                byId('new-password').value = '';
+                byId('confirm-password').value = '';
+                byId('login-success').textContent = 'Password updated. Sign in with your new password.';
+                byId('login-success').classList.remove('hidden');
+                showAuthView('login');
+            } catch (error) {
+                setError(byId('reset-password-error'), error.message);
             } finally {
                 button.disabled = false;
             }
@@ -543,11 +683,22 @@
         }
 
         async function initialize() {
+            const recoveryRedirect = readRecoveryRedirect();
             STATUS_LIST.forEach(status => {
                 byId('status-filter').insertAdjacentHTML('beforeend', `<option value="${status}">${STATUS_NAMES[status]}</option>`);
                 byId('detail-status').insertAdjacentHTML('beforeend', `<option value="${status}">${STATUS_NAMES[status]}</option>`);
             });
             byId('login-form').addEventListener('submit', handleLogin);
+            byId('recovery-form').addEventListener('submit', handlePasswordRecovery);
+            byId('password-reset-form').addEventListener('submit', handlePasswordReset);
+            byId('forgot-password-button').addEventListener('click', () => {
+                byId('recovery-email').value = byId('email').value.trim();
+                setError(byId('recovery-error'), '');
+                byId('recovery-success').classList.add('hidden');
+                showAuthView('recovery');
+            });
+            byId('back-to-login-from-recovery').addEventListener('click', () => showAuthView('login'));
+            byId('back-to-login-from-reset').addEventListener('click', () => showAuthView('login'));
             byId('order-form').addEventListener('submit', saveOrder);
             byId('close-modal').addEventListener('click', () => byId('order-modal').classList.remove('open'));
             byId('order-modal').addEventListener('click', event => {
@@ -582,6 +733,17 @@
 
             try {
                 await loadConfig();
+                if (recoveryRedirect.error) {
+                    showLogin();
+                    setError(byId('login-error'), recoveryRedirect.error);
+                    return;
+                }
+                if (recoveryRedirect.accessToken) {
+                    recoveryAccessToken = recoveryRedirect.accessToken;
+                    showLogin();
+                    showAuthView('reset');
+                    return;
+                }
                 const stored = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
                 if (stored && stored.access_token && stored.refresh_token) {
                     session = stored;
