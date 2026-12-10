@@ -558,14 +558,24 @@
 
         async function startDashboard() {
             showDashboard();
-            try {
-                await loadWilayas();
-                await refreshDashboard();
-            } catch (error) {
-                if (error.message.includes('Sign in') || error.message.includes('session')) {
-                    await signOut(false);
-                }
-                showSetupNotice(error.message);
+            const wilayaResult = await Promise.allSettled([loadWilayas()]);
+            const wilayaError = wilayaResult[0].status === 'rejected' ? wilayaResult[0].reason : null;
+            if (wilayaError && (wilayaError.message.includes('Sign in') || wilayaError.message.includes('session'))) {
+                await signOut(false);
+                return;
+            }
+
+            const dataResults = await Promise.allSettled([loadMetrics(), loadOrders()]);
+            const errors = [
+                ...(wilayaError ? [wilayaError] : []),
+                ...dataResults.filter(result => result.status === 'rejected').map(result => result.reason)
+            ];
+            if (errors.some(error => error.message.includes('Sign in') || error.message.includes('session'))) {
+                await signOut(false);
+                return;
+            }
+            if (errors.length) {
+                showSetupNotice(errors.map(error => error.message).join(' '));
             }
         }
 
