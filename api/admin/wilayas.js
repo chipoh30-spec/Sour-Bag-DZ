@@ -17,7 +17,7 @@ module.exports = async function handler(req, res) {
         }
 
         const result = await supabaseRequest(
-            '/rest/v1/wilaya_delivery_fees?select=code,name_ar,name_en,home_fee_dzd&active=eq.true&order=code.asc',
+            '/rest/v1/wilaya_delivery_fees?select=code,name_ar,name_en,home_fee_dzd,office_fee_dzd&active=eq.true&order=code.asc',
             { serviceRole: true }
         );
         if (!result.response.ok || !Array.isArray(result.data)) {

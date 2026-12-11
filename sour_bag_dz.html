@@ -127,7 +127,7 @@
                         Sour Bag DZ <span class="text-slate-800">| حلوى بالغرام</span>
                     </span>
                     <span id="brand-subtitle" class="text-[11px] font-bold text-candy-400">
-                        حامض وحلو على ذوقك • توصيل 58 ولاية
+                        حامض وحلو على ذوقك • توصيل 57 ولاية
                     </span>
                 </div>
             </a>
@@ -212,7 +212,7 @@
         <div class="inline-flex items-center gap-2 bg-white border-2 border-candy-200 px-4 py-1.5 rounded-full shadow-xs mb-4">
             <span class="w-2 h-2 rounded-full bg-candy-500 animate-ping"></span>
             <span id="hero-pill-text" class="text-xs font-extrabold text-candy-600">
-                اختر واخلط على ذوقك • الدفع عند الاستلام لـ 58 ولاية 🇩🇿
+                اختر واخلط على ذوقك • الدفع عند الاستلام لـ 57 ولاية 🇩🇿
             </span>
         </div>
 
@@ -227,7 +227,7 @@
         <!-- Trust Badges -->
         <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold text-slate-700">
             <span id="badge-min" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs">⚖️ أقل طلب: 300g</span>
-            <span id="badge-free" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs text-candy-600">🚚 توصيل مجاني ابتداءً من 1000g</span>
+            <span id="badge-delivery" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs text-candy-600">🚚 أسعار التوصيل حسب الولاية والطريقة</span>
             <span id="badge-save" class="bg-white border border-candy-200 px-3.5 py-1.5 rounded-full shadow-2xs">💾 كيسك ومعلوماتك تُحفظ تلقائياً</span>
         </div>
     </section>
@@ -240,7 +240,7 @@
                     اختر حلوياتك والوزن المناسب
                 </h2>
                 <p id="catalog-subheading" class="text-xs sm:text-sm text-slate-500">
-                    الحد الأدنى للطلب <strong class="text-slate-700" dir="ltr">300g</strong> • توصيل مجاني عند بلوغ <strong class="text-candy-600" dir="ltr">1000g+</strong>
+                    الحد الأدنى للطلب <strong class="text-slate-700" dir="ltr">300g</strong> • تختلف رسوم التوصيل حسب الولاية وطريقة التوصيل
                 </p>
             </div>
             <span id="catalog-count-label" class="text-xs font-bold text-candy-600 bg-candy-50 border border-candy-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
@@ -281,15 +281,8 @@
             </button>
         </div>
 
-        <!-- Free Delivery Progress Bar -->
-        <div class="mt-3">
-            <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
-                <span id="shipping-hint">أضف 1000g للحصول على توصيل مجاني! 🚚</span>
-                <span id="shipping-pct" class="font-extrabold text-candy-600" dir="ltr">0%</span>
-            </div>
-            <div class="w-full h-2.5 bg-candy-100 rounded-full overflow-hidden">
-                <div id="shipping-bar" class="h-full bg-gradient-to-l from-candy-400 to-candy-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
+        <div class="mt-3 text-[11px] font-bold text-slate-600">
+            <span id="shipping-hint">تظهر رسوم التوصيل حسب الولاية والطريقة</span>
         </div>
     </div>
 
@@ -302,22 +295,11 @@
         <div class="px-6 py-4 border-b border-candy-100 flex items-center justify-between">
             <div>
                 <h2 id="drawer-title" class="font-display font-extrabold text-2xl text-slate-900">كيس الحلوى الخاص بك</h2>
-                <p id="drawer-shipping-hint" class="text-xs font-bold text-candy-500">أضف 1000g للحصول على توصيل مجاني!</p>
+                <p id="drawer-shipping-hint" class="text-xs font-bold text-candy-500">تظهر رسوم التوصيل حسب الولاية والطريقة</p>
             </div>
             <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close" class="w-9 h-9 rounded-full bg-candy-50 hover:bg-candy-100 text-slate-600 flex items-center justify-center border border-candy-200 transition cursor-pointer">
                 ✕
             </button>
-        </div>
-
-        <!-- Free Delivery Goal Strip -->
-        <div class="px-6 py-3 bg-candy-50/70 border-b border-candy-100">
-            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span id="drawer-goal-label">هدف التوصيل المجاني (1000g)</span>
-                <span id="drawer-weight-badge" class="text-candy-600" dir="ltr">0g / 1000g</span>
-            </div>
-            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-candy-200">
-                <div id="drawer-shipping-bar" class="h-full bg-gradient-to-l from-candy-400 to-candy-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
         </div>
 
         <!-- Bag Items Container -->
@@ -337,8 +319,8 @@
                 <span id="drawer-total-weight" class="font-bold text-slate-800" dir="ltr">0g</span>
             </div>
             <div class="flex justify-between text-sm text-slate-600">
-                <span id="drawer-delivery-row-label">التوصيل (58 ولاية)</span>
-                <span id="drawer-shipping-cost" class="font-bold text-slate-800">ابتداءً من 250 دج</span>
+                <span id="drawer-delivery-row-label">التوصيل (57 ولاية)</span>
+                <span id="drawer-shipping-cost" class="font-bold text-slate-800">اختر الولاية والطريقة</span>
             </div>
             <div class="flex justify-between items-center pt-2 border-t border-candy-200">
                 <span id="drawer-subtotal-label" class="font-bold text-base text-slate-800">مجموع الحلويات</span>
@@ -407,9 +389,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="customer-wilaya" class="block text-xs font-bold text-slate-700 mb-1">
-                            <span id="label-customer-wilaya">الولاية (58 ولاية)</span> <span class="text-candy-500">*</span>
+                            <span id="label-customer-wilaya">الولاية (57 ولاية)</span> <span class="text-candy-500">*</span>
                         </label>
-                        <select id="customer-wilaya" onchange="saveCustomerProfileFromInputs(); updateCheckoutTotals();" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-bold text-slate-800 bg-white transition cursor-pointer">
+                        <select id="customer-wilaya" onchange="saveCustomerProfileFromInputs(); updateBagUI(); updateCheckoutTotals();" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-bold text-slate-800 bg-white transition cursor-pointer">
                             <!-- Populated dynamically -->
                         </select>
                     </div>
@@ -552,66 +534,65 @@
         }
 
         // Normalizes Algerian & international phone inputs into international digits (e.g. 213775854200)
-        // All 58 Algerian Wilayas in both Arabic and English
+        // Available Algerian Wilayas and their office/home delivery fees in DZD
         const ALGERIA_WILAYAS = [
-            { code: '16', nameAr: 'الجزائر', nameEn: 'Alger', rate: 400 },
-            { code: '09', nameAr: 'البليدة', nameEn: 'Blida', rate: 400 },
-            { code: '35', nameAr: 'بومرداس', nameEn: 'Boumerdès', rate: 400 },
-            { code: '42', nameAr: 'تيبازة', nameEn: 'Tipaza', rate: 400 },
-            { code: '31', nameAr: 'وهران', nameEn: 'Oran', rate: 550 },
-            { code: '25', nameAr: 'قسنطينة', nameEn: 'Constantine', rate: 550 },
-            { code: '19', nameAr: 'سطيف', nameEn: 'Sétif', rate: 550 },
-            { code: '23', nameAr: 'عنابة', nameEn: 'Annaba', rate: 600 },
-            { code: '06', nameAr: 'بجاية', nameEn: 'Béjaïa', rate: 550 },
-            { code: '15', nameAr: 'تيزي وزو', nameEn: 'Tizi Ouzou', rate: 500 },
-            { code: '01', nameAr: 'أدرار', nameEn: 'Adrar', rate: 850 },
-            { code: '02', nameAr: 'الشلف', nameEn: 'Chlef', rate: 550 },
-            { code: '03', nameAr: 'الأغواط', nameEn: 'Laghouat', rate: 700 },
-            { code: '04', nameAr: 'أم البواقي', nameEn: 'Oum El Bouaghi', rate: 600 },
-            { code: '05', nameAr: 'باتنة', nameEn: 'Batna', rate: 600 },
-            { code: '07', nameAr: 'بسكرة', nameEn: 'Biskra', rate: 650 },
-            { code: '08', nameAr: 'بشار', nameEn: 'Béchar', rate: 850 },
-            { code: '10', nameAr: 'البويرة', nameEn: 'Bouira', rate: 500 },
-            { code: '11', nameAr: 'تمنراست', nameEn: 'Tamanrasset', rate: 950 },
-            { code: '12', nameAr: 'تبسة', nameEn: 'Tébessa', rate: 650 },
-            { code: '13', nameAr: 'تلمسان', nameEn: 'Tlemcen', rate: 600 },
-            { code: '14', nameAr: 'تيارت', nameEn: 'Tiaret', rate: 600 },
-            { code: '17', nameAr: 'الجلفة', nameEn: 'Djelfa', rate: 650 },
-            { code: '18', nameAr: 'جيجل', nameEn: 'Jijel', rate: 550 },
-            { code: '20', nameAr: 'سعيدة', nameEn: 'Saïda', rate: 600 },
-            { code: '21', nameAr: 'سكيكدة', nameEn: 'Skikda', rate: 600 },
-            { code: '22', nameAr: 'سيدي بلعباس', nameEn: 'Sidi Bel Abbès', rate: 600 },
-            { code: '24', nameAr: 'قالمة', nameEn: 'Guelma', rate: 600 },
-            { code: '26', nameAr: 'المدية', nameEn: 'Médéa', rate: 450 },
-            { code: '27', nameAr: 'مستغانم', nameEn: 'Mostaganem', rate: 550 },
-            { code: '28', nameAr: 'المسيلة', nameEn: "M'Sila", rate: 600 },
-            { code: '29', nameAr: 'معسكر', nameEn: 'Mascara', rate: 600 },
-            { code: '30', nameAr: 'ورقلة', nameEn: 'Ouargla', rate: 750 },
-            { code: '32', nameAr: 'البيض', nameEn: 'El Bayadh', rate: 750 },
-            { code: '33', nameAr: 'إليزي', nameEn: 'Illizi', rate: 950 },
-            { code: '34', nameAr: 'برج بوعريريج', nameEn: 'Bordj Bou Arréridj', rate: 550 },
-            { code: '36', nameAr: 'الطارف', nameEn: 'El Tarf', rate: 650 },
-            { code: '37', nameAr: 'تندوف', nameEn: 'Tindouf', rate: 950 },
-            { code: '38', nameAr: 'تيسمسيلت', nameEn: 'Tissemsilt', rate: 600 },
-            { code: '39', nameAr: 'الوادي', nameEn: 'El Oued', rate: 750 },
-            { code: '40', nameAr: 'خنشلة', nameEn: 'Khenchela', rate: 600 },
-            { code: '41', nameAr: 'سوق أهراس', nameEn: 'Souk Ahras', rate: 650 },
-            { code: '43', nameAr: 'ميلة', nameEn: 'Mila', rate: 550 },
-            { code: '44', nameAr: 'عين الدفلى', nameEn: 'Aïn Defla', rate: 500 },
-            { code: '45', nameAr: 'النعامة', nameEn: 'Naâma', rate: 750 },
-            { code: '46', nameAr: 'عين تموشنت', nameEn: 'Aïn Témouchent', rate: 600 },
-            { code: '47', nameAr: 'غرداية', nameEn: 'Ghardaïa', rate: 750 },
-            { code: '48', nameAr: 'غليزان', nameEn: 'Relizane', rate: 550 },
-            { code: '49', nameAr: 'تيميمون', nameEn: 'Timimoun', rate: 900 },
-            { code: '50', nameAr: 'برج باجي مختار', nameEn: 'Bordj Badji Mokhtar', rate: 950 },
-            { code: '51', nameAr: 'أولاد جلال', nameEn: 'Ouled Djellal', rate: 700 },
-            { code: '52', nameAr: 'بني عباس', nameEn: 'Béni Abbès', rate: 850 },
-            { code: '53', nameAr: 'عين صالح', nameEn: 'In Salah', rate: 900 },
-            { code: '54', nameAr: 'عين قزام', nameEn: 'In Guezzam', rate: 950 },
-            { code: '55', nameAr: 'تقرت', nameEn: 'Touggourt', rate: 750 },
-            { code: '56', nameAr: 'جانت', nameEn: 'Djanet', rate: 950 },
-            { code: '57', nameAr: 'المغير', nameEn: "El M'Ghair", rate: 750 },
-            { code: '58', nameAr: 'المنيعة', nameEn: 'El Meniaa', rate: 800 }
+            { code: '16', nameAr: 'الجزائر', nameEn: 'Alger', homeRate: 500, officeRate: 420 },
+            { code: '09', nameAr: 'البليدة', nameEn: 'Blida', homeRate: 750, officeRate: 520 },
+            { code: '35', nameAr: 'بومرداس', nameEn: 'Boumerdès', homeRate: 750, officeRate: 520 },
+            { code: '42', nameAr: 'تيبازة', nameEn: 'Tipaza', homeRate: 500, officeRate: 370 },
+            { code: '31', nameAr: 'وهران', nameEn: 'Oran', homeRate: 800, officeRate: 520 },
+            { code: '25', nameAr: 'قسنطينة', nameEn: 'Constantine', homeRate: 800, officeRate: 520 },
+            { code: '19', nameAr: 'سطيف', nameEn: 'Sétif', homeRate: 750, officeRate: 520 },
+            { code: '23', nameAr: 'عنابة', nameEn: 'Annaba', homeRate: 800, officeRate: 520 },
+            { code: '06', nameAr: 'بجاية', nameEn: 'Béjaïa', homeRate: 800, officeRate: 520 },
+            { code: '15', nameAr: 'تيزي وزو', nameEn: 'Tizi Ouzou', homeRate: 750, officeRate: 520 },
+            { code: '01', nameAr: 'أدرار', nameEn: 'Adrar', homeRate: 1400, officeRate: 970 },
+            { code: '02', nameAr: 'الشلف', nameEn: 'Chlef', homeRate: 750, officeRate: 520 },
+            { code: '03', nameAr: 'الأغواط', nameEn: 'Laghouat', homeRate: 950, officeRate: 670 },
+            { code: '04', nameAr: 'أم البواقي', nameEn: 'Oum El Bouaghi', homeRate: 800, officeRate: 520 },
+            { code: '05', nameAr: 'باتنة', nameEn: 'Batna', homeRate: 800, officeRate: 520 },
+            { code: '07', nameAr: 'بسكرة', nameEn: 'Biskra', homeRate: 950, officeRate: 670 },
+            { code: '08', nameAr: 'بشار', nameEn: 'Béchar', homeRate: 1100, officeRate: 720 },
+            { code: '10', nameAr: 'البويرة', nameEn: 'Bouira', homeRate: 750, officeRate: 520 },
+            { code: '11', nameAr: 'تمنراست', nameEn: 'Tamanrasset', homeRate: 1600, officeRate: 1120 },
+            { code: '12', nameAr: 'تبسة', nameEn: 'Tébessa', homeRate: 850, officeRate: 520 },
+            { code: '13', nameAr: 'تلمسان', nameEn: 'Tlemcen', homeRate: 850, officeRate: 570 },
+            { code: '14', nameAr: 'تيارت', nameEn: 'Tiaret', homeRate: 800, officeRate: 520 },
+            { code: '17', nameAr: 'الجلفة', nameEn: 'Djelfa', homeRate: 950, officeRate: 670 },
+            { code: '18', nameAr: 'جيجل', nameEn: 'Jijel', homeRate: 800, officeRate: 620 },
+            { code: '20', nameAr: 'سعيدة', nameEn: 'Saïda', homeRate: 800, officeRate: 570 },
+            { code: '21', nameAr: 'سكيكدة', nameEn: 'Skikda', homeRate: 800, officeRate: 520 },
+            { code: '22', nameAr: 'سيدي بلعباس', nameEn: 'Sidi Bel Abbès', homeRate: 800, officeRate: 520 },
+            { code: '24', nameAr: 'قالمة', nameEn: 'Guelma', homeRate: 800, officeRate: 520 },
+            { code: '26', nameAr: 'المدية', nameEn: 'Médéa', homeRate: 750, officeRate: 520 },
+            { code: '27', nameAr: 'مستغانم', nameEn: 'Mostaganem', homeRate: 800, officeRate: 520 },
+            { code: '28', nameAr: 'المسيلة', nameEn: "M'Sila", homeRate: 850, officeRate: 570 },
+            { code: '29', nameAr: 'معسكر', nameEn: 'Mascara', homeRate: 800, officeRate: 520 },
+            { code: '30', nameAr: 'ورقلة', nameEn: 'Ouargla', homeRate: 950, officeRate: 670 },
+            { code: '32', nameAr: 'البيض', nameEn: 'El Bayadh', homeRate: 1100, officeRate: 670 },
+            { code: '33', nameAr: 'إليزي', nameEn: 'Illizi', homeRate: 0, officeRate: 0 },
+            { code: '34', nameAr: 'برج بوعريريج', nameEn: 'Bordj Bou Arréridj', homeRate: 750, officeRate: 520 },
+            { code: '36', nameAr: 'الطارف', nameEn: 'El Tarf', homeRate: 800, officeRate: 520 },
+            { code: '37', nameAr: 'تندوف', nameEn: 'Tindouf', homeRate: 0, officeRate: 0 },
+            { code: '38', nameAr: 'تيسمسيلت', nameEn: 'Tissemsilt', homeRate: 800, officeRate: 520 },
+            { code: '39', nameAr: 'الوادي', nameEn: 'El Oued', homeRate: 950, officeRate: 670 },
+            { code: '40', nameAr: 'خنشلة', nameEn: 'Khenchela', homeRate: 800, officeRate: 520 },
+            { code: '41', nameAr: 'سوق أهراس', nameEn: 'Souk Ahras', homeRate: 800, officeRate: 520 },
+            { code: '43', nameAr: 'ميلة', nameEn: 'Mila', homeRate: 800, officeRate: 520 },
+            { code: '44', nameAr: 'عين الدفلى', nameEn: 'Aïn Defla', homeRate: 750, officeRate: 520 },
+            { code: '45', nameAr: 'النعامة', nameEn: 'Naâma', homeRate: 1100, officeRate: 670 },
+            { code: '46', nameAr: 'عين تموشنت', nameEn: 'Aïn Témouchent', homeRate: 800, officeRate: 520 },
+            { code: '47', nameAr: 'غرداية', nameEn: 'Ghardaïa', homeRate: 950, officeRate: 670 },
+            { code: '48', nameAr: 'غليزان', nameEn: 'Relizane', homeRate: 800, officeRate: 520 },
+            { code: '49', nameAr: 'تيميمون', nameEn: 'Timimoun', homeRate: 1400, officeRate: 0 },
+            { code: '50', nameAr: 'برج باجي مختار', nameEn: 'Bordj Badji Mokhtar', homeRate: 0, officeRate: 0 },
+            { code: '51', nameAr: 'أولاد جلال', nameEn: 'Ouled Djellal', homeRate: 950, officeRate: 670 },
+            { code: '52', nameAr: 'بني عباس', nameEn: 'Béni Abbès', homeRate: 1000, officeRate: 970 },
+            { code: '53', nameAr: 'عين صالح', nameEn: 'In Salah', homeRate: 1600, officeRate: 0 },
+            { code: '54', nameAr: 'عين قزام', nameEn: 'In Guezzam', homeRate: 1600, officeRate: 0 },
+            { code: '55', nameAr: 'تقرت', nameEn: 'Touggourt', homeRate: 950, officeRate: 670 },
+            { code: '56', nameAr: 'جانت', nameEn: 'Djanet', homeRate: 0, officeRate: 0 },
+            { code: '57', nameAr: 'المغير', nameEn: "El M'Ghair", homeRate: 950, officeRate: 0 }
         ];
 
         function getWilayaName(w) {
@@ -858,7 +839,6 @@
 
         const WEIGHT_PRESETS = [100, 250, 500, 1000];
         const MIN_ORDER_GRAMS = 300;
-        const FREE_SHIPPING_GOAL_GRAMS = 1000;
         const BAG_STORAGE_KEY = 'candy_shop_dz_bag_v1';
         const WEIGHTS_STORAGE_KEY = 'candy_shop_dz_weights_v1';
         const PROFILE_STORAGE_KEY = 'candy_shop_dz_profile_v1';
@@ -1021,8 +1001,8 @@
 
             // Header labels & placeholders
             document.getElementById('brand-subtitle').textContent = ar
-                ? 'حامض وحلو على ذوقك • توصيل 58 ولاية'
-                : 'Sour & Sweet by Gram • 58 Wilayas Delivery';
+                ? 'حامض وحلو على ذوقك • توصيل 57 ولاية'
+                : 'Sour & Sweet by Gram • 57 Wilayas Delivery';
             document.getElementById('header-bag-word').textContent = ar ? 'الكيس' : 'Bag';
 
             const searchDesktop = document.getElementById('candy-search');
@@ -1044,8 +1024,8 @@
 
             // Hero section
             document.getElementById('hero-pill-text').textContent = ar
-                ? 'اختر واخلط على ذوقك • الدفع عند الاستلام لـ 58 ولاية 🇩🇿'
-                : 'Pick & Mix • Pay on Delivery Across 58 Wilayas 🇩🇿';
+                ? 'اختر واخلط على ذوقك • الدفع عند الاستلام لـ 57 ولاية 🇩🇿'
+                : 'Pick & Mix • Pay on Delivery Across 57 Wilayas 🇩🇿';
 
             document.getElementById('hero-title').innerHTML = ar
                 ? 'حضّر <span class="text-candy-500">كيس الحلوى</span> الخاص بك بالغرام'
@@ -1056,14 +1036,14 @@
                 : 'Choose your sour gummies and sweets and pick exact grams (<strong class="text-slate-800" dir="ltr">100g</strong>, <strong class="text-slate-800" dir="ltr">250g</strong>, <strong class="text-slate-800" dir="ltr">500g</strong>, <strong class="text-slate-800" dir="ltr">1000g</strong>, or <strong class="text-slate-800" dir="ltr">±50g</strong>), see live totals in <strong class="text-candy-600">DZD (DA)</strong>, and pay on delivery.';
 
             document.getElementById('badge-min').textContent = ar ? '⚖️ أقل طلب: 300g' : '⚖️ Min. Order: 300g';
-            document.getElementById('badge-free').textContent = ar ? '🚚 توصيل مجاني ابتداءً من 1000g' : '🚚 Free Delivery from 1000g';
+            document.getElementById('badge-delivery').textContent = ar ? '🚚 أسعار التوصيل حسب الولاية والطريقة' : '🚚 Delivery fees vary by wilaya and method';
             document.getElementById('badge-save').textContent = ar ? '💾 كيسك ومعلوماتك تُحفظ تلقائياً' : '💾 Bag & Info Auto-Saved';
 
             // Catalog section
             document.getElementById('catalog-heading').textContent = ar ? 'اختر حلوياتك والوزن المناسب' : 'Choose Your Sweets & Weight';
             document.getElementById('catalog-subheading').innerHTML = ar
-                ? 'الحد الأدنى للطلب <strong class="text-slate-700" dir="ltr">300g</strong> • توصيل مجاني عند بلوغ <strong class="text-candy-600" dir="ltr">1000g+</strong>'
-                : 'Minimum order <strong class="text-slate-700" dir="ltr">300g</strong> • Free delivery at <strong class="text-candy-600" dir="ltr">1000g+</strong>';
+                ? 'الحد الأدنى للطلب <strong class="text-slate-700" dir="ltr">300g</strong> • تختلف رسوم التوصيل حسب الولاية وطريقة التوصيل'
+                : 'Minimum order <strong class="text-slate-700" dir="ltr">300g</strong> • Delivery fees vary by wilaya and delivery method';
             document.getElementById('empty-search-title').textContent = ar ? 'لا توجد حلوى مطابقة لبحثك' : 'No sweets match your search';
             document.getElementById('empty-search-desc').textContent = ar ? 'جرّب مسح البحث أو العودة إلى قسم "الكل".' : 'Try clearing your search or switching back to All Sweets.';
             document.getElementById('empty-search-btn').textContent = ar ? 'عرض كل الحلويات' : 'Show All Sweets';
@@ -1074,12 +1054,11 @@
 
             // Slide-over drawer
             document.getElementById('drawer-title').textContent = ar ? 'كيس الحلوى الخاص بك' : 'Your Candy Bag';
-            document.getElementById('drawer-goal-label').textContent = ar ? 'هدف التوصيل المجاني (1000g)' : 'Free Delivery Goal (1000g)';
             document.getElementById('min-order-label').innerHTML = ar
                 ? '⚖️ الحد الأدنى للطلب: <strong dir="ltr">300g</strong>'
                 : '⚖️ Minimum order: <strong dir="ltr">300g</strong>';
             document.getElementById('drawer-weight-row-label').textContent = ar ? 'الوزن الإجمالي للكيس' : 'Total Bag Weight';
-            document.getElementById('drawer-delivery-row-label').textContent = ar ? 'التوصيل (58 ولاية)' : 'Delivery (58 Wilayas)';
+            document.getElementById('drawer-delivery-row-label').textContent = ar ? 'التوصيل (57 ولاية)' : 'Delivery (57 Wilayas)';
             document.getElementById('drawer-subtotal-label').textContent = ar ? 'المجموع مع التوصيل' : 'Total incl. delivery';
             document.getElementById('clear-bag-btn').textContent = ar ? 'إفراغ' : 'Clear';
 
@@ -1100,7 +1079,7 @@
                 ? 'أدخل رقم هاتف جزائري صحيح من 10 أرقام (05 أو 06 أو 07).'
                 : 'Enter a valid 10-digit Algerian mobile (05, 06, or 07).';
 
-            document.getElementById('label-customer-wilaya').textContent = ar ? 'الولاية (58 ولاية)' : 'Wilaya (58 Wilayas)';
+            document.getElementById('label-customer-wilaya').textContent = ar ? 'الولاية (57 ولاية)' : 'Wilaya (57 Wilayas)';
             document.getElementById('label-delivery-mode').textContent = ar ? 'طريقة التوصيل' : 'Delivery Option';
             document.getElementById('mode-domicile').textContent = ar ? '🏠 للمنزل' : '🏠 À Domicile';
             document.getElementById('mode-stopdesk').textContent = ar ? '🏢 مكتب التوصيل' : '🏢 Stop Desk';
@@ -1146,7 +1125,7 @@
             if (!select) return;
             select.innerHTML = ALGERIA_WILAYAS.map(w => `
                 <option value="${w.code}" ${w.code === selectedWilayaCode ? 'selected' : ''}>
-                    ${w.code} - ${getWilayaName(w)} (${formatDZD(w.rate)})
+                    ${w.code} - ${getWilayaName(w)} (${formatDZD(deliveryMode === 'stopdesk' ? w.officeRate : w.homeRate)})
                 </option>
             `).join('');
         }
@@ -1163,7 +1142,9 @@
                 deskBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold bg-candy-500 text-white shadow-2xs transition cursor-pointer';
                 domBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer';
             }
+            initWilayaSelect();
             if (shouldSaveProfile) saveCustomerProfileFromInputs();
+            updateBagUI();
             updateCheckoutTotals();
         }
 
@@ -1413,13 +1394,9 @@
             selectedWilayaCode = code;
             const wilaya = ALGERIA_WILAYAS.find(w => w.code === code) || ALGERIA_WILAYAS[0];
 
-            const hasFreeShipping = totalGrams >= FREE_SHIPPING_GOAL_GRAMS;
-            let shippingCost = 0;
-            if (totalGrams > 0 && !hasFreeShipping) {
-                shippingCost = deliveryMode === 'stopdesk'
-                    ? Math.max(250, wilaya.rate - 150)
-                    : wilaya.rate;
-            }
+            const shippingCost = totalGrams > 0
+                ? (deliveryMode === 'stopdesk' ? wilaya.officeRate : wilaya.homeRate)
+                : 0;
 
             return {
                 totalGrams,
@@ -1443,20 +1420,14 @@
             document.getElementById('float-weight').textContent = `${calc.totalGrams}g`;
             document.getElementById('float-price').textContent = formatDZD(calc.subtotal);
 
-            const pct = Math.min(100, Math.round((calc.totalGrams / FREE_SHIPPING_GOAL_GRAMS) * 100));
-            const remaining = Math.max(0, FREE_SHIPPING_GOAL_GRAMS - calc.totalGrams);
-
-            document.getElementById('shipping-bar').style.width = `${pct}%`;
-            document.getElementById('shipping-pct').textContent = `${pct}%`;
-            document.getElementById('shipping-hint').textContent = remaining > 0
-                ? (ar ? `أضف ${remaining}g للحصول على توصيل مجاني! 🚚` : `Add ${remaining}g more for Free Delivery! 🚚`)
-                : (ar ? '🎉 مبروك! التوصيل مجاني' : '🎉 Free Delivery Unlocked!');
-
-            document.getElementById('drawer-shipping-bar').style.width = `${pct}%`;
-            document.getElementById('drawer-weight-badge').textContent = `${calc.totalGrams}g / ${FREE_SHIPPING_GOAL_GRAMS}g`;
-            document.getElementById('drawer-shipping-hint').textContent = remaining > 0
-                ? (ar ? `أضف ${remaining}g للحصول على توصيل مجاني!` : `Add ${remaining}g more for Free Delivery!`)
-                : (ar ? '🎉 مبروك! التوصيل مجاني' : '🎉 Free Delivery Unlocked!');
+            const modeLabel = deliveryMode === 'stopdesk'
+                ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
+                : (ar ? 'للمنزل' : 'Home delivery');
+            const deliverySummary = calc.totalGrams > 0
+                ? `${modeLabel}: ${formatDZD(calc.shippingCost)}`
+                : (ar ? 'اختر الوزن لمعرفة رسوم التوصيل' : 'Choose a bag weight to see the delivery fee');
+            document.getElementById('shipping-hint').textContent = deliverySummary;
+            document.getElementById('drawer-shipping-hint').textContent = deliverySummary;
 
             const minNotice = document.getElementById('min-order-notice');
             const minRemaining = document.getElementById('min-order-remaining');
@@ -1533,8 +1504,8 @@
 
             document.getElementById('drawer-total-weight').textContent = `${calc.totalGrams}g`;
             document.getElementById('drawer-shipping-cost').textContent = calc.totalGrams === 0
-                ? (ar ? 'ابتداءً من 250 دج' : 'From 250 DA')
-                : (calc.totalGrams >= FREE_SHIPPING_GOAL_GRAMS ? (ar ? 'مجاني 🎉' : 'FREE 🎉') : formatDZD(calc.shippingCost));
+                ? (ar ? 'اختر الولاية والطريقة' : 'Select wilaya and method')
+                : formatDZD(calc.shippingCost);
             document.getElementById('drawer-grand-total').textContent = formatDZD(calc.grandTotal);
         }
 
