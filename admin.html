@@ -68,6 +68,8 @@
         .status.CONFIRMED, .status.DELIVERED { background: #e4f7eb; color: #217145; }
         .status.PREPARING, .status.SHIPPED { background: #e7f2ff; color: #235a97; }
         .status.CANCELLED, .status.RETURNED { background: #ffeaed; color: #9a3444; }
+        .inline-status { border: 1px solid #dfe3eb; border-radius: 8px; padding: 7px 8px; background: white; color: var(--ink); font-size: 11px; font-weight: 700; }
+        .button.delete-order { color: #9c243f; border-color: #f6c6d0; background: #fff8f9; padding: 7px 9px; }
         .empty { padding: 48px 20px; text-align: center; color: var(--muted); font-size: 13px; }
         .pagination { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; color: var(--muted); font-size: 12px; }
         .pagination-actions { display: flex; gap: 7px; }
@@ -183,12 +185,13 @@
                 <input id="to-filter" type="date" aria-label="To date">
                 <button class="button" id="filter-button" type="button">Search</button>
                 <button class="button" id="export-button" type="button">Export CSV</button>
+                <button class="button" id="packing-copy-button" type="button">Copy packing summary</button>
             </section>
 
             <section class="panel table-panel">
                 <div class="table-scroll">
                     <table>
-                        <thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Wilaya</th><th>Total COD</th><th>Status</th><th>Date</th></tr></thead>
+                        <thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Wilaya</th><th>Total COD</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
                         <tbody id="orders-body"></tbody>
                     </table>
                 </div>
@@ -261,6 +264,7 @@
         let session;
         let recoveryAccessToken;
         let wilayas = [];
+        let listedOrders = [];
         let currentOrder = null;
         let currentPage = 1;
         let totalOrders = 0;
@@ -505,17 +509,12 @@
             const metrics = await readResponse(response);
             const cards = [
                 ['Total orders', metrics.total],
-                ['New', metrics.new],
-                ['Pending confirmation', metrics.pendingConfirmation],
-                ['Confirmed', metrics.confirmed],
-                ['Preparing', metrics.preparing],
-                ['Shipped', metrics.shipped],
-                ['Delivered', metrics.delivered],
-                ['Cancelled / returned', `${metrics.cancelled} / ${metrics.returned}`],
-                ['Paid sales', formatDzd(metrics.completedRevenue)]
+                ['Candy subtotal', formatDzd(metrics.candySubtotal)],
+                ['Cash expected', formatDzd(metrics.cashExpected)],
+                ['Paid candy subtotal', formatDzd(metrics.paidCandySubtotal)]
             ];
             byId('metrics').innerHTML = cards.map(([label, value], index) => `
-                <article class="panel stat ${index === 8 ? 'revenue' : ''}">
+                <article class="panel stat ${index >= 1 ? 'revenue' : ''}">
                     <span class="stat-label">${escapeHtml(label)}</span>
                     <strong class="stat-value">${escapeHtml(value)}</strong>
                 </article>`).join('');
@@ -527,23 +526,35 @@
             const response = await adminFetch(`/api/admin/orders?${params}`);
             const result = await readResponse(response);
             totalOrders = result.total;
+            listedOrders = result.orders;
             const tbody = byId('orders-body');
             byId('empty-state').classList.toggle('hidden', result.orders.length > 0);
             tbody.innerHTML = result.orders.map(order => {
                 const wilaya = wilayas.find(entry => entry.code === order.wilaya_code);
                 const label = wilaya ? wilaya.name_en : order.wilaya_code;
+                const statusOptions = STATUS_LIST.map(status =>
+                    `<option value="${status}" ${status === order.status ? 'selected' : ''}>${escapeHtml(STATUS_NAMES[status])}</option>`
+                ).join('');
+                const canDelete = ['DELIVERED', 'CANCELLED', 'RETURNED'].includes(order.status);
                 return `<tr data-order-id="${escapeHtml(order.id)}">
                     <td><strong>${escapeHtml(order.order_number)}</strong><small>${escapeHtml(order.status === 'DELIVERED' && order.cod_paid ? 'Paid' : '')}</small></td>
                     <td>${escapeHtml(order.customer_name)}</td>
                     <td><a href="tel:${escapeHtml(order.customer_phone)}" onclick="event.stopPropagation()">${escapeHtml(order.customer_phone)}</a></td>
                     <td>${escapeHtml(order.wilaya_code)} — ${escapeHtml(label)}</td>
                     <td><strong>${formatDzd(order.total_dzd)}</strong></td>
-                    <td><span class="status ${escapeHtml(order.status)}">${escapeHtml(STATUS_NAMES[order.status] || order.status)}</span></td>
+                    <td><select class="inline-status" data-order-id="${escapeHtml(order.id)}" onclick="event.stopPropagation()" aria-label="Change order status">${statusOptions}</select></td>
                     <td>${escapeHtml(formatDate(order.created_at))}</td>
+                    <td>${canDelete ? `<button type="button" class="button delete-order" data-order-id="${escapeHtml(order.id)}" onclick="event.stopPropagation()">Delete</button>` : '—'}</td>
                 </tr>`;
             }).join('');
             tbody.querySelectorAll('tr[data-order-id]').forEach(row => {
                 row.addEventListener('click', () => openOrder(result.orders.find(order => order.id === row.dataset.orderId)));
+            });
+            tbody.querySelectorAll('select.inline-status').forEach(select => {
+                select.addEventListener('change', () => updateInlineStatus(select.dataset.orderId, select.value));
+            });
+            tbody.querySelectorAll('button.delete-order').forEach(button => {
+                button.addEventListener('click', () => deleteOrder(button.dataset.orderId));
             });
             const start = totalOrders ? ((currentPage - 1) * 50) + 1 : 0;
             const end = Math.min(currentPage * 50, totalOrders);
@@ -598,7 +609,6 @@
             byId('detail-address').value = order.delivery_address;
             byId('detail-notes').value = order.internal_notes || '';
             byId('detail-paid').checked = Boolean(order.cod_paid);
-            byId('detail-paid').disabled = order.status !== 'DELIVERED';
             byId('call-customer').href = `tel:${String(order.customer_phone).replace(/[^\d+]/g, '')}`;
             byId('detail-items').innerHTML = (order.order_items || []).map(item => `
                 <li><div><strong>${escapeHtml(item.product_name_en)}</strong><span> · ${Number(item.quantity_grams)}g</span></div>
@@ -644,6 +654,81 @@
                 setError(byId('save-error'), error.message);
             } finally {
                 button.disabled = false;
+            }
+        }
+
+        async function updateInlineStatus(orderId, status) {
+            const order = listedOrders.find(entry => entry.id === orderId);
+            try {
+                const response = await adminFetch('/api/admin/order', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderId,
+                        status,
+                        codPaid: Boolean(order && order.cod_paid)
+                    })
+                });
+                await readResponse(response);
+                toast(`Order status changed to ${STATUS_NAMES[status]}.`);
+                await refreshDashboard();
+            } catch (error) {
+                toast(error.message);
+                await loadOrders();
+            }
+        }
+
+        async function deleteOrder(orderId) {
+            const order = listedOrders.find(entry => entry.id === orderId);
+            if (!order) return;
+            if (!window.confirm(`Delete ${order.order_number}? This cannot be undone.`)) return;
+            try {
+                const response = await adminFetch('/api/admin/order', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId })
+                });
+                await readResponse(response);
+                toast('Order deleted.');
+                await refreshDashboard();
+            } catch (error) {
+                toast(error.message);
+            }
+        }
+
+        async function copyPackingSummary() {
+            const params = buildFilters();
+            const filterLabel = params.toString() ? `Filters: ${params.toString().replaceAll('&', ', ')}` : 'All orders';
+            const lines = [
+                `Sour Bag DZ packing summary — ${new Date().toLocaleDateString()}`,
+                filterLabel
+            ];
+            const orders = listedOrders.filter(order =>
+                !['CANCELLED', 'RETURNED'].includes(order.status)
+            );
+            if (orders.length === 0) {
+                lines.push('No active orders to pack.');
+            } else {
+                orders.forEach(order => {
+                    const items = (order.order_items || []).map(item =>
+                        `${item.product_name_en} ${item.quantity_grams}g`
+                    ).join(', ');
+                    lines.push(
+                        `${order.order_number} | ${order.customer_name} | ${order.customer_phone} | ${order.wilaya_code} ${order.commune} | ${order.delivery_address} | ${order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home'} | ${STATUS_NAMES[order.status]} | COD ${formatDzd(order.total_dzd)} | ${order.cod_paid ? 'PAID' : 'UNPAID'} | ${items || 'No items'}`
+                    );
+                });
+            }
+            try {
+                await navigator.clipboard.writeText(lines.join('\n'));
+                toast('Packing summary copied.');
+            } catch {
+                const textarea = document.createElement('textarea');
+                textarea.value = lines.join('\n');
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                textarea.remove();
+                toast('Packing summary copied.');
             }
         }
 
@@ -714,10 +799,6 @@
             byId('order-modal').addEventListener('click', event => {
                 if (event.target === byId('order-modal')) byId('order-modal').classList.remove('open');
             });
-            byId('detail-status').addEventListener('change', () => {
-                byId('detail-paid').disabled = byId('detail-status').value !== 'DELIVERED';
-                if (byId('detail-status').value !== 'DELIVERED') byId('detail-paid').checked = false;
-            });
             byId('filter-button').addEventListener('click', () => {
                 currentPage = 1;
                 refreshDashboard().catch(error => showSetupNotice(error.message));
@@ -738,6 +819,7 @@
                 }
             });
             byId('export-button').addEventListener('click', exportCsv);
+            byId('packing-copy-button').addEventListener('click', copyPackingSummary);
             byId('telegram-test-button').addEventListener('click', sendTelegramTest);
             byId('logout-button').addEventListener('click', () => signOut());
 

@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
         if (error) {
             return sendJson(res, 400, { error });
         }
-        filters.set('select', 'order_number,customer_name,customer_phone,wilaya_code,commune,total_dzd,status,cod_paid,created_at');
+        filters.set('select', 'order_number,customer_name,customer_phone,wilaya_code,commune,delivery_address,delivery_mode,subtotal_dzd,delivery_fee_dzd,total_dzd,status,cod_paid,created_at,order_items(product_name_en,quantity_grams,line_total_dzd)');
         filters.set('limit', '1000');
         filters.set('offset', '0');
         const firstPage = await supabaseRequest(`/rest/v1/orders?${filters.toString()}`, {
@@ -58,16 +58,23 @@ module.exports = async function handler(req, res) {
         }
 
         const rows = [
-            ['Order ID', 'Customer', 'Phone', 'Wilaya', 'Commune', 'COD Total DZD', 'Status', 'Paid', 'Created At'],
+            ['Order ID', 'Customer', 'Phone', 'Wilaya', 'Commune', 'Delivery Address', 'Delivery Method', 'Candy Subtotal DZD', 'Delivery Fee DZD', 'COD Total DZD', 'Status', 'Paid', 'Packing Items', 'Created At'],
             ...orders.map(order => [
                 order.order_number,
                 order.customer_name,
                 order.customer_phone,
                 order.wilaya_code,
                 order.commune,
+                order.delivery_address,
+                order.delivery_mode,
+                order.subtotal_dzd,
+                order.delivery_fee_dzd,
                 order.total_dzd,
                 order.status,
                 order.cod_paid ? 'Yes' : 'No',
+                (order.order_items || []).map(item =>
+                    `${item.product_name_en} ${item.quantity_grams}g`
+                ).join('; '),
                 order.created_at
             ])
         ];

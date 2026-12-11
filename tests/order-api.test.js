@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { validateOrder } = require('../api/orders');
 const { getOrderFilters } = require('../server/admin-orders');
+const { validateStatusUpdate, validateDeleteBody } = require('../api/admin/order');
 
 const validOrder = {
     idempotencyKey: 'fe8f9cf5-6317-4a9f-aaf5-bcd87f3502dd',
@@ -53,6 +54,19 @@ test('builds bounded admin date and status filters', () => {
     assert.equal(result.filters.get('status'), 'eq.DELIVERED');
     assert.equal(result.filters.get('wilaya_code'), 'eq.16');
     assert.match(result.filters.get('or'), /SBDZ-1000/);
+});
+
+test('accepts COD paid state independently from status', () => {
+    const orderId = 'fe8f9cf5-6317-4a9f-aaf5-bcd87f3502dd';
+    assert.equal(validateStatusUpdate({ orderId, status: 'SHIPPED', codPaid: true }), true);
+    assert.equal(validateStatusUpdate({ orderId, status: 'DELIVERED', codPaid: false }), true);
+    assert.equal(validateStatusUpdate({ orderId, status: 'UNKNOWN', codPaid: true }), false);
+});
+
+test('validates completed-order deletion identifiers', () => {
+    const orderId = 'fe8f9cf5-6317-4a9f-aaf5-bcd87f3502dd';
+    assert.equal(validateDeleteBody({ orderId }), true);
+    assert.equal(validateDeleteBody({ orderId: 'not-a-uuid' }), false);
 });
 
 test('rejects malformed admin filter values', () => {
