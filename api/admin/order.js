@@ -89,7 +89,8 @@ module.exports = async function handler(req, res) {
             || !/^(0[1-9]|[1-5][0-9])$/.test(String(body.wilayaCode || ''))
             || typeof body.commune !== 'string' || body.commune.trim().length < 2 || body.commune.trim().length > 100
             || typeof body.address !== 'string' || body.address.trim().length < 5 || body.address.trim().length > 250
-            || !['domicile', 'stopdesk'].includes(body.deliveryMode)
+            || !['domicile', 'stopdesk', 'tipaza_university'].includes(body.deliveryMode)
+            || (body.deliveryMode === 'tipaza_university' && String(body.wilayaCode) !== '42')
             || typeof body.internalNotes !== 'string' || body.internalNotes.length > 5000
             || typeof body.codPaid !== 'boolean') {
             return sendJson(res, 400, { error: 'Please check the status, payment, and delivery information' });

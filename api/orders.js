@@ -31,7 +31,8 @@ function validateOrder(body) {
         || !/^(0[1-9]|[1-5][0-9])$/.test(String(customer.wilayaCode || ''))
         || typeof customer.commune !== 'string' || customer.commune.trim().length < 2 || customer.commune.trim().length > 100
         || typeof customer.address !== 'string' || customer.address.trim().length < 5 || customer.address.trim().length > 250
-        || !['domicile', 'stopdesk'].includes(body.deliveryMode)
+        || !['domicile', 'stopdesk', 'tipaza_university'].includes(body.deliveryMode)
+        || (body.deliveryMode === 'tipaza_university' && String(customer.wilayaCode) !== '42')
         || !Array.isArray(items) || items.length < 1 || items.length > 8) {
         return null;
     }
@@ -86,7 +87,7 @@ function telegramMessage(order) {
         `Wilaya: ${order.wilayaCode} - ${order.wilayaNameEn || order.wilayaName}`,
         `Commune: ${order.commune}`,
         `Address: ${order.deliveryAddress}`,
-        `Delivery: ${order.deliveryMode === 'stopdesk' ? 'Stopdesk' : 'Home delivery'}`,
+        `Delivery: ${order.deliveryMode === 'tipaza_university' ? 'Tipaza University (Free)' : order.deliveryMode === 'stopdesk' ? 'Stopdesk' : 'Home delivery'}`,
         'Products:'
     ];
 

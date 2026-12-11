@@ -409,7 +409,7 @@
                         <label for="customer-wilaya" class="block text-xs font-bold text-slate-700 mb-1">
                             <span id="label-customer-wilaya">الولاية (57 ولاية)</span> <span class="text-candy-500">*</span>
                         </label>
-                        <select id="customer-wilaya" onchange="saveCustomerProfileFromInputs(); updateBagUI(); updateCheckoutTotals();" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-bold text-slate-800 bg-white transition cursor-pointer">
+                        <select id="customer-wilaya" onchange="handleWilayaChange();" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-bold text-slate-800 bg-white transition cursor-pointer">
                             <!-- Populated dynamically -->
                         </select>
                     </div>
@@ -424,6 +424,9 @@
                             </button>
                             <button type="button" id="mode-stopdesk" onclick="setDeliveryMode('stopdesk')" class="py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
                                 🏢 مكتب التوصيل
+                            </button>
+                            <button type="button" id="mode-tipaza-university" onclick="setDeliveryMode('tipaza_university')" class="hidden col-span-2 py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
+                                🎓 جامعة تيبازة (مجاني)
                             </button>
                         </div>
                     </div>
@@ -444,6 +447,7 @@
                         </label>
                         <input type="text" id="customer-address" required maxlength="250" oninput="saveCustomerProfileFromInputs()" placeholder="مثال: حي 20 أوت، عمارة 5، شقة 12"
                             class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-candy-100 focus:border-candy-400 focus:outline-none text-sm font-medium text-slate-800 bg-white transition">
+                        <p id="university-delivery-hint" class="hidden text-[11px] font-bold text-emerald-700 mt-1">اكتب اسم الكلية أو البوابة داخل جامعة تيبازة لتحديد مكان التسليم.</p>
                         <p id="address-error" class="text-[11px] font-bold text-rose-500 mt-1 hidden">يرجى إدخال عنوان التوصيل الكامل.</p>
                     </div>
                 </div>
@@ -885,7 +889,7 @@
                 if (p.address && document.getElementById('customer-address')) {
                     document.getElementById('customer-address').value = p.address;
                 }
-                if (p.deliveryMode === 'stopdesk' || p.deliveryMode === 'domicile') {
+                if (p.deliveryMode === 'stopdesk' || p.deliveryMode === 'domicile' || p.deliveryMode === 'tipaza_university') {
                     setDeliveryMode(p.deliveryMode, false);
                 }
             } catch (err) {
@@ -1025,6 +1029,7 @@
             document.getElementById('label-delivery-mode').textContent = ar ? 'طريقة التوصيل' : 'Delivery Option';
             document.getElementById('mode-domicile').textContent = ar ? '🏠 للمنزل' : '🏠 À Domicile';
             document.getElementById('mode-stopdesk').textContent = ar ? '🏢 مكتب التوصيل' : '🏢 Stop Desk';
+            document.getElementById('mode-tipaza-university').textContent = ar ? '🎓 جامعة تيبازة (مجاني)' : '🎓 Tipaza University (Free)';
 
             document.getElementById('label-customer-commune').textContent = ar ? 'البلدية' : 'Commune';
             document.getElementById('customer-commune').placeholder = ar ? 'مثال: القبة' : 'e.g. Kouba';
@@ -1056,6 +1061,7 @@
             document.getElementById('success-back-btn').textContent = ar ? 'العودة إلى المتجر' : 'Back to Candy Shop';
 
             // Re-render dynamic lists & totals in the active language
+            updateDeliveryModeButtons();
             initWilayaSelect();
             renderCandyGrid();
             updateBagUI();
@@ -1067,23 +1073,56 @@
             if (!select) return;
             select.innerHTML = ALGERIA_WILAYAS.map(w => `
                 <option value="${w.code}" ${w.code === selectedWilayaCode ? 'selected' : ''}>
-                    ${w.code} - ${getWilayaName(w)} (${formatDZD(deliveryMode === 'stopdesk' ? w.officeRate : w.homeRate)})
+                    ${w.code} - ${getWilayaName(w)} (${formatDZD(deliveryMode === 'tipaza_university' && w.code === '42' ? 0 : deliveryMode === 'stopdesk' ? w.officeRate : w.homeRate)})
                 </option>
             `).join('');
         }
 
-        function setDeliveryMode(mode, shouldSaveProfile = true) {
-            deliveryMode = mode === 'stopdesk' ? 'stopdesk' : 'domicile';
-            const domBtn = document.getElementById('mode-domicile');
-            const deskBtn = document.getElementById('mode-stopdesk');
-
-            if (deliveryMode === 'domicile') {
-                domBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold bg-candy-500 text-white shadow-2xs transition cursor-pointer';
-                deskBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer';
-            } else {
-                deskBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold bg-candy-500 text-white shadow-2xs transition cursor-pointer';
-                domBtn.className = 'py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer';
+        function handleWilayaChange() {
+            const wilayaCode = document.getElementById('customer-wilaya')?.value || selectedWilayaCode;
+            selectedWilayaCode = wilayaCode;
+            if (deliveryMode === 'tipaza_university' && wilayaCode !== '42') {
+                setDeliveryMode('domicile');
+                return;
             }
+            updateDeliveryModeButtons();
+            saveCustomerProfileFromInputs();
+            updateBagUI();
+            updateCheckoutTotals();
+        }
+
+        function updateDeliveryModeButtons() {
+            const ar = isAr();
+            const isTipaza = (document.getElementById('customer-wilaya')?.value || selectedWilayaCode) === '42';
+            const universityBtn = document.getElementById('mode-tipaza-university');
+            const universityHint = document.getElementById('university-delivery-hint');
+            universityBtn.classList.toggle('hidden', !isTipaza);
+            universityHint.textContent = ar
+                ? 'اكتب اسم الكلية أو البوابة داخل جامعة تيبازة لتحديد مكان التسليم.'
+                : 'Enter the faculty or gate at Tipaza University so the delivery location is clear.';
+            universityHint.classList.toggle('hidden', deliveryMode !== 'tipaza_university');
+            document.getElementById('customer-address').placeholder = deliveryMode === 'tipaza_university'
+                ? (ar ? 'مثال: جامعة تيبازة، كلية العلوم، البوابة الرئيسية' : 'e.g. Tipaza University, Science Faculty, main gate')
+                : (ar ? 'مثال: حي 20 أوت، عمارة 5، شقة 12' : 'e.g. Cité 20 Août, Building 5, Apt 12');
+            for (const [mode, buttonId] of [
+                ['domicile', 'mode-domicile'],
+                ['stopdesk', 'mode-stopdesk'],
+                ['tipaza_university', 'mode-tipaza-university']
+            ]) {
+                const button = document.getElementById(buttonId);
+                const selected = deliveryMode === mode;
+                button.className = `${mode === 'tipaza_university' ? 'col-span-2 ' : ''}py-1.5 px-2 rounded-xl text-xs font-bold ${selected ? 'bg-candy-500 text-white shadow-2xs' : 'text-slate-600 hover:text-candy-600'} transition cursor-pointer${mode === 'tipaza_university' && !isTipaza ? ' hidden' : ''}`;
+            }
+        }
+
+        function setDeliveryMode(mode, shouldSaveProfile = true) {
+            const wilayaCode = document.getElementById('customer-wilaya')?.value || selectedWilayaCode;
+            deliveryMode = mode === 'stopdesk'
+                ? 'stopdesk'
+                : mode === 'tipaza_university' && wilayaCode === '42'
+                    ? 'tipaza_university'
+                    : 'domicile';
+            updateDeliveryModeButtons();
             initWilayaSelect();
             if (shouldSaveProfile) saveCustomerProfileFromInputs();
             updateBagUI();
@@ -1344,7 +1383,7 @@
             const wilaya = ALGERIA_WILAYAS.find(w => w.code === code) || ALGERIA_WILAYAS[0];
 
             const shippingCost = totalGrams > 0
-                ? (deliveryMode === 'stopdesk' ? wilaya.officeRate : wilaya.homeRate)
+                ? (deliveryMode === 'tipaza_university' ? 0 : deliveryMode === 'stopdesk' ? wilaya.officeRate : wilaya.homeRate)
                 : 0;
 
             return {
@@ -1398,9 +1437,11 @@
                     : `Add ${remaining}g more to reach the 300g minimum`;
             }
 
-            const modeLabel = deliveryMode === 'stopdesk'
-                ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
-                : (ar ? 'للمنزل' : 'Home delivery');
+            const modeLabel = deliveryMode === 'tipaza_university'
+                ? (ar ? 'جامعة تيبازة' : 'Tipaza University')
+                : deliveryMode === 'stopdesk'
+                    ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
+                    : (ar ? 'للمنزل' : 'Home delivery');
             const deliverySummary = calc.totalGrams > 0
                 ? `${modeLabel}: ${formatDZD(calc.shippingCost)}`
                 : (ar ? 'اختر الوزن لمعرفة رسوم التوصيل' : 'Choose a bag weight to see the delivery fee');
@@ -1510,9 +1551,11 @@
         function updateCheckoutTotals() {
             const calc = getBagCalculations();
             const ar = isAr();
-            const modeLabel = calc.deliveryMode === 'stopdesk'
-                ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
-                : (ar ? 'للمنزل' : 'À Domicile');
+            const modeLabel = calc.deliveryMode === 'tipaza_university'
+                ? (ar ? 'جامعة تيبازة' : 'Tipaza University')
+                : calc.deliveryMode === 'stopdesk'
+                    ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
+                    : (ar ? 'للمنزل' : 'À Domicile');
 
             document.getElementById('cod-summary-weight').textContent = ar ? `${calc.totalGrams}g إجمالي` : `${calc.totalGrams}g Total`;
             document.getElementById('cod-delivery-label').textContent = ar
@@ -1728,9 +1771,11 @@
 
                 const saved = result.order;
                 const wilayaLabel = `${saved.wilayaCode} - ${isAr() ? saved.wilayaNameAr : saved.wilayaNameEn}`;
-                const deliveryModeLabel = saved.deliveryMode === 'stopdesk'
-                    ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
-                    : (ar ? 'للمنزل' : 'Home Delivery');
+                const deliveryModeLabel = saved.deliveryMode === 'tipaza_university'
+                    ? (ar ? 'جامعة تيبازة (مجاني)' : 'Tipaza University (Free)')
+                    : saved.deliveryMode === 'stopdesk'
+                        ? (ar ? 'مكتب التوصيل' : 'Stop Desk')
+                        : (ar ? 'للمنزل' : 'Home Delivery');
                 const bodyEl = document.getElementById('success-modal-body');
                 const notificationStatus = result.notification && result.notification.status;
                 const notificationNotice = notificationStatus === 'sent'

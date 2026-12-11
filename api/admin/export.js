@@ -66,7 +66,9 @@ module.exports = async function handler(req, res) {
                 order.wilaya_code,
                 order.commune,
                 order.delivery_address,
-                order.delivery_mode,
+                order.delivery_mode === 'tipaza_university'
+                    ? 'Tipaza University (Free)'
+                    : order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home delivery',
                 order.subtotal_dzd,
                 order.delivery_fee_dzd,
                 order.total_dzd,

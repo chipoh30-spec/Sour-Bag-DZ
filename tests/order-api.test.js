@@ -39,6 +39,20 @@ test('rejects invalid phones, delivery details, and product quantities', () => {
     assert.equal(validateOrder({ ...validOrder, deliveryMode: 'courier' }), null);
 });
 
+test('allows free Tipaza University delivery only for Tipaza orders', () => {
+    const tipazaOrder = {
+        ...validOrder,
+        customer: { ...validOrder.customer, wilayaCode: '42' },
+        deliveryMode: 'tipaza_university'
+    };
+
+    assert.equal(validateOrder(tipazaOrder).deliveryMode, 'tipaza_university');
+    assert.equal(validateOrder({
+        ...tipazaOrder,
+        customer: { ...tipazaOrder.customer, wilayaCode: '16' }
+    }), null);
+});
+
 test('builds bounded admin date and status filters', () => {
     const result = getOrderFilters(new URLSearchParams({
         status: 'DELIVERED',

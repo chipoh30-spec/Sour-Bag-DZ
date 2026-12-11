@@ -223,7 +223,7 @@
                             <div class="field"><label for="detail-status">Order status</label><select id="detail-status"></select></div>
                             <div class="field"><label for="detail-wilaya">Wilaya</label><select id="detail-wilaya" required></select></div>
                             <div class="field"><label for="detail-commune">Commune</label><input id="detail-commune" maxlength="100" required></div>
-                            <div class="field"><label for="detail-mode">Delivery method</label><select id="detail-mode"><option value="domicile">Home delivery</option><option value="stopdesk">Stopdesk</option></select></div>
+                            <div class="field"><label for="detail-mode">Delivery method</label><select id="detail-mode"><option value="domicile">Home delivery</option><option value="stopdesk">Stopdesk</option><option value="tipaza_university">Tipaza University (Free)</option></select></div>
                             <div class="field wide"><label for="detail-address">Full delivery address</label><textarea id="detail-address" maxlength="250" required></textarea></div>
                             <div class="field wide"><label for="detail-notes">Internal notes</label><textarea id="detail-notes" maxlength="5000"></textarea></div>
                             <label class="paid-check wide"><input id="detail-paid" type="checkbox"> COD collected and paid</label>
@@ -487,6 +487,16 @@
             const options = wilayas.map(w => `<option value="${escapeHtml(w.code)}">${escapeHtml(w.code)} — ${escapeHtml(w.name_en)}</option>`).join('');
             byId('wilaya-filter').innerHTML = '<option value="">All wilayas</option>' + options;
             byId('detail-wilaya').innerHTML = options;
+            updateAdminDeliveryModeOptions();
+        }
+
+        function updateAdminDeliveryModeOptions() {
+            const universityOption = byId('detail-mode').querySelector('option[value="tipaza_university"]');
+            const isTipaza = byId('detail-wilaya').value === '42';
+            universityOption.disabled = !isTipaza;
+            if (!isTipaza && byId('detail-mode').value === 'tipaza_university') {
+                byId('detail-mode').value = 'domicile';
+            }
         }
 
         function buildFilters() {
@@ -606,6 +616,7 @@
             byId('detail-wilaya').value = order.wilaya_code;
             byId('detail-commune').value = order.commune;
             byId('detail-mode').value = order.delivery_mode;
+            updateAdminDeliveryModeOptions();
             byId('detail-address').value = order.delivery_address;
             byId('detail-notes').value = order.internal_notes || '';
             byId('detail-paid').checked = Boolean(order.cod_paid);
@@ -714,7 +725,7 @@
                         `${item.product_name_en} ${item.quantity_grams}g`
                     ).join(', ');
                     lines.push(
-                        `${order.order_number} | ${order.customer_name} | ${order.customer_phone} | ${order.wilaya_code} ${order.commune} | ${order.delivery_address} | ${order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home'} | ${STATUS_NAMES[order.status]} | COD ${formatDzd(order.total_dzd)} | ${order.cod_paid ? 'PAID' : 'UNPAID'} | ${items || 'No items'}`
+                        `${order.order_number} | ${order.customer_name} | ${order.customer_phone} | ${order.wilaya_code} ${order.commune} | ${order.delivery_address} | ${order.delivery_mode === 'tipaza_university' ? 'Tipaza University (Free)' : order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home'} | ${STATUS_NAMES[order.status]} | COD ${formatDzd(order.total_dzd)} | ${order.cod_paid ? 'PAID' : 'UNPAID'} | ${items || 'No items'}`
                     );
                 });
             }
@@ -795,6 +806,7 @@
             byId('back-to-login-from-recovery').addEventListener('click', () => showAuthView('login'));
             byId('back-to-login-from-reset').addEventListener('click', () => showAuthView('login'));
             byId('order-form').addEventListener('submit', saveOrder);
+            byId('detail-wilaya').addEventListener('change', updateAdminDeliveryModeOptions);
             byId('close-modal').addEventListener('click', () => byId('order-modal').classList.remove('open'));
             byId('order-modal').addEventListener('click', event => {
                 if (event.target === byId('order-modal')) byId('order-modal').classList.remove('open');
