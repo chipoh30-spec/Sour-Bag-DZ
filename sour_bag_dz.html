@@ -244,7 +244,7 @@
                 </p>
             </div>
             <span id="catalog-count-label" class="text-xs font-bold text-candy-600 bg-candy-50 border border-candy-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
-                8 أصناف متوفرة
+                6 أصناف متوفرة
             </span>
         </div>
 
@@ -599,14 +599,14 @@
             return isAr() ? w.nameAr : w.nameEn;
         }
 
-        // 8 Candy Varieties (Bilingual names & tags + your 4 product photos with SVG fallback)
+        // 6 Candy Varieties
         const CANDIES = [
             {
                 id: 'sour-rainbow-worms',
                 nameAr: 'ديدان قوس قزح الحامضة',
                 nameEn: 'Sour Rainbow Gummy Worms',
                 category: 'sour',
-                pricePer100g: 260,
+                pricePer100g: 135,
                 tagAr: 'الأكثر طلباً 🔥',
                 tagEn: 'Best Seller 🔥',
                 tagColor: 'bg-candy-100 text-candy-600',
@@ -638,7 +638,7 @@
                 nameAr: 'شرائح البطيخ الحامضة',
                 nameEn: 'Sour Watermelon Slices',
                 category: 'sour',
-                pricePer100g: 250,
+                pricePer100g: 135,
                 tagAr: 'حامض ومنعش 🍉',
                 tagEn: 'Tangy Melon 🍉',
                 tagColor: 'bg-emerald-100 text-emerald-700',
@@ -663,86 +663,16 @@
                     </svg>`
             },
             {
-                id: 'sour-strawberry-pineapple',
-                nameAr: 'ميكس الفراولة والأناناس الحامض',
-                nameEn: 'Sour Strawberry & Pineapple Mix',
-                category: 'sour',
-                pricePer100g: 270,
-                tagAr: 'ميكس فواكه 🍓🍍',
-                tagEn: 'Fruity Duo 🍓🍍',
-                tagColor: 'bg-amber-100 text-amber-800',
-                studioWhite: true,
-                imageUrl: 'Nouveau dossier/photo_2026-12-08_23-10-33.jpg',
-                svg: `
-                    <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-xs">
-                        <g transform="translate(18, 22) rotate(-8)">
-                            <path d="M22 24 C 16 14, 28 12, 34 20 C 40 12, 52 14, 46 24 Z" fill="#4ADE80"/>
-                            <path d="M16 26 C 14 48, 26 70, 34 74 C 42 70, 54 48, 52 26 C 44 22, 24 22, 16 26 Z" fill="#E11D48"/>
-                            <circle cx="27" cy="34" r="1.5" fill="#FFFFFF" opacity="0.85"/>
-                            <circle cx="41" cy="34" r="1.5" fill="#FFFFFF" opacity="0.85"/>
-                            <circle cx="34" cy="44" r="1.5" fill="#FFFFFF" opacity="0.85"/>
-                            <circle cx="34" cy="60" r="1.4" fill="#FFFFFF" opacity="0.85"/>
-                        </g>
-                        <g transform="translate(68, 26) rotate(10)">
-                            <path d="M24 24 L 18 10 L 28 18 L 34 8 L 40 18 L 50 10 L 44 24 Z" fill="#22C55E"/>
-                            <rect x="17" y="23" width="34" height="46" rx="15" fill="#FACC15"/>
-                            <path d="M23 33 L 45 57 M45 33 L 23 57" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>
-                            <circle cx="34" cy="33" r="1.5" fill="#FFFFFF" opacity="0.9"/>
-                            <circle cx="34" cy="57" r="1.5" fill="#FFFFFF" opacity="0.9"/>
-                        </g>
-                    </svg>`
-            },
-            {
-                id: 'sour-peach-berry-hearts',
-                nameAr: 'قلوب الخوخ والتوت الحامضة',
-                nameEn: 'Sour Peach & Berry Hearts',
-                category: 'sour',
-                pricePer100g: 280,
-                tagAr: 'تشكيلة مميزة 🧡',
-                tagEn: 'Sweet Hearts 🧡',
-                tagColor: 'bg-rose-100 text-rose-700',
-                studioWhite: true,
-                imageUrl: 'Nouveau dossier/photo_2026-12-08_23-10-42.jpg',
-                svg: `
-                    <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-xs">
-                        <defs>
-                            <linearGradient id="heartTwoTone1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FB923C"/>
-                                <stop offset="52%" stop-color="#F97316"/>
-                                <stop offset="55%" stop-color="#E11D48"/>
-                                <stop offset="100%" stop-color="#BE123C"/>
-                            </linearGradient>
-                            <linearGradient id="heartTwoTone2" x1="0%" y1="100%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#FACC15"/>
-                                <stop offset="48%" stop-color="#FB923C"/>
-                                <stop offset="52%" stop-color="#F43F5E"/>
-                                <stop offset="100%" stop-color="#E11D48"/>
-                            </linearGradient>
-                        </defs>
-                        <g transform="translate(58, 16) rotate(14)">
-                            <path d="M30 54 C 30 54, 4 37, 4 19 C 4 9, 12 3, 20 3 C 25 3, 28 6, 30 10 C 32 6, 35 3, 40 3 C 48 3, 56 9, 56 19 C 56 37, 30 54, 30 54 Z" fill="url(#heartTwoTone2)"/>
-                            <circle cx="20" cy="18" r="1.4" fill="#FFFFFF" opacity="0.85"/>
-                            <circle cx="40" cy="18" r="1.4" fill="#FFFFFF" opacity="0.85"/>
-                        </g>
-                        <g transform="translate(18, 30) rotate(-10)">
-                            <path d="M34 62 C 34 62, 4 42, 4 21 C 4 10, 13 3, 22 3 C 28 3, 32 7, 34 11 C 36 7, 40 3, 46 3 C 55 3, 64 10, 64 21 C 64 42, 34 62, 34 62 Z" fill="url(#heartTwoTone1)"/>
-                            <circle cx="20" cy="18" r="1.5" fill="#FFFFFF" opacity="0.9"/>
-                            <circle cx="48" cy="18" r="1.5" fill="#FFFFFF" opacity="0.9"/>
-                            <circle cx="34" cy="34" r="1.5" fill="#FFFFFF" opacity="0.9"/>
-                        </g>
-                    </svg>`
-            },
-            {
                 id: 'cola-bottles',
                 nameAr: 'زجاجات الكولا الحامضة',
                 nameEn: 'Sour Cola Bottles',
                 category: 'sour',
-                pricePer100g: 240,
+                pricePer100g: 135,
                 tagAr: 'نكهة الكولا 🥤',
                 tagEn: 'Fizzy Cola 🥤',
                 tagColor: 'bg-amber-100 text-amber-800',
-                studioWhite: false,
-                imageUrl: '',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/candy-cola-bottles.jpg',
                 svg: `
                     <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
                         <g transform="rotate(-14 48 62)">
@@ -762,12 +692,12 @@
                 nameAr: 'أشرطة حامضة ملونة',
                 nameEn: 'Rainbow Sour Belts',
                 category: 'sour',
-                pricePer100g: 250,
+                pricePer100g: 135,
                 tagAr: 'حامض قوي ⚡',
                 tagEn: 'Extra Sour ⚡',
                 tagColor: 'bg-sky-100 text-sky-700',
-                studioWhite: false,
-                imageUrl: '',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/candy-rainbow-belts.jpg',
                 svg: `
                     <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
                         <path d="M22 88 C 35 25, 55 25, 68 88" stroke="#FF5D9E" stroke-width="14" stroke-linecap="round" fill="none"/>
@@ -782,12 +712,12 @@
                 nameAr: 'مارشميلو وردي ناعم',
                 nameEn: 'Pink Marshmallow Puffs',
                 category: 'mallows',
-                pricePer100g: 210,
+                pricePer100g: 135,
                 tagAr: 'ناعم وخفيف ☁️',
                 tagEn: 'Fluffy Pink ☁️',
                 tagColor: 'bg-pink-100 text-pink-700',
-                studioWhite: false,
-                imageUrl: '',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/candy-pink-marshmallows.jpg',
                 svg: `
                     <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
                         <g transform="rotate(-12 45 55)">
@@ -801,31 +731,17 @@
                     </svg>`
             },
             {
-                id: 'gummy-bears',
-                nameAr: 'دببة الجيلي الكلاسيكية',
-                nameEn: 'Classic Gummy Bears',
-                category: 'gummies',
-                pricePer100g: 230,
-                tagAr: 'حلو وكلاسيكي 🧸',
-                tagEn: 'Classic Sweet 🧸',
-                tagColor: 'bg-violet-100 text-violet-700',
-                studioWhite: false,
-                imageUrl: '',
-                svg: `
-                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
-                        <circle cx="44" cy="36" r="9" fill="#FF4D8D"/>
-                        <circle cx="76" cy="36" r="9" fill="#FF4D8D"/>
-                        <circle cx="60" cy="48" r="20" fill="#FF6BA0"/>
-                        <ellipse cx="60" cy="82" rx="23" ry="25" fill="#FF5793"/>
-                        <circle cx="37" cy="74" r="8" fill="#FF6BA0"/>
-                        <circle cx="83" cy="74" r="8" fill="#FF6BA0"/>
-                        <circle cx="46" cy="102" r="9" fill="#FF4D8D"/>
-                        <circle cx="74" cy="102" r="9" fill="#FF4D8D"/>
-                        <circle cx="53" cy="45" r="2.5" fill="#4A0E24"/>
-                        <circle cx="67" cy="45" r="2.5" fill="#4A0E24"/>
-                        <ellipse cx="60" cy="52" rx="6" ry="4.5" fill="#FFC2D9"/>
-                        <circle cx="60" cy="50.5" r="2" fill="#4A0E24"/>
-                    </svg>`
+                id: 'sugar-coated-bananas',
+                nameAr: 'موز حامض مطلي بالسكر',
+                nameEn: 'Sugar-Coated Bananas',
+                category: 'sour',
+                pricePer100g: 135,
+                tagAr: 'موز حامض 🍌',
+                tagEn: 'Sugar-Coated Banana 🍌',
+                tagColor: 'bg-yellow-100 text-yellow-800',
+                studioWhite: true,
+                imageUrl: 'Nouveau dossier/candy-sugar-coated-bananas.jpg',
+                svg: ''
             }
         ];
 

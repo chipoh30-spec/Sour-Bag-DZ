@@ -8,7 +8,8 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
 2. Run [`supabase/migrations/20261209220000_order_management.sql`](./supabase/migrations/20261209220000_order_management.sql) to create the order system.
 3. Run [`supabase/migrations/20261210155700_service_role_table_access.sql`](./supabase/migrations/20261210155700_service_role_table_access.sql). It grants the server-side service role the read access needed by admin APIs and update access only for order notification fields.
 4. Run [`supabase/migrations/20261211090000_update_wilaya_delivery_fees.sql`](./supabase/migrations/20261211090000_update_wilaya_delivery_fees.sql) to apply the current office and home fees, remove the 1 kg free-delivery offer, and disable El Meniaa.
-5. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
+5. Run [`supabase/migrations/20261211093000_update_candy_catalog.sql`](./supabase/migrations/20261211093000_update_candy_catalog.sql) to remove the three discontinued candy products, set the active catalog to 135 DA per 100 g, and add sugar-coated bananas.
+6. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
 
    ```sql
    insert into public.admin_users (user_id)
@@ -19,8 +20,8 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
    ```
 
    Replace the placeholder with the administrator's real email. Do not make public sign-up an admin mechanism.
-6. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
-7. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
+7. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
+8. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
 
 ## 2. Configure Vercel environment variables
 
