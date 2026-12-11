@@ -7,7 +7,7 @@ where id in (
 );
 
 update public.products
-set price_per_100g_dzd = 135
+set price_per_100g_dzd = 150
 where active;
 
 insert into public.products (
@@ -22,7 +22,7 @@ insert into public.products (
     'موز حامض مطلي بالسكر',
     'Sugar-Coated Bananas',
     'sour',
-    135,
+    150,
     true
 )
 on conflict (id) do update

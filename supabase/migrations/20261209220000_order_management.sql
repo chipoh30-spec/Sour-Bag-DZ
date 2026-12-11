@@ -93,12 +93,12 @@ create index order_status_history_order_id_idx on public.order_status_history (o
 
 insert into public.products (id, name_ar, name_en, category, price_per_100g_dzd)
 values
-    ('sour-rainbow-worms', 'ديدان قوس قزح الحامضة', 'Sour Rainbow Gummy Worms', 'sour', 135),
-    ('sour-watermelon-slices', 'شرائح البطيخ الحامضة', 'Sour Watermelon Slices', 'sour', 135),
-    ('cola-bottles', 'زجاجات الكولا الحامضة', 'Sour Cola Bottles', 'sour', 135),
-    ('sour-belts', 'أشرطة حامضة ملونة', 'Rainbow Sour Belts', 'sour', 135),
-    ('marshmallow-puffs', 'مارشميلو وردي ناعم', 'Pink Marshmallow Puffs', 'mallows', 135),
-    ('sugar-coated-bananas', 'موز حامض مطلي بالسكر', 'Sugar-Coated Bananas', 'sour', 135);
+    ('sour-rainbow-worms', 'ديدان قوس قزح الحامضة', 'Sour Rainbow Gummy Worms', 'sour', 150),
+    ('sour-watermelon-slices', 'شرائح البطيخ الحامضة', 'Sour Watermelon Slices', 'sour', 150),
+    ('cola-bottles', 'زجاجات الكولا الحامضة', 'Sour Cola Bottles', 'sour', 150),
+    ('sour-belts', 'أشرطة حامضة ملونة', 'Rainbow Sour Belts', 'sour', 150),
+    ('marshmallow-puffs', 'مارشميلو وردي ناعم', 'Pink Marshmallow Puffs', 'mallows', 150),
+    ('sugar-coated-bananas', 'موز حامض مطلي بالسكر', 'Sugar-Coated Bananas', 'sour', 150);
 
 insert into public.wilaya_delivery_fees (code, name_ar, name_en, home_fee_dzd)
 values

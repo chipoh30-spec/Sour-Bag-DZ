@@ -215,7 +215,7 @@
         </h1>
 
         <p id="hero-desc" class="mt-3.5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وبسعر <strong class="text-candy-600">1,350 دج لكل كيلوغرام</strong>.
+            اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وبسعر <strong class="text-candy-600">1,500 دج لكل كيلوغرام</strong>.
         </p>
 
         <!-- Trust Badges -->
@@ -632,7 +632,7 @@
                 nameAr: 'ديدان قوس قزح الحامضة',
                 nameEn: 'Sour Rainbow Gummy Worms',
                 category: 'sour',
-                pricePer100g: 135,
+                pricePer100g: 150,
                 tagAr: 'الأكثر طلباً 🔥',
                 tagEn: 'Best Seller 🔥',
                 tagColor: 'bg-candy-100 text-candy-600',
@@ -664,7 +664,7 @@
                 nameAr: 'شرائح البطيخ الحامضة',
                 nameEn: 'Sour Watermelon Slices',
                 category: 'sour',
-                pricePer100g: 135,
+                pricePer100g: 150,
                 tagAr: 'حامض ومنعش 🍉',
                 tagEn: 'Tangy Melon 🍉',
                 tagColor: 'bg-emerald-100 text-emerald-700',
@@ -693,7 +693,7 @@
                 nameAr: 'زجاجات الكولا الحامضة',
                 nameEn: 'Sour Cola Bottles',
                 category: 'sour',
-                pricePer100g: 135,
+                pricePer100g: 150,
                 tagAr: 'نكهة الكولا 🥤',
                 tagEn: 'Fizzy Cola 🥤',
                 tagColor: 'bg-amber-100 text-amber-800',
@@ -718,7 +718,7 @@
                 nameAr: 'أشرطة حامضة ملونة',
                 nameEn: 'Rainbow Sour Belts',
                 category: 'sour',
-                pricePer100g: 135,
+                pricePer100g: 150,
                 tagAr: 'حامض قوي ⚡',
                 tagEn: 'Extra Sour ⚡',
                 tagColor: 'bg-sky-100 text-sky-700',
@@ -738,7 +738,7 @@
                 nameAr: 'مارشميلو وردي ناعم',
                 nameEn: 'Pink Marshmallow Puffs',
                 category: 'mallows',
-                pricePer100g: 135,
+                pricePer100g: 150,
                 tagAr: 'ناعم وخفيف ☁️',
                 tagEn: 'Fluffy Pink ☁️',
                 tagColor: 'bg-pink-100 text-pink-700',
@@ -761,7 +761,7 @@
                 nameAr: 'موز حامض مطلي بالسكر',
                 nameEn: 'Sugar-Coated Bananas',
                 category: 'sour',
-                pricePer100g: 135,
+                pricePer100g: 150,
                 tagAr: 'موز حامض 🍌',
                 tagEn: 'Sugar-Coated Banana 🍌',
                 tagColor: 'bg-yellow-100 text-yellow-800',
@@ -780,7 +780,7 @@
         }
 
         const WEIGHT_PRESETS = [0, 50, 100, 250];
-        const MIX_RATE_PER_GRAM = 1.35;
+        const MIX_RATE_PER_GRAM = 1.5;
         const MIN_ORDER_GRAMS = 300;
         const BAG_STORAGE_KEY = 'candy_shop_dz_bag_v1';
         const WEIGHTS_STORAGE_KEY = 'candy_shop_dz_weights_v1';
@@ -975,8 +975,8 @@
                 : 'Build Your Custom <span class="text-candy-500">Candy Bag</span> by Gram';
 
             document.getElementById('hero-desc').innerHTML = ar
-                ? 'اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وبسعر <strong class="text-candy-600">1,350 دج لكل كيلوغرام</strong>.'
-                : 'Choose your favourite sweets and build a mix in <strong class="text-slate-800" dir="ltr">50g</strong> increments, with a <strong class="text-slate-800" dir="ltr">300g</strong> minimum at <strong class="text-candy-600">1,350 DA per kilogram</strong>.';
+                ? 'اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وبسعر <strong class="text-candy-600">1,500 دج لكل كيلوغرام</strong>.'
+                : 'Choose your favourite sweets and build a mix in <strong class="text-slate-800" dir="ltr">50g</strong> increments, with a <strong class="text-slate-800" dir="ltr">300g</strong> minimum at <strong class="text-candy-600">1,500 DA per kilogram</strong>.';
 
             document.getElementById('badge-min').textContent = ar ? '⚖️ أقل طلب: 300g' : '⚖️ Min. Order: 300g';
             document.getElementById('badge-delivery').textContent = ar ? '🚚 أسعار التوصيل حسب الولاية والطريقة' : '🚚 Delivery fees vary by wilaya and method';
