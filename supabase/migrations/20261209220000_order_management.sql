@@ -93,14 +93,12 @@ create index order_status_history_order_id_idx on public.order_status_history (o
 
 insert into public.products (id, name_ar, name_en, category, price_per_100g_dzd)
 values
-    ('sour-rainbow-worms', 'ديدان قوس قزح الحامضة', 'Sour Rainbow Gummy Worms', 'sour', 260),
-    ('sour-watermelon-slices', 'شرائح البطيخ الحامضة', 'Sour Watermelon Slices', 'sour', 250),
-    ('sour-strawberry-pineapple', 'ميكس الفراولة والأناناس الحامض', 'Sour Strawberry & Pineapple Mix', 'sour', 270),
-    ('sour-peach-berry-hearts', 'قلوب الخوخ والتوت الحامضة', 'Sour Peach & Berry Hearts', 'sour', 280),
-    ('cola-bottles', 'زجاجات الكولا الحامضة', 'Sour Cola Bottles', 'sour', 240),
-    ('sour-belts', 'أشرطة حامضة ملونة', 'Rainbow Sour Belts', 'sour', 250),
-    ('marshmallow-puffs', 'مارشميلو وردي ناعم', 'Pink Marshmallow Puffs', 'mallows', 210),
-    ('gummy-bears', 'دببة الجيلي الكلاسيكية', 'Classic Gummy Bears', 'gummies', 230);
+    ('sour-rainbow-worms', 'ديدان قوس قزح الحامضة', 'Sour Rainbow Gummy Worms', 'sour', 135),
+    ('sour-watermelon-slices', 'شرائح البطيخ الحامضة', 'Sour Watermelon Slices', 'sour', 135),
+    ('cola-bottles', 'زجاجات الكولا الحامضة', 'Sour Cola Bottles', 'sour', 135),
+    ('sour-belts', 'أشرطة حامضة ملونة', 'Rainbow Sour Belts', 'sour', 135),
+    ('marshmallow-puffs', 'مارشميلو وردي ناعم', 'Pink Marshmallow Puffs', 'mallows', 135),
+    ('sugar-coated-bananas', 'موز حامض مطلي بالسكر', 'Sugar-Coated Bananas', 'sour', 135);
 
 insert into public.wilaya_delivery_fees (code, name_ar, name_en, home_fee_dzd)
 values
