@@ -8,11 +8,12 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
 2. Run [`supabase/migrations/20261209220000_order_management.sql`](./supabase/migrations/20261209220000_order_management.sql) to create the order system.
 3. Run [`supabase/migrations/20261210155700_service_role_table_access.sql`](./supabase/migrations/20261210155700_service_role_table_access.sql). It grants the server-side service role the read access needed by admin APIs and update access only for order notification fields.
 4. Run [`supabase/migrations/20261211090000_update_wilaya_delivery_fees.sql`](./supabase/migrations/20261211090000_update_wilaya_delivery_fees.sql) to apply the current office and home fees, remove the 1 kg free-delivery offer, and disable El Meniaa.
-5. Run [`supabase/migrations/20261211093000_update_candy_catalog.sql`](./supabase/migrations/20261211093000_update_candy_catalog.sql) to remove the three discontinued candy products and add sugar-coated bananas.
+5. Run [`supabase/migrations/20261211093000_update_candy_catalog.sql`](./supabase/migrations/20261211093000_update_candy_catalog.sql) for the earlier catalog transition; the current six-candy catalog is applied in step 9.
 6. Run [`supabase/migrations/20261211114500_admin_status_payment_delete_metrics.sql`](./supabase/migrations/20261211114500_admin_status_payment_delete_metrics.sql) to enable independent COD paid state, inline status changes, completed-order deletion, and the live summary counters.
 7. Run [`supabase/migrations/20261211121600_tipaza_university_free_delivery.sql`](./supabase/migrations/20261211121600_tipaza_university_free_delivery.sql) to add a free delivery choice for Tipaza University while retaining Tipaza's regular office and home fees.
 8. Run [`supabase/migrations/20261211211600_set_candy_price_1500_per_kg.sql`](./supabase/migrations/20261211211600_set_candy_price_1500_per_kg.sql) to set all active candies to 150 DA per 100 g (1,500 DA/kg).
-9. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
+9. Run [`supabase/migrations/20261212140700_update_candy_products.sql`](./supabase/migrations/20261212140700_update_candy_products.sql) to set the final catalog: Rainbow Gummy Worms, Sour Watermelon Slices, Sugar-Coated Cola, Rainbow Sour Belts, Sugar-Coated Pink & White Jelly Domes, and Gummy Bears.
+10. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
 
    ```sql
    insert into public.admin_users (user_id)
@@ -23,8 +24,8 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
    ```
 
    Replace the placeholder with the administrator's real email. Do not make public sign-up an admin mechanism.
-10. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
-11. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
+11. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
+12. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
 
 ## 2. Configure Vercel environment variables
 

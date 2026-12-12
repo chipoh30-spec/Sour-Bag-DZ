@@ -140,8 +140,8 @@
                 <button type="button" onclick="filterCategory('sour')" data-cat="sour" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
                     حامض
                 </button>
-                <button type="button" onclick="filterCategory('mallows')" data-cat="mallows" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
-                    مارشميلو
+                <button type="button" onclick="filterCategory('gummies')" data-cat="gummies" class="cat-pill px-4 py-1.5 rounded-full text-sm font-bold text-slate-600 hover:text-candy-600 transition cursor-pointer">
+                    حلوى الجيلي
                 </button>
             </nav>
 
@@ -187,8 +187,8 @@
             <button type="button" onclick="filterCategory('sour')" data-cat="sour" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer">
                 حامض
             </button>
-            <button type="button" onclick="filterCategory('mallows')" data-cat="mallows" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer">
-                مارشميلو
+            <button type="button" onclick="filterCategory('gummies')" data-cat="gummies" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-candy-50 hover:text-candy-600 transition cursor-pointer">
+                حلوى الجيلي
             </button>
             <input
                 type="search"
@@ -629,9 +629,9 @@
         const CANDIES = [
             {
                 id: 'sour-rainbow-worms',
-                nameAr: 'ديدان قوس قزح الحامضة',
-                nameEn: 'Sour Rainbow Gummy Worms',
-                category: 'sour',
+                nameAr: 'ديدان الجيلي بألوان قوس قزح',
+                nameEn: 'Rainbow Gummy Worms',
+                category: 'gummies',
                 pricePer100g: 150,
                 tagAr: 'الأكثر طلباً 🔥',
                 tagEn: 'Best Seller 🔥',
@@ -690,8 +690,8 @@
             },
             {
                 id: 'cola-bottles',
-                nameAr: 'زجاجات الكولا الحامضة',
-                nameEn: 'Sour Cola Bottles',
+                nameAr: 'حلوى الكولا المغطاة بالسكر',
+                nameEn: 'Sugar-Coated Cola',
                 category: 'sour',
                 pricePer100g: 150,
                 tagAr: 'نكهة الكولا 🥤',
@@ -735,39 +735,64 @@
             },
             {
                 id: 'marshmallow-puffs',
-                nameAr: 'مارشميلو وردي ناعم',
-                nameEn: 'Pink Marshmallow Puffs',
-                category: 'mallows',
+                nameAr: 'حلوى الجيلي الوردية والبيضاء المغطاة بالسكر',
+                nameEn: 'Sugar-Coated Pink & White Jelly Domes',
+                category: 'gummies',
                 pricePer100g: 150,
-                tagAr: 'ناعم وخفيف ☁️',
-                tagEn: 'Fluffy Pink ☁️',
+                tagAr: 'جيلي وردي وأبيض 🍬',
+                tagEn: 'Pink & White Jelly 🍬',
                 tagColor: 'bg-pink-100 text-pink-700',
                 studioWhite: true,
-                imageUrl: 'Nouveau dossier/candy-pink-marshmallows.jpg',
+                imageUrl: 'Nouveau dossier/candy-pink-white-jelly-domes.jpg',
                 svg: `
                     <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-xs">
                         <g transform="rotate(-12 45 55)">
-                            <rect x="25" y="32" width="40" height="46" rx="14" fill="#FFFFFF" stroke="#FFC6DC" stroke-width="2"/>
-                            <path d="M25 55 H65 V64 C65 72 58 78 51 78 H39 C32 78 25 72 25 64 V55 Z" fill="#FF85B3"/>
+                            <path d="M22 66 C22 49 32 34 45 34 C58 34 68 49 68 66 C68 77 58 84 45 84 C32 84 22 77 22 66 Z" fill="#FFF7FB" stroke="#FFC6DC" stroke-width="2"/>
+                            <path d="M22 62 C23 46 33 34 45 34 C57 34 67 46 68 62 C59 68 32 69 22 62 Z" fill="#FF85B3"/>
                         </g>
                         <g transform="rotate(14 78 66)">
-                            <rect x="56" y="42" width="42" height="48" rx="15" fill="#FF99C0" stroke="#FF66A1" stroke-width="2"/>
-                            <path d="M56 66 H98 V75 C98 83 91 90 83 90 H71 C63 90 56 83 56 75 V66 Z" fill="#FFFFFF"/>
+                            <path d="M54 76 C54 58 64 43 77 43 C90 43 100 58 100 76 C100 87 90 94 77 94 C64 94 54 87 54 76 Z" fill="#FFF7FB" stroke="#FFC6DC" stroke-width="2"/>
+                            <path d="M54 71 C55 55 65 43 77 43 C89 43 99 55 100 71 C91 77 64 78 54 71 Z" fill="#FF99C0"/>
                         </g>
                     </svg>`
             },
             {
-                id: 'sugar-coated-bananas',
-                nameAr: 'موز حامض مطلي بالسكر',
-                nameEn: 'Sugar-Coated Bananas',
-                category: 'sour',
+                id: 'gummy-bears',
+                nameAr: 'دببة الجيلي',
+                nameEn: 'Gummy Bears',
+                category: 'gummies',
                 pricePer100g: 150,
-                tagAr: 'موز حامض 🍌',
-                tagEn: 'Sugar-Coated Banana 🍌',
-                tagColor: 'bg-yellow-100 text-yellow-800',
+                tagAr: 'دببة ملونة 🐻',
+                tagEn: 'Colorful Bears 🐻',
+                tagColor: 'bg-purple-100 text-purple-700',
                 studioWhite: true,
-                imageUrl: 'Nouveau dossier/candy-sugar-coated-bananas.jpg',
-                svg: ''
+                imageUrl: 'Nouveau dossier/candy-gummy-bears.jpg',
+                svg: `
+                    <svg viewBox="0 0 200 140" class="w-36 h-28 drop-shadow-xs" role="img" aria-label="Colorful gummy bears">
+                        <defs>
+                            <linearGradient id="bearRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+                            <linearGradient id="bearOrange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+                            <linearGradient id="bearGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BEF264"/><stop offset="1" stop-color="#16A34A"/></linearGradient>
+                        </defs>
+                        <g transform="translate(18 34) rotate(-12 34 43)">
+                            <circle cx="23" cy="14" r="10" fill="url(#bearRed)"/><circle cx="49" cy="14" r="10" fill="url(#bearRed)"/>
+                            <path d="M18 45 C12 35 17 24 28 22 C32 14 45 14 49 22 C61 24 66 35 60 45 L65 70 C67 81 58 88 47 84 L40 81 L32 84 C21 88 12 81 14 70 Z" fill="url(#bearRed)" stroke="#BE123C" stroke-width="2"/>
+                            <ellipse cx="29" cy="32" rx="3" ry="4" fill="#7F1D1D"/><ellipse cx="49" cy="32" rx="3" ry="4" fill="#7F1D1D"/>
+                            <ellipse cx="27" cy="46" rx="5" ry="3" fill="#FFE4E6" opacity=".8"/>
+                        </g>
+                        <g transform="translate(74 18) rotate(7 34 43)">
+                            <circle cx="23" cy="14" r="10" fill="url(#bearOrange)"/><circle cx="49" cy="14" r="10" fill="url(#bearOrange)"/>
+                            <path d="M18 45 C12 35 17 24 28 22 C32 14 45 14 49 22 C61 24 66 35 60 45 L65 70 C67 81 58 88 47 84 L40 81 L32 84 C21 88 12 81 14 70 Z" fill="url(#bearOrange)" stroke="#C2410C" stroke-width="2"/>
+                            <ellipse cx="29" cy="32" rx="3" ry="4" fill="#7C2D12"/><ellipse cx="49" cy="32" rx="3" ry="4" fill="#7C2D12"/>
+                            <ellipse cx="27" cy="46" rx="5" ry="3" fill="#FFF7ED" opacity=".8"/>
+                        </g>
+                        <g transform="translate(132 38) rotate(13 34 43)">
+                            <circle cx="23" cy="14" r="10" fill="url(#bearGreen)"/><circle cx="49" cy="14" r="10" fill="url(#bearGreen)"/>
+                            <path d="M18 45 C12 35 17 24 28 22 C32 14 45 14 49 22 C61 24 66 35 60 45 L65 70 C67 81 58 88 47 84 L40 81 L32 84 C21 88 12 81 14 70 Z" fill="url(#bearGreen)" stroke="#15803D" stroke-width="2"/>
+                            <ellipse cx="29" cy="32" rx="3" ry="4" fill="#14532D"/><ellipse cx="49" cy="32" rx="3" ry="4" fill="#14532D"/>
+                            <ellipse cx="27" cy="46" rx="5" ry="3" fill="#F0FDF4" opacity=".8"/>
+                        </g>
+                    </svg>`
             }
         ];
 
@@ -785,6 +810,7 @@
         const BAG_STORAGE_KEY = 'candy_shop_dz_bag_v1';
         const WEIGHTS_STORAGE_KEY = 'candy_shop_dz_weights_v1';
         const PROFILE_STORAGE_KEY = 'candy_shop_dz_profile_v1';
+        const REMOVED_CANDY_IDS = ['sugar-coated-bananas'];
 
         const selectedWeights = {};
         CANDIES.forEach(c => { selectedWeights[c.id] = 0; });
@@ -798,11 +824,24 @@
         let pendingOrderIdempotencyKey = '';
 
         // Load saved card weight selections
+        function clearRemovedCandySelections(selections, storageKey) {
+            if (!selections || typeof selections !== 'object' || Array.isArray(selections)) return selections;
+            const removedAny = REMOVED_CANDY_IDS.some(id => Object.prototype.hasOwnProperty.call(selections, id));
+            if (!removedAny) return selections;
+            REMOVED_CANDY_IDS.forEach(id => delete selections[id]);
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(selections));
+            } catch (err) {
+                console.warn('Could not clear removed candy from saved selections:', err);
+            }
+            return selections;
+        }
+
         function loadSavedWeights() {
             try {
                 const rawW = localStorage.getItem(WEIGHTS_STORAGE_KEY);
                 if (!rawW) return;
-                const parsed = JSON.parse(rawW);
+                const parsed = clearRemovedCandySelections(JSON.parse(rawW), WEIGHTS_STORAGE_KEY);
                 if (parsed && typeof parsed === 'object') {
                     Object.entries(parsed).forEach(([id, grams]) => {
                         if (CANDIES.some(c => c.id === id) && Number(grams) >= 0 && Number(grams) % 50 === 0) {
@@ -828,7 +867,7 @@
             try {
                 const rawBag = localStorage.getItem(BAG_STORAGE_KEY);
                 if (!rawBag) return;
-                const parsed = JSON.parse(rawBag);
+                const parsed = clearRemovedCandySelections(JSON.parse(rawBag), BAG_STORAGE_KEY);
                 if (parsed && typeof parsed === 'object') {
                     Object.entries(parsed).forEach(([id, grams]) => {
                         if (CANDIES.some(c => c.id === id) && Number(grams) > 0) {
@@ -957,7 +996,7 @@
             const catLabels = {
                 all: ar ? 'الكل' : 'All Sweets',
                 sour: ar ? 'حامض' : 'Sour Gummies',
-                gummies: ar ? 'كلاسيك' : 'Classic Gummies',
+                gummies: ar ? 'حلوى الجيلي' : 'Gummies',
                 mallows: ar ? 'مارشميلو' : 'Marshmallows'
             };
             document.querySelectorAll('.cat-pill').forEach(btn => {
@@ -1030,6 +1069,9 @@
             document.getElementById('mode-domicile').textContent = ar ? '🏠 للمنزل' : '🏠 À Domicile';
             document.getElementById('mode-stopdesk').textContent = ar ? '🏢 مكتب التوصيل' : '🏢 Stop Desk';
             document.getElementById('mode-tipaza-university').textContent = ar ? '🎓 جامعة تيبازة (مجاني)' : '🎓 Tipaza University (Free)';
+            document.querySelectorAll('[data-cat="gummies"]').forEach(button => {
+                button.textContent = ar ? 'حلوى الجيلي' : 'Gummies';
+            });
 
             document.getElementById('label-customer-commune').textContent = ar ? 'البلدية' : 'Commune';
             document.getElementById('customer-commune').placeholder = ar ? 'مثال: القبة' : 'e.g. Kouba';
