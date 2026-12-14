@@ -13,7 +13,9 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
 7. Run [`supabase/migrations/20261211121600_tipaza_university_free_delivery.sql`](./supabase/migrations/20261211121600_tipaza_university_free_delivery.sql) to add a free delivery choice for Tipaza University while retaining Tipaza's regular office and home fees.
 8. Run [`supabase/migrations/20261211211600_set_candy_price_1500_per_kg.sql`](./supabase/migrations/20261211211600_set_candy_price_1500_per_kg.sql) to set all active candies to 150 DA per 100 g (1,500 DA/kg).
 9. Run [`supabase/migrations/20261212140700_update_candy_products.sql`](./supabase/migrations/20261212140700_update_candy_products.sql) to set the final catalog: Rainbow Gummy Worms, Sour Watermelon Slices, Sugar-Coated Cola, Rainbow Sour Belts, Sugar-Coated Pink & White Jelly Domes, and Gummy Bears.
-10. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
+10. Run [`supabase/migrations/20261214150000_set_candy_price_950_per_kg_and_fractional_totals.sql`](./supabase/migrations/20261214150000_set_candy_price_950_per_kg_and_fractional_totals.sql) to set the active catalog to 95 DA per 100 g (950 DA/kg) and preserve half-dinar order totals (47.5 DA per 50 g).
+11. Run [`supabase/migrations/20261214170000_set_per_candy_prices.sql`](./supabase/migrations/20261214170000_set_per_candy_prices.sql) to set Rainbow Sour Belts to 900 DA/kg and the other five candies to 1,500 DA/kg.
+12. In Supabase Authentication, invite or create the administrator's account. Then add that authenticated user's ID to the allowlist:
 
    ```sql
    insert into public.admin_users (user_id)
@@ -24,8 +26,8 @@ The storefront remains in `sour_bag_dz.html`; the Vercel root rewrite serves it 
    ```
 
    Replace the placeholder with the administrator's real email. Do not make public sign-up an admin mechanism.
-11. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
-12. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
+13. Copy the project URL, anon/public key, and service-role key from Supabase project settings.
+14. In **Authentication → URL Configuration**, set the **Site URL** to your production Vercel origin and add the exact admin URL to **Redirect URLs**. For the currently deployed project, that is `https://candystore-eight.vercel.app/admin` unless you have configured a different production domain. The admin password-reset form redirects back to `/admin`; request a fresh recovery email after updating this setting.
 
 ## 2. Configure Vercel environment variables
 
@@ -53,6 +55,8 @@ For local API testing, use Vercel's local development server (`vercel dev`) with
 ## Security and data behavior
 
 - Order prices and delivery fees are read and calculated in the database, not accepted from browser totals.
+- Candy is priced at 950 DA/kg; the database stores one-decimal order and line totals so 50 g increments remain exactly 47.5 DA.
+- Piece counts are approximate, calculated per item using the selected grams and catalog piece weight.
 - The delivery-fee update migration stores separate office and home fees, charges the selected regular fee regardless of order weight, and marks El Meniaa inactive.
 - Tipaza University is a separate free delivery method, available only when Wilaya 42 (Tipaza) is selected; standard Tipaza office/home fees are unchanged.
 - Order creation is transactional and idempotent. The browser only shows success after the server returns the saved order.

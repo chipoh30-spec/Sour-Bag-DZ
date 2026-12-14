@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validateOrder } = require('../api/orders');
+const { validateOrder, telegramMessage } = require('../api/orders');
 const { getOrderFilters } = require('../server/admin-orders');
 const { validateStatusUpdate, validateDeleteBody } = require('../api/admin/order');
 
@@ -51,6 +51,30 @@ test('allows free Tipaza University delivery only for Tipaza orders', () => {
         ...tipazaOrder,
         customer: { ...tipazaOrder.customer, wilayaCode: '16' }
     }), null);
+});
+
+test('includes per-candy and total approximate pieces in COD packing notification', () => {
+    const message = telegramMessage({
+        orderNumber: 'SBDZ-000001',
+        customerName: 'Test Customer',
+        customerPhone: '0550123456',
+        wilayaCode: '16',
+        wilayaNameEn: 'Alger',
+        commune: 'Kouba',
+        deliveryAddress: 'Street 12',
+        deliveryMode: 'domicile',
+        items: [
+            { productId: 'sour-watermelon-slices', nameEn: 'Sour Watermelon Slices', grams: 50 },
+            { productId: 'cola-bottles', nameEn: 'Sugar-Coated Cola', grams: 50 }
+        ],
+        subtotal: 95,
+        shippingCost: 500,
+        grandTotal: 595
+    });
+
+    assert.match(message, /Sour Watermelon Slices \(50g, ~13 pcs\)/);
+    assert.match(message, /Sugar-Coated Cola \(50g, ~8 pcs\)/);
+    assert.match(message, /Approx\. total pieces: ~21 pcs/);
 });
 
 test('builds bounded admin date and status filters', () => {

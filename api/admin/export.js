@@ -4,6 +4,7 @@ const {
     supabaseRequest
 } = require('../../server/supabase-rest');
 const { getOrderFilters } = require('../../server/admin-orders');
+const { approximatePieces, totalApproximatePieces } = require('../../candy-piece-counts');
 
 function csvCell(value) {
     let text = String(value == null ? '' : value);
@@ -30,7 +31,7 @@ module.exports = async function handler(req, res) {
         if (error) {
             return sendJson(res, 400, { error });
         }
-        filters.set('select', 'order_number,customer_name,customer_phone,wilaya_code,commune,delivery_address,delivery_mode,subtotal_dzd,delivery_fee_dzd,total_dzd,status,cod_paid,created_at,order_items(product_name_en,quantity_grams,line_total_dzd)');
+        filters.set('select', 'order_number,customer_name,customer_phone,wilaya_code,commune,delivery_address,delivery_mode,subtotal_dzd,delivery_fee_dzd,total_dzd,status,cod_paid,created_at,order_items(product_id,product_name_en,quantity_grams,line_total_dzd)');
         filters.set('limit', '1000');
         filters.set('offset', '0');
         const firstPage = await supabaseRequest(`/rest/v1/orders?${filters.toString()}`, {
@@ -58,27 +59,33 @@ module.exports = async function handler(req, res) {
         }
 
         const rows = [
-            ['Order ID', 'Customer', 'Phone', 'Wilaya', 'Commune', 'Delivery Address', 'Delivery Method', 'Candy Subtotal DZD', 'Delivery Fee DZD', 'COD Total DZD', 'Status', 'Paid', 'Packing Items', 'Created At'],
-            ...orders.map(order => [
-                order.order_number,
-                order.customer_name,
-                order.customer_phone,
-                order.wilaya_code,
-                order.commune,
-                order.delivery_address,
-                order.delivery_mode === 'tipaza_university'
-                    ? 'Tipaza University (Free)'
-                    : order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home delivery',
-                order.subtotal_dzd,
-                order.delivery_fee_dzd,
-                order.total_dzd,
-                order.status,
-                order.cod_paid ? 'Yes' : 'No',
-                (order.order_items || []).map(item =>
-                    `${item.product_name_en} ${item.quantity_grams}g`
-                ).join('; '),
-                order.created_at
-            ])
+            ['Order ID', 'Customer', 'Phone', 'Wilaya', 'Commune', 'Delivery Address', 'Delivery Method', 'Candy Subtotal DZD', 'Delivery Fee DZD', 'COD Total DZD', 'Status', 'Paid', 'Approx. Piece Total', 'Packing Items', 'Created At'],
+            ...orders.map(order => {
+                const items = order.order_items || [];
+                const totalPieces = totalApproximatePieces(items, 'product_id', 'quantity_grams');
+                return [
+                    order.order_number,
+                    order.customer_name,
+                    order.customer_phone,
+                    order.wilaya_code,
+                    order.commune,
+                    order.delivery_address,
+                    order.delivery_mode === 'tipaza_university'
+                        ? 'Tipaza University (Free)'
+                        : order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home delivery',
+                    order.subtotal_dzd,
+                    order.delivery_fee_dzd,
+                    order.total_dzd,
+                    order.status,
+                    order.cod_paid ? 'Yes' : 'No',
+                    totalPieces === null ? 'Unavailable' : `~${totalPieces} pcs`,
+                    items.map(item => {
+                        const pieces = approximatePieces(item.product_id, Number(item.quantity_grams));
+                        return `${item.product_name_en} ${item.quantity_grams}g (${pieces === null ? 'piece estimate unavailable' : `~${pieces} pcs`})`;
+                    }).join('; '),
+                    order.created_at
+                ];
+            })
         ];
         const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
         res.statusCode = 200;

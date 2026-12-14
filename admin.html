@@ -247,6 +247,7 @@
     </div>
     <div id="toast" class="toast" role="status"></div>
 
+    <script src="/candy-piece-counts.js"></script>
     <script>
         const STATUS_NAMES = {
             NEW: 'New',
@@ -274,7 +275,13 @@
         const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[char]));
-        const formatDzd = amount => `${Math.round(Number(amount) || 0).toLocaleString('en-US')} DZD`;
+        const formatDzd = amount => {
+            const value = Math.round((Number(amount) || 0) * 10) / 10;
+            return `${value.toLocaleString('en-US', {
+                minimumFractionDigits: Number.isInteger(value) ? 0 : 1,
+                maximumFractionDigits: 1
+            })} DZD`;
+        };
         const formatDate = value => value ? new Date(value).toLocaleString() : '—';
         const sessionHeaders = () => ({ Authorization: `Bearer ${session.access_token}` });
 
@@ -621,11 +628,14 @@
             byId('detail-notes').value = order.internal_notes || '';
             byId('detail-paid').checked = Boolean(order.cod_paid);
             byId('call-customer').href = `tel:${String(order.customer_phone).replace(/[^\d+]/g, '')}`;
-            byId('detail-items').innerHTML = (order.order_items || []).map(item => `
-                <li><div><strong>${escapeHtml(item.product_name_en)}</strong><span> · ${Number(item.quantity_grams)}g</span></div>
-                <small>${formatDzd(item.line_total_dzd)} (${formatDzd(item.price_per_100g_dzd)} / 100g)</small></li>`).join('');
+            byId('detail-items').innerHTML = (order.order_items || []).map(item => {
+                const pieces = SourBagPieceCounts.approximatePieces(item.product_id, Number(item.quantity_grams));
+                return `<li><div><strong>${escapeHtml(item.product_name_en)}</strong><span> · ${Number(item.quantity_grams)}g · ${pieces === null ? '— pcs' : `~${pieces} pcs`}</span></div>
+                <small>${formatDzd(item.line_total_dzd)} (${formatDzd(item.price_per_100g_dzd)} / 100g)</small></li>`;
+            }).join('');
             const subtotal = (order.order_items || []).reduce((total, item) => total + Number(item.line_total_dzd), 0);
-            byId('detail-total').innerHTML = `Items: ${formatDzd(subtotal)}<br>Delivery: ${formatDzd(order.delivery_fee_dzd)}<br><strong>COD total: ${formatDzd(order.total_dzd)}</strong>`;
+            const totalPieces = SourBagPieceCounts.totalApproximatePieces(order.order_items || [], 'product_id', 'quantity_grams');
+            byId('detail-total').innerHTML = `Items: ${formatDzd(subtotal)}<br>Approx. pieces: ${totalPieces === null ? 'Unavailable' : `~${totalPieces} pcs`}<br>Delivery: ${formatDzd(order.delivery_fee_dzd)}<br><strong>COD total: ${formatDzd(order.total_dzd)}</strong>`;
             byId('detail-history').innerHTML = (order.order_status_history || [])
                 .sort((a, b) => new Date(b.changed_at) - new Date(a.changed_at))
                 .map(item => `<li><strong>${escapeHtml(STATUS_NAMES[item.new_status] || item.new_status)}</strong>${item.previous_status ? ` ← ${escapeHtml(STATUS_NAMES[item.previous_status] || item.previous_status)}` : ''}
@@ -721,11 +731,14 @@
                 lines.push('No active orders to pack.');
             } else {
                 orders.forEach(order => {
-                    const items = (order.order_items || []).map(item =>
-                        `${item.product_name_en} ${item.quantity_grams}g`
-                    ).join(', ');
+                    const orderItems = order.order_items || [];
+                    const items = orderItems.map(item => {
+                        const pieces = SourBagPieceCounts.approximatePieces(item.product_id, Number(item.quantity_grams));
+                        return `${item.product_name_en} ${item.quantity_grams}g (${pieces === null ? 'piece estimate unavailable' : `~${pieces} pcs`})`;
+                    }).join(', ');
+                    const totalPieces = SourBagPieceCounts.totalApproximatePieces(orderItems, 'product_id', 'quantity_grams');
                     lines.push(
-                        `${order.order_number} | ${order.customer_name} | ${order.customer_phone} | ${order.wilaya_code} ${order.commune} | ${order.delivery_address} | ${order.delivery_mode === 'tipaza_university' ? 'Tipaza University (Free)' : order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home'} | ${STATUS_NAMES[order.status]} | COD ${formatDzd(order.total_dzd)} | ${order.cod_paid ? 'PAID' : 'UNPAID'} | ${items || 'No items'}`
+                        `${order.order_number} | ${order.customer_name} | ${order.customer_phone} | ${order.wilaya_code} ${order.commune} | ${order.delivery_address} | ${order.delivery_mode === 'tipaza_university' ? 'Tipaza University (Free)' : order.delivery_mode === 'stopdesk' ? 'Stopdesk' : 'Home'} | ${STATUS_NAMES[order.status]} | COD ${formatDzd(order.total_dzd)} | ${order.cod_paid ? 'PAID' : 'UNPAID'} | Total ${totalPieces === null ? 'piece estimate unavailable' : `~${totalPieces} pcs`} | ${items || 'No items'}`
                     );
                 });
             }

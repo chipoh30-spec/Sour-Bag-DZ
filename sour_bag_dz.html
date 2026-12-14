@@ -215,7 +215,7 @@
         </h1>
 
         <p id="hero-desc" class="mt-3.5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وبسعر <strong class="text-candy-600">1,500 دج لكل كيلوغرام</strong>.
+            اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وتختلف الأسعار حسب النوع.
         </p>
 
         <!-- Trust Badges -->
@@ -250,14 +250,18 @@
                         <span class="rounded-full bg-candy-50 px-3 py-1.5 border border-candy-100">لم تضف أي حلوى بعد</span>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-2 sm:min-w-72">
-                    <div class="rounded-2xl bg-candy-50 px-4 py-3 text-center">
+                <div class="grid grid-cols-3 gap-2 sm:min-w-80">
+                    <div class="rounded-2xl bg-candy-50 px-2 sm:px-4 py-3 text-center">
                         <span id="mix-summary-weight-label" class="block text-[11px] font-bold text-slate-500">إجمالي الوزن</span>
-                        <strong id="mix-summary-weight" class="mt-1 block text-xl text-slate-900" dir="ltr">0g</strong>
+                        <strong id="mix-summary-weight" class="mt-1 block text-lg sm:text-xl text-slate-900" dir="ltr">0g</strong>
                     </div>
-                    <div class="rounded-2xl bg-candy-50 px-4 py-3 text-center">
+                    <div class="rounded-2xl bg-candy-50 px-2 sm:px-4 py-3 text-center">
+                        <span id="mix-summary-pieces-label" class="block text-[11px] font-bold text-slate-500">القطع التقريبية</span>
+                        <strong id="mix-summary-pieces" class="mt-1 block text-lg sm:text-xl text-slate-900" dir="ltr">~0 pcs</strong>
+                    </div>
+                    <div class="rounded-2xl bg-candy-50 px-2 sm:px-4 py-3 text-center">
                         <span id="mix-summary-subtotal-label" class="block text-[11px] font-bold text-slate-500">المجموع الفرعي</span>
-                        <strong id="mix-summary-subtotal" class="mt-1 block text-xl text-candy-600">0 دج</strong>
+                        <strong id="mix-summary-subtotal" class="mt-1 block text-lg sm:text-xl text-candy-600">0 دج</strong>
                     </div>
                 </div>
             </div>
@@ -459,6 +463,10 @@
                         <span id="cod-summary-weight" dir="ltr">0g</span>
                     </div>
                     <div id="cod-summary-items" class="space-y-1 text-xs text-slate-700 max-h-24 overflow-y-auto px-1"></div>
+                    <div class="flex justify-between text-xs font-bold text-slate-600 pt-1.5 mt-1.5 border-t border-candy-200/70">
+                        <span id="cod-summary-pieces-label">Approx. pieces:</span>
+                        <span id="cod-summary-pieces" class="font-extrabold text-slate-800" dir="ltr">~0 pcs</span>
+                    </div>
                     <div class="flex justify-between text-xs font-bold text-slate-600 pt-2 mt-2 border-t border-candy-200/70">
                         <span id="cod-delivery-label">التوصيل (16 - الجزائر • للمنزل):</span>
                         <span id="cod-delivery-fee" class="font-extrabold text-slate-800">400 دج</span>
@@ -497,6 +505,10 @@
                     <span class="font-bold text-slate-800" id="modal-weight" dir="ltr">0g</span>
                 </div>
                 <div class="flex justify-between">
+                    <span id="success-lbl-pieces" class="text-slate-500">Approx. pieces:</span>
+                    <span class="font-bold text-slate-800" id="modal-pieces" dir="ltr">~0 pcs</span>
+                </div>
+                <div class="flex justify-between">
                     <span id="success-lbl-delivery" class="text-slate-500">التوصيل:</span>
                     <span class="font-bold text-slate-800" id="modal-delivery-info">للمنزل</span>
                 </div>
@@ -504,6 +516,7 @@
                     <span id="success-lbl-total" class="text-slate-600 font-bold">المبلغ المطلوب عند الاستلام:</span>
                     <span class="font-extrabold text-candy-600" id="modal-total">0 دج</span>
                 </div>
+                <div id="modal-piece-breakdown" class="border-t border-candy-200 pt-2 text-xs text-slate-700 space-y-1"></div>
             </div>
 
             <p id="modal-dispatch-status" class="mt-4 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2">
@@ -524,6 +537,8 @@
         </div>
     </div>
 
+    <script src="/candy-pricing.js"></script>
+    <script src="/candy-piece-counts.js"></script>
     <script>
         const LANG_STORAGE_KEY = 'candy_shop_dz_lang_v1';
         let currentLang = 'ar';
@@ -632,7 +647,7 @@
                 nameAr: 'ديدان الجيلي بألوان قوس قزح',
                 nameEn: 'Rainbow Gummy Worms',
                 category: 'gummies',
-                pricePer100g: 150,
+                pricePerKg: SourBagPricing.pricePerKg('sour-rainbow-worms'),
                 tagAr: 'الأكثر طلباً 🔥',
                 tagEn: 'Best Seller 🔥',
                 tagColor: 'bg-candy-100 text-candy-600',
@@ -664,7 +679,7 @@
                 nameAr: 'شرائح البطيخ الحامضة',
                 nameEn: 'Sour Watermelon Slices',
                 category: 'sour',
-                pricePer100g: 150,
+                pricePerKg: SourBagPricing.pricePerKg('sour-watermelon-slices'),
                 tagAr: 'حامض ومنعش 🍉',
                 tagEn: 'Tangy Melon 🍉',
                 tagColor: 'bg-emerald-100 text-emerald-700',
@@ -693,7 +708,7 @@
                 nameAr: 'حلوى الكولا المغطاة بالسكر',
                 nameEn: 'Sugar-Coated Cola',
                 category: 'sour',
-                pricePer100g: 150,
+                pricePerKg: SourBagPricing.pricePerKg('cola-bottles'),
                 tagAr: 'نكهة الكولا 🥤',
                 tagEn: 'Fizzy Cola 🥤',
                 tagColor: 'bg-amber-100 text-amber-800',
@@ -718,7 +733,7 @@
                 nameAr: 'أشرطة حامضة ملونة',
                 nameEn: 'Rainbow Sour Belts',
                 category: 'sour',
-                pricePer100g: 150,
+                pricePerKg: SourBagPricing.pricePerKg('sour-belts'),
                 tagAr: 'حامض قوي ⚡',
                 tagEn: 'Extra Sour ⚡',
                 tagColor: 'bg-sky-100 text-sky-700',
@@ -738,7 +753,7 @@
                 nameAr: 'حلوى الجيلي الوردية والبيضاء المغطاة بالسكر',
                 nameEn: 'Sugar-Coated Pink & White Jelly Domes',
                 category: 'gummies',
-                pricePer100g: 150,
+                pricePerKg: SourBagPricing.pricePerKg('marshmallow-puffs'),
                 tagAr: 'جيلي وردي وأبيض 🍬',
                 tagEn: 'Pink & White Jelly 🍬',
                 tagColor: 'bg-pink-100 text-pink-700',
@@ -761,7 +776,7 @@
                 nameAr: 'دببة الجيلي',
                 nameEn: 'Gummy Bears',
                 category: 'gummies',
-                pricePer100g: 150,
+                pricePerKg: SourBagPricing.pricePerKg('gummy-bears'),
                 tagAr: 'دببة ملونة 🐻',
                 tagEn: 'Colorful Bears 🐻',
                 tagColor: 'bg-purple-100 text-purple-700',
@@ -804,8 +819,12 @@
             return isAr() ? candy.tagAr : candy.tagEn;
         }
 
+        function formatApproximatePieces(productId, grams) {
+            const count = SourBagPieceCounts.approximatePieces(productId, grams);
+            return count === null ? '— pcs' : `~${count} pcs`;
+        }
+
         const WEIGHT_PRESETS = [0, 50, 100, 250];
-        const MIX_RATE_PER_GRAM = 1.5;
         const MIN_ORDER_GRAMS = 300;
         const BAG_STORAGE_KEY = 'candy_shop_dz_bag_v1';
         const WEIGHTS_STORAGE_KEY = 'candy_shop_dz_weights_v1';
@@ -870,7 +889,7 @@
                 const parsed = clearRemovedCandySelections(JSON.parse(rawBag), BAG_STORAGE_KEY);
                 if (parsed && typeof parsed === 'object') {
                     Object.entries(parsed).forEach(([id, grams]) => {
-                        if (CANDIES.some(c => c.id === id) && Number(grams) > 0) {
+                        if (CANDIES.some(c => c.id === id) && Number(grams) > 0 && Number(grams) % 50 === 0) {
                             bag[id] = Number(grams);
                         }
                     });
@@ -1014,8 +1033,8 @@
                 : 'Build Your Custom <span class="text-candy-500">Candy Bag</span> by Gram';
 
             document.getElementById('hero-desc').innerHTML = ar
-                ? 'اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وبسعر <strong class="text-candy-600">1,500 دج لكل كيلوغرام</strong>.'
-                : 'Choose your favourite sweets and build a mix in <strong class="text-slate-800" dir="ltr">50g</strong> increments, with a <strong class="text-slate-800" dir="ltr">300g</strong> minimum at <strong class="text-candy-600">1,500 DA per kilogram</strong>.';
+                ? 'اختر حلوياتك المفضلة واصنع مزيجاً بزيادات <strong class="text-slate-800" dir="ltr">50g</strong>، بحد أدنى <strong class="text-slate-800" dir="ltr">300g</strong> وتختلف الأسعار حسب النوع.'
+                : 'Choose your favourite sweets in <strong class="text-slate-800" dir="ltr">50g</strong> increments, with a <strong class="text-slate-800" dir="ltr">300g</strong> minimum. Prices vary by candy.';
 
             document.getElementById('badge-min').textContent = ar ? '⚖️ أقل طلب: 300g' : '⚖️ Min. Order: 300g';
             document.getElementById('badge-delivery').textContent = ar ? '🚚 أسعار التوصيل حسب الولاية والطريقة' : '🚚 Delivery fees vary by wilaya and method';
@@ -1028,7 +1047,9 @@
                 : 'Choose in <strong class="text-slate-700" dir="ltr">50g</strong> increments • Minimum mix <strong class="text-candy-600" dir="ltr">300g</strong>';
             document.getElementById('mix-summary-title').textContent = ar ? 'ملخص خليطك المباشر' : 'Live Mix Summary';
             document.getElementById('mix-summary-weight-label').textContent = ar ? 'إجمالي الوزن' : 'Total Weight';
+            document.getElementById('mix-summary-pieces-label').textContent = ar ? 'القطع التقريبية' : 'Approx. Pieces';
             document.getElementById('mix-summary-subtotal-label').textContent = ar ? 'المجموع الفرعي' : 'Subtotal';
+            document.getElementById('cod-summary-pieces-label').textContent = ar ? 'القطع التقريبية:' : 'Approx. pieces:';
             document.getElementById('empty-search-title').textContent = ar ? 'لا توجد حلوى مطابقة لبحثك' : 'No sweets match your search';
             document.getElementById('empty-search-desc').textContent = ar ? 'جرّب مسح البحث أو العودة إلى قسم "الكل".' : 'Try clearing your search or switching back to All Sweets.';
             document.getElementById('empty-search-btn').textContent = ar ? 'عرض كل الحلويات' : 'Show All Sweets';
@@ -1098,6 +1119,7 @@
                 : 'mt-4 bg-candy-50 rounded-2xl p-4 border border-candy-100 text-left space-y-1.5 text-sm';
             document.getElementById('success-lbl-id').textContent = ar ? 'رقم الطلب:' : 'Order ID:';
             document.getElementById('success-lbl-weight').textContent = ar ? 'وزن الكيس:' : 'Bag Weight:';
+            document.getElementById('success-lbl-pieces').textContent = ar ? 'القطع التقريبية:' : 'Approx. pieces:';
             document.getElementById('success-lbl-delivery').textContent = ar ? 'التوصيل:' : 'Delivery:';
             document.getElementById('success-lbl-total').textContent = ar ? 'المبلغ المطلوب عند الاستلام:' : 'Cash Due on Delivery:';
             document.getElementById('success-back-btn').textContent = ar ? 'العودة إلى المتجر' : 'Back to Candy Shop';
@@ -1249,8 +1271,9 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = items.map(candy => {
                 const grams = selectedWeights[candy.id] || 0;
-                const itemPrice = grams * MIX_RATE_PER_GRAM;
+                const itemPrice = SourBagPricing.priceForGrams(candy.id, grams);
                 const itemPriceStr = formatDZD(itemPrice);
+                const itemPieces = formatApproximatePieces(candy.id, grams);
                 const visualBg = candy.studioWhite
                     ? 'bg-white border-b border-slate-100'
                     : 'bg-gradient-to-br from-candy-50 to-white border-b border-candy-100';
@@ -1264,7 +1287,7 @@
                             ${getCandyTag(candy)}
                         </span>
                         <span class="absolute top-3 left-3 text-[11px] font-bold text-slate-600 bg-white/95 px-2.5 py-0.5 rounded-full border border-candy-100" dir="ltr">
-                            ${formatDZD(candy.pricePer100g)} / 100g
+                            ${formatDZD(candy.pricePerKg)} / kg
                         </span>
                         ${renderCandyVisual(candy, 'w-32 h-32')}
                     </div>
@@ -1275,23 +1298,26 @@
                                 ${getCandyName(candy)}
                             </h3>
                             <p class="text-xs font-bold text-candy-500 mt-0.5">
-                                ${isAr() ? `السعر: ${formatDZD(candy.pricePer100g)} لكل 100g` : `${formatDZD(candy.pricePer100g)} per 100g`}
+                                ${isAr() ? `السعر: ${formatDZD(candy.pricePerKg)} لكل كيلوغرام` : `${formatDZD(candy.pricePerKg)} per kg`}
                             </p>
 
-                            <div class="mt-4 flex items-center justify-between">
+                            <div class="mt-4 flex items-center justify-between gap-2">
                                 <span class="text-xs font-bold text-slate-600">
                                     ${isAr() ? 'الوزن المختار' : 'Weight'}
                                 </span>
-                                <div class="flex items-center gap-1.5 bg-candy-50 border border-candy-200 rounded-full px-1.5 py-0.5" dir="ltr">
-                                    <button type="button" onclick="stepCardWeight('${candy.id}', -50)" aria-label="Decrease weight by 50g" class="w-6 h-6 rounded-full bg-white hover:bg-candy-100 text-candy-600 font-bold text-sm flex items-center justify-center shadow-2xs cursor-pointer">
-                                        −
-                                    </button>
-                                    <span id="card-grams-${candy.id}" class="text-xs font-extrabold text-slate-800 min-w-[46px] text-center">
-                                        ${grams}g
-                                    </span>
-                                    <button type="button" onclick="stepCardWeight('${candy.id}', 50)" aria-label="Increase weight by 50g" class="w-6 h-6 rounded-full bg-white hover:bg-candy-100 text-candy-600 font-bold text-sm flex items-center justify-center shadow-2xs cursor-pointer">
-                                        +
-                                    </button>
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center gap-1.5 bg-candy-50 border border-candy-200 rounded-full px-1.5 py-0.5" dir="ltr">
+                                        <button type="button" onclick="stepCardWeight('${candy.id}', -50)" aria-label="Decrease weight by 50g" class="w-6 h-6 rounded-full bg-white hover:bg-candy-100 text-candy-600 font-bold text-sm flex items-center justify-center shadow-2xs cursor-pointer">
+                                            −
+                                        </button>
+                                        <span id="card-grams-${candy.id}" class="text-xs font-extrabold text-slate-800 min-w-[46px] text-center">
+                                            ${grams}g
+                                        </span>
+                                        <button type="button" onclick="stepCardWeight('${candy.id}', 50)" aria-label="Increase weight by 50g" class="w-6 h-6 rounded-full bg-white hover:bg-candy-100 text-candy-600 font-bold text-sm flex items-center justify-center shadow-2xs cursor-pointer">
+                                            +
+                                        </button>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-slate-500 whitespace-nowrap" dir="ltr">${itemPieces}</span>
                                 </div>
                             </div>
 
@@ -1343,7 +1369,7 @@
         }
 
         function stepCardWeight(candyId, delta) {
-            const current = selectedWeights[candyId] || 250;
+            const current = selectedWeights[candyId] ?? 0;
             setCardWeight(candyId, current + delta);
         }
 
@@ -1400,20 +1426,27 @@
         function getBagCalculations() {
             let totalGrams = 0;
             let subtotal = 0;
+            let totalApproximatePieces = 0;
             const items = [];
 
             Object.entries(bag).forEach(([candyId, grams]) => {
                 const candy = CANDIES.find(c => c.id === candyId);
                 if (candy && grams > 0) {
-                    const lineTotal = grams * MIX_RATE_PER_GRAM;
+                    const lineTotal = SourBagPricing.priceForGrams(candy.id, grams);
+                    const approximatePieces = SourBagPieceCounts.approximatePieces(candy.id, grams);
+                    if (approximatePieces === null || lineTotal === null) {
+                        throw new Error(`Missing pricing or piece data for candy ${candy.id}`);
+                    }
                     totalGrams += grams;
                     subtotal += lineTotal;
+                    totalApproximatePieces += approximatePieces;
                     items.push({
                         id: candy.id,
                         name: getCandyName(candy),
                         nameAr: candy.nameAr,
                         nameEn: candy.nameEn,
                         grams,
+                        approximatePieces,
                         lineTotal
                     });
                 }
@@ -1430,6 +1463,7 @@
 
             return {
                 totalGrams,
+                totalApproximatePieces,
                 subtotal,
                 shippingCost,
                 grandTotal: subtotal + shippingCost,
@@ -1451,6 +1485,7 @@
             document.getElementById('float-price').textContent = formatDZD(calc.subtotal);
 
             document.getElementById('mix-summary-weight').textContent = `${calc.totalGrams}g`;
+            document.getElementById('mix-summary-pieces').textContent = `~${calc.totalApproximatePieces} pcs`;
             document.getElementById('mix-summary-subtotal').textContent = formatDZD(calc.subtotal);
 
             const mixBreakdown = document.getElementById('mix-summary-breakdown');
@@ -1463,7 +1498,7 @@
             } else {
                 mixBreakdown.innerHTML = calc.items.map(item => `
                     <span class="rounded-full bg-candy-50 px-3 py-1.5 border border-candy-100">
-                        ${escapeHTML(item.name)} · <strong dir="ltr">${item.grams}g</strong>
+                        ${escapeHTML(item.name)} · <strong dir="ltr">${item.grams}g</strong> · <strong dir="ltr">~${item.approximatePieces} pcs</strong>
                     </span>
                 `).join('');
             }
@@ -1536,7 +1571,7 @@
                 container.innerHTML = entries.map(([candyId, grams]) => {
                     const candy = CANDIES.find(c => c.id === candyId);
                     if (!candy) return '';
-                    const linePrice = grams * MIX_RATE_PER_GRAM;
+                    const linePrice = SourBagPricing.priceForGrams(candy.id, grams);
                     return `
                     <div class="bg-candy-50/70 rounded-2xl p-3.5 border border-candy-100 flex items-center gap-3">
                         <div class="w-14 h-14 rounded-xl bg-white border border-candy-100 flex items-center justify-center shrink-0 p-1 overflow-hidden">
@@ -1549,12 +1584,15 @@
                                     ✕
                                 </button>
                             </div>
-                            <p class="text-xs text-slate-500">${formatDZD(candy.pricePer100g)} / 100g</p>
+                            <p class="text-xs text-slate-500">${formatDZD(candy.pricePerKg)} / kg</p>
                             <div class="flex items-center justify-between mt-2">
-                                <div class="flex items-center gap-1.5 bg-white border border-candy-200 rounded-full px-1.5 py-0.5" dir="ltr">
-                                    <button type="button" onclick="adjustBagItem('${candy.id}', -50)" class="w-6 h-6 rounded-full hover:bg-candy-100 text-candy-600 font-bold text-xs flex items-center justify-center cursor-pointer">−</button>
-                                    <span class="text-xs font-extrabold text-slate-800 px-1">${grams}g</span>
-                                    <button type="button" onclick="adjustBagItem('${candy.id}', 50)" class="w-6 h-6 rounded-full hover:bg-candy-100 text-candy-600 font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center gap-1.5 bg-white border border-candy-200 rounded-full px-1.5 py-0.5" dir="ltr">
+                                        <button type="button" onclick="adjustBagItem('${candy.id}', -50)" class="w-6 h-6 rounded-full hover:bg-candy-100 text-candy-600 font-bold text-xs flex items-center justify-center cursor-pointer">−</button>
+                                        <span class="text-xs font-extrabold text-slate-800 px-1">${grams}g</span>
+                                        <button type="button" onclick="adjustBagItem('${candy.id}', 50)" class="w-6 h-6 rounded-full hover:bg-candy-100 text-candy-600 font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-slate-500 whitespace-nowrap" dir="ltr">${formatApproximatePieces(candy.id, grams)}</span>
                                 </div>
                                 <span class="font-display font-extrabold text-base text-candy-600">${formatDZD(linePrice)}</span>
                             </div>
@@ -1600,6 +1638,7 @@
                     : (ar ? 'للمنزل' : 'À Domicile');
 
             document.getElementById('cod-summary-weight').textContent = ar ? `${calc.totalGrams}g إجمالي` : `${calc.totalGrams}g Total`;
+            document.getElementById('cod-summary-pieces').textContent = `~${calc.totalApproximatePieces} pcs`;
             document.getElementById('cod-delivery-label').textContent = ar
                 ? `التوصيل (${calc.wilaya.code} - ${getWilayaName(calc.wilaya)} • ${modeLabel}):`
                 : `Delivery (${calc.wilaya.code} - ${getWilayaName(calc.wilaya)} • ${modeLabel}):`;
@@ -1623,7 +1662,7 @@
 
             document.getElementById('cod-summary-items').innerHTML = calc.items.map(item => `
                 <div class="flex justify-between">
-                    <span>• ${item.name} (<strong class="text-candy-600" dir="ltr">${item.grams}g</strong>)</span>
+                    <span>• ${item.name} (<strong class="text-candy-600" dir="ltr">${item.grams}g</strong>, <strong dir="ltr">~${item.approximatePieces} pcs</strong>)</span>
                     <span class="font-bold">${formatDZD(item.lineTotal)}</span>
                 </div>
             `).join('');
@@ -1829,6 +1868,18 @@
                     bodyEl.textContent = `${ar ? `شكراً ${nameVal}. ` : `Thank you, ${nameVal}. `}${notificationNotice} ${ar ? 'الدفع نقداً عند الاستلام.' : 'Payment is cash on delivery.'}`;
                 }
                 document.getElementById('modal-weight').textContent = `${saved.totalGrams}g`;
+                const savedItems = Array.isArray(saved.items) ? saved.items : [];
+                const savedPieces = savedItems.length ? SourBagPieceCounts.totalApproximatePieces(savedItems) : null;
+                document.getElementById('modal-pieces').textContent = savedPieces === null ? '— pcs' : `~${savedPieces} pcs`;
+                document.getElementById('modal-piece-breakdown').innerHTML = savedItems.length ? savedItems.map(item => {
+                    const productId = item.productId || item.id;
+                    const grams = Number(item.grams);
+                    const pieces = SourBagPieceCounts.approximatePieces(productId, grams);
+                    const itemName = ar
+                        ? item.nameAr || item.nameEn || item.productName || item.name || productId
+                        : item.nameEn || item.productName || item.name || productId;
+                    return `<div>• ${escapeHTML(itemName)} — <span dir="ltr">${grams}g (${pieces === null ? 'piece estimate unavailable' : `~${pieces} pcs`})</span></div>`;
+                }).join('') : (ar ? 'تعذر تحميل تفاصيل القطع.' : 'Piece details are unavailable.');
                 document.getElementById('modal-delivery-info').textContent = `${wilayaLabel} (${deliveryModeLabel})`;
                 document.getElementById('modal-total').textContent = formatDZD(saved.grandTotal);
                 document.getElementById('modal-order-id').textContent = saved.orderNumber;

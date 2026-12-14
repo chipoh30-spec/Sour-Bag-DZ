@@ -5,6 +5,7 @@ const {
     sendJson,
     supabaseRequest
 } = require('../server/supabase-rest');
+const { approximatePieces } = require('../candy-piece-counts');
 
 function normalizedPhone(value) {
     let phone = String(value || '').replace(/[^\d+]/g, '');
@@ -90,12 +91,21 @@ function telegramMessage(order) {
         `Delivery: ${order.deliveryMode === 'tipaza_university' ? 'Tipaza University (Free)' : order.deliveryMode === 'stopdesk' ? 'Stopdesk' : 'Home delivery'}`,
         'Products:'
     ];
+    let totalPieces = 0;
+    let completePieceEstimate = true;
 
     for (const item of order.items) {
-        lines.push(`- ${item.nameEn || item.productName} (${item.grams}g)`);
+        const pieces = approximatePieces(item.productId, Number(item.grams));
+        if (pieces === null) {
+            completePieceEstimate = false;
+        } else {
+            totalPieces += pieces;
+        }
+        lines.push(`- ${item.nameEn || item.productName} (${item.grams}g, ${pieces === null ? 'piece estimate unavailable' : `~${pieces} pcs`})`);
     }
 
     lines.push(
+        `Approx. total pieces: ${completePieceEstimate ? `~${totalPieces} pcs` : 'unavailable for some items'}`,
         `Items total: ${order.subtotal} DZD`,
         `Delivery fee: ${order.shippingCost ?? order.deliveryFee} DZD`,
         `COD to collect: ${order.grandTotal ?? order.total} DZD`
@@ -204,3 +214,4 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.validateOrder = validateOrder;
+module.exports.telegramMessage = telegramMessage;
